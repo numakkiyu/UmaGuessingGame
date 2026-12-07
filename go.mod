@@ -3,7 +3,7 @@ module github.com/bhcn/umaguessinggame
 go 1.26.11
 
 require (
-	github.com/at-wat/ebml-go v0.19.4
+	github.com/at-wat/ebml-go v0.19.5
 	github.com/coder/websocket v1.8.15
 	github.com/coreos/go-oidc/v3 v3.21.0
 	github.com/go-jose/go-jose/v4 v4.1.4
