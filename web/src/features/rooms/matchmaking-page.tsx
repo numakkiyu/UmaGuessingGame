@@ -209,6 +209,7 @@ export function MatchmakingPage() {
       id: ticket.ticketId,
       title: t(label), description: t(hint),
       content: <>{ticketContent}{disconnected ? <p role="status">{t("connectionHint")}</p> : null}</>,
+      confirming: confirm,
       failed: terminal(ticket),
       ready: !!ticket.roomId && (ticket.status === "ready" || ticket.status === "playing"),
       onCovered: () => { if (ticket.roomId) navigate(`/rooms/${encodeURIComponent(ticket.roomId)}`, { replace: true }); },

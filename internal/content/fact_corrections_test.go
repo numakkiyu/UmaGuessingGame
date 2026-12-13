@@ -80,6 +80,17 @@ func TestRacingCorrectionsReachPublishedFactsWithoutMutatingSnapshot(t *testing.
 	if !ok || believe.Groups == nil || believe.Groups.G1Bracket != "1-2" {
 		t.Fatal("Believe's two GI wins were replaced by missing local race history")
 	}
+	// These horses have empty local race histories. Official wins still count.
+	for _, want := range []struct{ id, g1, g23 string }{
+		{"1091", "1-2", "0"},   // Vivlos, including the Dubai Turf
+		{"1020", "1-2", "1-3"}, // Seiun Sky
+		{"1024", "3-4", "1-3"}, // Mayano Top Gun
+	} {
+		horse, ok := ds.CharacterByID(want.id)
+		if !ok || horse.Groups == nil || horse.Groups.G1Bracket != want.g1 || horse.Groups.G23Bracket != want.g23 {
+			t.Errorf("expected %s GI %s, GII/III %s, got %+v", want.id, want.g1, want.g23, horse.Groups)
+		}
+	}
 }
 
 func TestUnsupportedRacingCorrectionBlocksCompilation(t *testing.T) {

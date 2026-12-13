@@ -15,40 +15,40 @@ function model(overrides: Partial<MatchCurtainModel> = {}): MatchCurtainModel {
 }
 it("starts after portal mount, preserves live confirmation, then uncovers a ready room",async()=>{
   const done=vi.fn(),m=model();const page=render(<MatchCurtain model={m} onDone={done}/>);
-  await advance(1200);
+  await advance(600);
   expect(document.querySelector('.uma-match-curtain')?.getAttribute('data-phase')).toBe('forming');
   expect(screen.getByRole('button',{name:'Confirm'})).toBeTruthy();
   page.rerender(<MatchCurtain model={{...m,ready:true}} onDone={done}/>);
   await advance(100);
   expect(m.onCovered).toHaveBeenCalledOnce();
-  await advance(3600);
+  await advance(1200);
   expect(done).toHaveBeenCalledOnce();
 });
 it("cancelled tickets turn red before opening and do not trap a later navigation",async()=>{
   const done=vi.fn(),m=model();const page=render(<MatchCurtain model={m} onDone={done}/>);
-  await advance(5100);page.rerender(<MatchCurtain model={{...m,failed:true}} onDone={done}/>);
-  await advance(200);
+  await advance(1600);page.rerender(<MatchCurtain model={{...m,failed:true}} onDone={done}/>);
+  await advance(120);
   expect(document.querySelector('.uma-match-curtain')?.getAttribute('data-outcome')).toBe('failure');
   expect(m.onCovered).not.toHaveBeenCalled();
-  await advance(4600);expect(done).toHaveBeenCalledOnce();
+  await advance(1200);expect(done).toHaveBeenCalledOnce();
 });
 it("unmount cancels pending decoration and never enters a stale room",async()=>{
   const done=vi.fn(),m=model();const page=render(<MatchCurtain model={m} onDone={done}/>);
-  await advance(1200);fireEvent.keyDown(screen.getByRole('dialog'),{key:'Escape'});
-  expect(m.onCancel).toHaveBeenCalledOnce();page.unmount();await advance(10000);
+  await advance(600);fireEvent.keyDown(screen.getByRole('dialog'),{key:'Escape'});
+  expect(m.onCancel).toHaveBeenCalledOnce();page.unmount();await advance(4000);
   expect(m.onCovered).not.toHaveBeenCalled();expect(done).not.toHaveBeenCalled();
 });
 it("an immediate cancellation still closes, turns red and opens vertically once",async()=>{
   const done=vi.fn(),m=model({failed:true});render(<MatchCurtain model={m} onDone={done}/>);
-  await advance(500);
+  await advance(250);
   expect(document.querySelector('.uma-match-curtain')?.getAttribute('data-phase')).toBe('closing');
   expect(m.onCovered).not.toHaveBeenCalled();
-  await advance(650);
+  await advance(350);
   expect(document.querySelector('.uma-match-curtain')?.getAttribute('data-outcome')).toBe('failure');
   fireEvent.keyDown(screen.getByRole('dialog'),{key:'Escape'});
   expect(m.onCancel).not.toHaveBeenCalled();
-  await advance(700);
+  await advance(400);
   expect(document.querySelector('.uma-match-curtain')?.getAttribute('data-phase')).toBe('opening');
   expect(m.onCovered).toHaveBeenCalledOnce();
-  await advance(4000);expect(done).toHaveBeenCalledOnce();
+  await advance(900);expect(done).toHaveBeenCalledOnce();
 });

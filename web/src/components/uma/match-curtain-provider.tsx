@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 
 export type MatchCurtainModel = {
   id: string; content: ReactNode; title: string; description: string;
-  ready: boolean; failed?: boolean; onCovered: () => void; onCancel: () => void;
+  ready: boolean; failed?: boolean; confirming?: boolean; onCovered: () => void; onCancel: () => void;
 };
 type Control = { show: (model: MatchCurtainModel) => void; dismiss: () => void };
 type CurtainProps = { model: MatchCurtainModel; onDone: () => void };

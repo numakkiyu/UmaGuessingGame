@@ -136,6 +136,26 @@
     "racing_checked_at": "2026-11-17",
     "racing_note": "GIII 一胜：2018 神赞纪念"
   },
+  "vyiburosu": {
+    "g1_bracket": "1-2",
+    "racing_source_url": "https://www.jbis.or.jp/horse/0001169235/record/",
+    "racing_checked_at": "2026-12-13",
+    "racing_note": "GI 两胜，2016 秋华赏、2017 迪拜草地大赛。2018、2019 迪拜草地大赛均为第二名"
+  },
+  "seiunsukai": {
+    "g1_bracket": "1-2",
+    "g23_bracket": "1-3",
+    "racing_source_url": "https://www.jra.go.jp/gallery/3minmeiba/horse39/index.html",
+    "racing_checked_at": "2026-12-13",
+    "racing_note": "GI 两胜，1998 皋月赏、菊花赏。GII 三胜，1998 京都大赏典、1999 日经赏、札幌纪念"
+  },
+  "mayanotoppugan": {
+    "g1_bracket": "3-4",
+    "g23_bracket": "1-3",
+    "racing_source_url": "https://jra-van.jp/fun/memorial/1992102988.html",
+    "racing_checked_at": "2026-12-13",
+    "racing_note": "GI 四胜，1995 菊花赏、有马纪念、1996 宝冢纪念、1997 天皇赏（春）。GII 一胜，1997 阪神大赏典"
+  },
   "biriivu": {
     "g1_bracket": "1-2",
     "racing_source_url": "https://www.jbis.or.jp/horse/0000324472/record/",
