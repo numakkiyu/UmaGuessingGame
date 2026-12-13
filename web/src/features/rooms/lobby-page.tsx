@@ -1,5 +1,7 @@
 
 
+import {ClubLinks} from "../club/links";
+const Deck=lazy(()=>import('../club/deck').then(m=>({default:m.Deck})));
 import { pageScene } from "@/components/uma/theme-art";
 import { ArrowRight, BookOpen, Clock3, Users, Flag, Sparkles, Handshake, Swords } from "lucide-react";
 import { Link, Navigate, useLocation, useSearchParams } from "react-router";
@@ -69,21 +71,23 @@ export function LobbyPage() {
     });
   }, [modesQuery.data, enabledModeIds, configQuery.data, form]);
 
+  const {t:club}=useTranslation("clubEntry");
   const classicEntry = formEntry(configQuery.data, "classic", "single");
 
+  const showClub = form==="single" && !!classicEntry;
   const modesFailure = modesQuery.isError ? describeFailure(modesQuery.error) : null;
   const configFailure = configQuery.isError ? describeFailure(configQuery.error) : null;
 
   return (
     <div className="uma-stack">
       {location.pathname === "/" && (legacyForm === "multiplayer" || legacyForm === "team") ? <Navigate replace to={legacyForm === "team" ? "/party" : "/friends"} /> : null}
-      <section className="uma-lobby-scene" aria-labelledby="lobby-title">
+      <section className={showClub?"uma-lobby-scene club-front":"uma-lobby-scene"} aria-labelledby="lobby-title">
         <div className="uma-lobby-scenery" style={{backgroundImage:`url("${pageScene(location.pathname)}")`}} aria-hidden="true" />
         <div className="uma-lobby-inner">
         <div className="uma-lobby-copy">
           <p className="uma-lobby-ribbon"><Flag aria-hidden="true" />{form === "single" ? theme("heroTag") : t("tag")}</p>
           <h1 id="lobby-title">{form === "single" ? <><span>{theme("heroFirst")}</span><span>{theme("heroSecond")}</span></> : t(form)}</h1>
-          <p className="uma-lobby-intro">{form === "single" ? theme("heroIntro") : t(form === "multiplayer" ? "friendIntro" : "eventIntro")}</p>
+          <p className="uma-lobby-intro">{showClub ? club("intro") : form === "single" ? theme("heroIntro") : t(form === "multiplayer" ? "friendIntro" : "eventIntro")}</p>
           <div className="uma-lobby-actions">
             {form === "single" && classicEntry ? <Button asChild variant="primary" size="primary"><Link to={classicEntry}>{t("start")}<ArrowRight aria-hidden="true" className="size-4" /></Link></Button> : null}
             {form !== "single" ? <Button asChild variant="secondary" size="primary"><Link to="/join">{t("join")}</Link></Button> : null}
@@ -91,15 +95,16 @@ export function LobbyPage() {
             <Button asChild variant="link"><Link to="/help">{t("rules")}</Link></Button>
           </div>
         </div>
-        <Suspense fallback={<div className="uma-character-stage" aria-hidden="true" />}><CharacterStage key={location.pathname} /></Suspense>
+        <Suspense fallback={<div className="uma-character-stage" aria-hidden="true" />}>{showClub?<Deck/>:<CharacterStage key={location.pathname} />}</Suspense>
         </div>
       </section>
 
 
+      {showClub?<ClubLinks/>:null}
       <section aria-labelledby="modes-heading" className="uma-stack uma-stack--tight">
         <div className="uma-section-head">
           <h2 id="modes-heading" className="u-fluid-task text-[var(--color-ink)]">
-            {t(`${form}Heading`)}
+            {showClub?club("solo"):t(`${form}Heading`)}
           </h2>
         </div>
 

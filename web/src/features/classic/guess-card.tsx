@@ -1,3 +1,4 @@
+import { RaceLink } from "../club/races";
 import "@/i18n/classic";
 import { useTranslation } from "@/i18n";
 import { characterName } from "@/i18n/entities";
@@ -57,7 +58,7 @@ function cellState(cell: NormalizedCell): "correct" | "near" | "wrong" | null {
   return cell.status === "unknown" ? null : cell.status;
 }
 
-function FieldCell({ cell, compact }: { cell: NormalizedCell; compact: boolean }) {
+function FieldCell({ cell, compact, row }: { row: NormalizedGuessRow; cell: NormalizedCell; compact: boolean }) {
   const {t}=useTranslation("classic");
   const meta = STATUS_META[cell.status];
   const { Icon } = meta;
@@ -74,7 +75,7 @@ function FieldCell({ cell, compact }: { cell: NormalizedCell; compact: boolean }
         compact ? "text-[length:var(--text-aux)]" : "text-sm",
       )}
     >
-      <span className="min-w-0 break-keep font-semibold">{displayClassicValue(cell)}</span>
+      <span className="min-w-0 break-keep font-semibold">{cell.field === "g1" ? <RaceLink id={row.characterId} name={characterName(row)} value={displayClassicValue(cell)} /> : displayClassicValue(cell)}</span>
       <span className="flex shrink-0 items-center gap-1">
         <Icon aria-hidden="true" className="size-3.5" />
         <span className="font-semibold">{t(`status.${cell.status}`)}</span>
@@ -84,9 +85,9 @@ function FieldCell({ cell, compact }: { cell: NormalizedCell; compact: boolean }
   );
 }
 
-function FieldRow({ cells, fields, compact }: { cells: NormalizedCell[]; fields: readonly ClassicField[]; compact: boolean }) {
+function FieldRow({ row, fields, compact }: { row: NormalizedGuessRow; fields: readonly ClassicField[]; compact: boolean }) {
   const {t}=useTranslation("classic");
-  const byField = new Map(cells.map((cell) => [cell.field, cell]));
+  const byField = new Map(row.cells.map((cell) => [cell.field, cell]));
   return (
     <div className={cn("grid gap-1.5", compact ? "grid-cols-2" : "grid-cols-3")}>
       {fields.map((field) => {
@@ -96,7 +97,7 @@ function FieldRow({ cells, fields, compact }: { cells: NormalizedCell[]; fields:
             <p className="mb-0.5 truncate text-[length:var(--text-aux)] text-[var(--color-muted)]">
               {t(`fields.${field}`)}
             </p>
-            <FieldCell cell={cell} compact={compact} />
+            <FieldCell row={row} cell={cell} compact={compact} />
           </div>
         );
       })}
@@ -171,7 +172,7 @@ export function GuessCard({ row, latest = false, className }: GuessCardProps) {
 
       {/* 手机：核心四项直接可见 */}
       <div className="mt-3">
-        <FieldRow cells={row.cells} fields={CORE_FIELDS} compact />
+        <FieldRow row={row} fields={CORE_FIELDS} compact />
       </div>
 
       {/* 其余五项：可折叠，展开后完整可达（ 要求不得丢失） */}
@@ -196,7 +197,7 @@ export function GuessCard({ row, latest = false, className }: GuessCardProps) {
         />
       </button>
       <div id={detailId} hidden={!expanded} className="mt-1">
-        {expanded ? <FieldRow cells={row.cells} fields={SECONDARY_FIELDS} compact /> : null}
+        {expanded ? <FieldRow row={row} fields={SECONDARY_FIELDS} compact /> : null}
       </div>
     </article>
   );
@@ -272,7 +273,7 @@ export function GuessTable({ rows }: { rows: NormalizedGuessRow[] }) {
                     >
                       <span className="inline-flex items-center gap-1">
                         <Icon aria-hidden="true" className="size-3.5" />
-                        <span className="font-semibold">{cell ? displayClassicValue(cell) : "—"}</span>
+                        <span className="font-semibold">{cell?.field === "g1" ? <RaceLink id={row.characterId} name={characterName(row)} value={displayClassicValue(cell)} /> : cell ? displayClassicValue(cell) : "—"}</span>
                         <span className="text-[length:var(--text-aux)] opacity-80">{t(`status.${cell?.status ?? "unknown"}`)}</span>
                       </span>
                     </td>
