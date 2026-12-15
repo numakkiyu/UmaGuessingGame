@@ -108,13 +108,13 @@ export function RoomLobbyView({ roomId }: { roomId: string }) {
   }
 
   return (
-    <div className="uma-stack">
+    <div className="uma-stack arena-room">
       <ConnectionBar
         status={connectionStatus}
         detail={connectionDetail(roomDisplayName(room, t("forms.matchmaking")), realtime.transport)}
       />
 
-      <section className="uma-panel p-5">
+      <section className="uma-panel arena-room-title p-5">
         <h1 className="u-fluid-task text-[var(--color-ink)]">{room.kind === "matchmaking" ? t("forms.matchmaking") : room.name}</h1>
         {/*
           ：不显示 room.status 原始值与 roomVersion。
@@ -131,7 +131,7 @@ export function RoomLobbyView({ roomId }: { roomId: string }) {
       {canStart && room.kind !== "solo" && room.kind !== "matchmaking" && room.inviteCode ? <section className="uma-card border-[var(--color-brand-green)] p-4" aria-labelledby="room-invitation"><h2 id="room-invitation" className="text-base font-bold">{t("invite")}</h2><div className="mt-3 flex flex-wrap items-center gap-3"><p className="text-sm">{t("codeLabel")}<strong className="uma-code select-all text-xl tracking-widest" data-testid="room-invite-code">{room.inviteCode}</strong></p><Button variant="secondary" onClick={() => void copyInvitation()}>{t("copyInvite")}</Button></div><p role="status" className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{t(copied || "inviteHint")}</p></section> : null}
 
       <RoomRoster room={room} />
-      {self.capabilities.includes("play") && room.kind !== "matchmaking" ? <Button className="w-full sm:w-fit" variant="secondary" disabled={updatingReady || starting} onClick={() => void toggleReady()}>{t(updatingReady ? "confirming" : self.ready ? "cancelReady" : "getReady")}</Button> : null}
+      {self.capabilities.includes("play") && room.kind !== "matchmaking" ? <Button className="arena-ready w-full sm:w-fit" variant="secondary" disabled={updatingReady || starting} onClick={() => void toggleReady()}>{t(updatingReady ? "confirming" : self.ready ? "cancelReady" : "getReady")}</Button> : null}
 
       {info ? (
         <Alert tone="danger" title={info.title}>
@@ -160,7 +160,7 @@ export function RoomLobbyView({ roomId }: { roomId: string }) {
       ) : null}
 
       {/* 开局控制在房主区；非房主只看到说明 */}
-      <section className="uma-card p-4">
+      <section className="arena-start-round uma-card p-4">
         {canStart ? (
           <>
             <h2 className="text-base font-bold text-[var(--color-ink)]">{t("start")}</h2>

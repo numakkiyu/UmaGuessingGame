@@ -1,0 +1,533 @@
+/* Compact screens and tablet */
+@media (min-width: 901px) and (max-width: 1120px) {
+  .arena-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .arena-categories button {
+    padding-inline: 12px;
+  }
+  .arena-tabs a {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 1023px) {
+  .arena-hud {
+    padding: 14px 4vw 4px;
+    gap: 12px;
+  }
+  .arena-user .uma-trainer-trigger {
+    max-width: 48px;
+    padding: 1px;
+  }
+  .arena-user .uma-trainer-trigger span {
+    display: none;
+  }
+  .arena-tabs a {
+    font-size: 16px;
+    padding-inline: 11px;
+  }
+  .arena-match .uma-match-header h1 {
+    font-size: 40px;
+  }
+  .arena-match .uma-match-header > section p {
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+  .arena-match .uma-match-pool {
+    padding-inline: 78px 16px;
+  }
+  .arena-match .uma-match-pool:after {
+    left: -75px;
+  }
+  .arena-pool-number {
+    font-size: 32px;
+  }
+}
+@media (max-width: 900px) {
+  .arena-social {
+    grid-template-columns: 100%;
+    gap: 14px;
+  }
+  .arena-social-lead {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding-inline: 3vw;
+  }
+  .arena-social-lead h1 {
+    font-size: 40px;
+  }
+  .arena-social-lead img {
+    width: 30%;
+    height: 135px;
+  }
+  .arena-social-actions {
+    justify-content: start;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .arena-social-actions .uma-button {
+    min-width: auto;
+  }
+  .arena-choices {
+    max-height: none;
+    overflow: visible;
+  }
+  .arena-library {
+    padding: 13px;
+    gap: 12px;
+  }
+  .arena-categories button {
+    padding-inline: 12px;
+  }
+  .arena-pools {
+    gap: 22px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .arena-match .uma-match-pool[aria-pressed="true"] {
+    translate: 4px 0;
+  }
+  .arena-pools > section.uma-panel {
+    padding: 0 13px 14px;
+  }
+  .arena-chosen p {
+    font-size: 13px;
+  }
+  .arena-pool-number {
+    font-size: 30px;
+  }
+  .arena-match .uma-match-pool .font-bold {
+    font-size: 17px;
+  }
+  .arena-match .uma-match-pool .font-bold svg {
+    display: none;
+  }
+  .arena-match .uma-match-pool .mt-3 {
+    font-size: 12px;
+  }
+  .arena-launch-banner > div {
+    padding: 15px 18px 21px;
+  }
+}
+@media (max-width: 740px) {
+  .arena-hud {
+    flex-wrap: wrap;
+    padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 3px
+      max(14px, env(safe-area-inset-left));
+  }
+  .arena-tabs {
+    order: 3;
+    width: 100%;
+    gap: 0;
+    min-width: 0;
+    padding: 3px;
+    min-height: 44px;
+  }
+  .arena-tabs a {
+    flex: 1;
+    font-size: 16px;
+    padding-inline: 4px;
+    min-height: 36px;
+    gap: 5px;
+  }
+  .arena-tabs a svg {
+    width: 16px;
+  }
+  .arena-user,
+  .arena-exit {
+    gap: 8px;
+  }
+  .arena-exit,
+  .arena-user > button {
+    min-height: 44px;
+    font-size: 17px;
+  }
+  .arena-exit {
+    padding: 0 14px;
+  }
+  .arena-user > button {
+    min-width: 44px;
+  }
+  .arena-user .uma-trainer-trigger img {
+    width: 38px;
+    height: 38px;
+  }
+  body .uma-main {
+    padding: 16px 14px max(27px, env(safe-area-inset-bottom));
+  }
+  .arena-match {
+    gap: 12px;
+  }
+  .arena-pools {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .arena-match .uma-match-header {
+    padding: 0;
+    align-items: center;
+    gap: 10px;
+  }
+  .arena-match .uma-match-header h1 {
+    font-size: clamp(23px, 6.9vw, 38px);
+    white-space: nowrap;
+    -webkit-text-stroke-width: 3px;
+  }
+  .arena-match .uma-match-header > section {
+    gap: 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+  }
+  .arena-match .uma-match-header > section p {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .arena-pool-list h2 {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+  }
+  .arena-pool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .arena-match .uma-match-pool {
+    padding: 9px 6px;
+    min-height: 69px;
+    border: 2px solid white;
+    border-radius: 12px 20px;
+    text-align: center;
+  }
+  .arena-match .uma-match-pool:after,
+  .arena-pool-number {
+    display: none;
+  }
+  .arena-match .uma-match-pool[aria-pressed="true"] {
+    translate: none;
+    box-shadow:
+      0 3px 0 #dc912d,
+      0 0 0 2px #ffbc35;
+  }
+  .arena-match .uma-match-pool .font-bold {
+    display: block;
+    font-size: clamp(14px, 3.8vw, 18px);
+    letter-spacing: 0;
+  }
+  .arena-match .uma-match-pool .mt-3 {
+    font-size: 11px;
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+  .arena-vs .uma-match-selected-art {
+    height: clamp(88px, 17dvh, 165px);
+  }
+  .arena-chosen h2 {
+    font-size: 20px;
+  }
+  .arena-chosen p,
+  .arena-pools .uma-panel > p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  .arena-pools details {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  .arena-pools .uma-button[data-variant="primary"] {
+    font-size: 22px;
+    min-height: 48px;
+    margin-top: 9px;
+  }
+  .arena-pools .uma-panel > p:last-child {
+    margin-top: 9px;
+    font-size: 12px;
+  }
+  .arena-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 9px;
+    padding: 0 0 4px;
+  }
+  .arena-library {
+    padding: 11px;
+    border-radius: 20px;
+  }
+  .arena-social-lead img {
+    height: 105px;
+  }
+  .arena-social-lead h1 {
+    font-size: 32px;
+    -webkit-text-stroke-width: 4px;
+  }
+  .arena-social-lead {
+    gap: 2px;
+    padding-inline: 0;
+  }
+  .arena-social-actions {
+    gap: 7px;
+  }
+  .arena-social-actions .uma-button {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+  .arena-social-actions .uma-button[data-variant="primary"] {
+    font-size: 17px;
+  }
+  .arena-social-actions .uma-button[data-variant="link"] {
+    display: none;
+  }
+  .arena-social-actions svg {
+    display: none;
+  }
+  .arena-categories {
+    width: 100%;
+    justify-content: space-around;
+    padding: 2px;
+    gap: 0;
+    min-height: 40px;
+  }
+  .arena-categories button {
+    padding-inline: 6px;
+    min-height: 36px;
+    font-size: 13px;
+    flex: auto;
+  }
+  .arena-choice {
+    padding: 10px 7px;
+    min-height: 135px;
+    border-radius: 12px 21px;
+  }
+  .arena-choice h3 {
+    font-size: 18px;
+  }
+  .arena-description {
+    font-size: 12px;
+    margin: 5px 0;
+    line-height: 1.38;
+  }
+  .arena-meta {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .arena-meta svg {
+    width: 12px;
+  }
+  .uma-main > div.arena-launch:has(> header) {
+    grid-template-columns: 100%;
+    max-width: 540px;
+    gap: 14px;
+  }
+  .arena-launch-banner {
+    grid-row: auto;
+    min-height: 145px;
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+    border-radius: 18px 36px;
+  }
+  .arena-launch-banner:after {
+    background: linear-gradient(
+      110deg,
+      transparent,
+      color-mix(in srgb, var(--accent) 84%, transparent) 45%,
+      #142853
+    );
+  }
+  .arena-launch-banner .arena-launch-art {
+    height: clamp(122px, 22vh, 199px);
+    align-self: end;
+  }
+  .arena-launch-banner > div {
+    padding: 12px 12px 12px 0;
+    text-align: left;
+  }
+  .arena-launch-banner h1 {
+    font-size: clamp(26px, 6vw, 36px);
+  }
+  .arena-launch-banner p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .arena-launch > section + section,
+  .arena-launch > details {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .arena-launch > section:first-of-type {
+    border-radius: 20px;
+    padding: 17px;
+  }
+  .arena-launch > section:first-of-type h2 {
+    font-size: 23px;
+  }
+  .arena-launch > section:first-of-type .uma-button[data-variant="primary"] {
+    min-height: 46px;
+    font-size: 21px;
+  }
+  .arena-launch > details summary {
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .uma-main > .uma-stack,
+  .uma-main > .uma-prose,
+  .uma-main > div:not(.arena-social, .arena-match, .uma-game-stage, .arena-launch):has(> form, > header) {
+    padding: 10px;
+    border-radius: 20px;
+  }
+  .uma-main > article.uma-prose > section {
+    padding: 14px;
+  }
+  .uma-app-shell:is([data-screen="events"], [data-screen="rooms"], [data-screen="join"])
+    .uma-main
+    > div:has(> header)
+    > header:first-child {
+    padding: 17px 24% 17px 15px;
+  }
+  .uma-main .uma-game-stage {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .uma-main .uma-game-stage > .flex:not(.uma-panel),
+  .uma-main .uma-game-stage > p {
+    background: #f4f8ffed;
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .uma-main .club-page > header {
+    margin-bottom: 14px;
+  }
+  .uma-main .club-page .club-guide {
+    padding: 16px 9px;
+  }
+  .uma-main .club-openers button {
+    font-size: 13px;
+    min-height: 100px;
+  }
+}
+@media (max-width: 1050px) and (orientation: landscape) {
+  body .stage-home .stage-tickets a strong {
+    font-size: 2.6vw;
+  }
+  body .stage-home .stage-tickets a:first-child strong {
+    font-size: 2.9vw;
+  }
+}
+@media (orientation: portrait), (max-width: 680px) and (min-height: 540px) {
+  body .stage-home .stage-tickets a strong,
+  body .stage-home .stage-tickets a:first-child strong {
+    font-size: clamp(16px, 4.85vw, 30px);
+    letter-spacing: 0;
+  }
+  body .stage-home .stage-tickets a {
+    border-radius: 11px 22px;
+  }
+}
+@media (max-width: 600px), (max-height: 539px) {
+  body .stage-home .stage-plate strong {
+    font-size: 17px;
+  }
+}
+:lang(ja) .stage-home .stage-tickets a strong,
+:lang(ja) .stage-home .stage-tickets a:first-child strong {
+  font-size: clamp(12px, 1.8vw, 30px);
+}
+@media (max-width: 740px) {
+  :lang(ja) .arena-tabs a {
+    font-size: 13px;
+  }
+  :lang(ja) .arena-tabs svg {
+    display: none;
+  }
+  :lang(ja) .arena-categories button {
+    font-size: 11px;
+    padding-inline: 3px;
+    white-space: normal;
+  }
+  :lang(ja) .arena-categories button:first-child {
+    flex-shrink: 0;
+  }
+  :lang(ja) .arena-match .uma-match-header {
+    flex-direction: column;
+  }
+  :lang(ja) .stage-home .stage-plate strong {
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px) {
+  :lang(ja) .arena-categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 20px;
+  }
+  :lang(ja) .arena-categories button {
+    font-size: 12px;
+  }
+  .arena-tabs a {
+    font-size: 14px;
+  }
+  .arena-tabs svg {
+    display: none;
+  }
+  .arena-categories button {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  .arena-match .uma-match-header > section p {
+    font-size: 10px;
+    padding: 3px 4px;
+  }
+  .arena-choice h3 {
+    font-size: 16px;
+  }
+  .arena-meta {
+    width: 70%;
+  }
+}
+
+@media (max-width: 740px) {
+  .arena-launch.arena-mode-start .arena-launch-banner {
+    grid-row: auto;
+  }
+  .uma-main .uma-game-stage .uma-concentration-game-heading,
+  .uma-main .uma-game-stage .uma-concentration-progress {
+    background: #f5fafff5;
+    padding: 11px 15px;
+    border-radius: 16px 16px 0 0;
+  }
+  .uma-main .uma-game-stage .uma-concentration-progress {
+    border-radius: 0 0 16px 16px;
+    margin-top: -17px;
+    padding-top: 4px;
+    box-shadow: var(--plate-shadow);
+  }
+  .uma-main .uma-game-stage[data-game-mode="strategy-race"] {
+    gap: 12px;
+  }
+  .uma-main .uma-game-stage [aria-labelledby="strategy-action"] [role="group"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .uma-main .uma-game-stage [aria-labelledby="strategy-action"] [role="group"] button {
+    padding: 8px;
+    min-height: 64px;
+  }
+  .uma-main .uma-game-stage [aria-labelledby="strategy-action"] button > span:first-child {
+    gap: 3px;
+  }
+  .uma-main .uma-game-stage [aria-labelledby="strategy-target"] {
+    padding: 11px;
+  }
+  .uma-main .uma-game-stage [aria-labelledby="strategy-target"] :is(.mt-4, .mt-3) {
+    margin-top: 6px;
+  }
+  .uma-main .uma-game-stage [aria-labelledby="strategy-target"] .uma-race-track__row {
+    background: #e2efff;
+  }
+  .uma-main .uma-game-stage [aria-labelledby="strategy-target"] .text-xl {
+    font-size: 17px;
+  }
+}

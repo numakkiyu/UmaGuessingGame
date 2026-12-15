@@ -1,5 +1,6 @@
 export const lobby = {
   "zh-Hans": {
+    all:"全部",
     playTime: { ownPace: "不限时，慢慢猜", memory: "记忆 8 秒 · 作答 90 秒", ninetySeconds: "限时 90 秒", threeMinutes: "限时 3 分钟", fourMinutes: "限时 4 分钟", strategy: "8 回合 · 每回合 20 秒", settings: "按本局设置", program: "按活动安排" }, partyPlayers: "按项目安排人数",
     tag: "赛马娘同好游玩会", title: "训练员，来弗一把！", intro: "从你最熟悉的马娘猜起，让九项线索带你找到答案", formats: "一个人挑战，和朋友较量，或一起办场娱乐杯",
     examples: "可猜角色示例", start: "开始经典弗一把", checking: "正在查看可用项目……", closed: "经典猜谜暂未开放", rules: "先看规则", duration: "约 {{minutes}} 分钟一局", noRegistration: "不用注册，随时开跑", withFriends: "和朋友一起玩", friendIntro: "输入朋友发来的房间分享码，一起玩", join: "加入房间", create: "创建好友房间", match: "随机找个对手", eventIntro: "聚会办比赛：分队、排节目、现场大屏", createEvent: "创建活动",
@@ -10,6 +11,7 @@ export const lobby = {
     available: "{{name}} · 可开局", availableLabel: "（可开局）", players: "建议人数", playersExact: "{{count}} 人", playersRange: "{{min}}–{{max}} 人", time: "预计时长", minutes: "约 {{minutes}} 分钟", difficulty: "适合：", unknown: "游玩项目",
   },
   "zh-Hant": {
+    all:"全部",
     playTime: { ownPace: "不限時，慢慢猜", memory: "記憶 8 秒 · 作答 90 秒", ninetySeconds: "限時 90 秒", threeMinutes: "限時 3 分鐘", fourMinutes: "限時 4 分鐘", strategy: "8 回合 · 每回合 20 秒", settings: "依本場設定", program: "依活動安排" }, partyPlayers: "依項目安排人數",
     tag: "賽馬娘同好遊戲會", title: "訓練員，來猜猜看！", intro: "先猜一位你最熟悉的賽馬娘，跟著九項提示找出答案", formats: "一個人挑戰、和朋友較量，或一起辦場同樂賽",
     examples: "可猜的角色範例", start: "開始猜角色", checking: "正在確認可玩的項目……", closed: "經典猜角色暫未開放", rules: "先看玩法", duration: "每局約 {{minutes}} 分鐘", noRegistration: "不用註冊，隨時開玩", withFriends: "和朋友一起玩", friendIntro: "輸入朋友傳來的房間代碼，一起玩", join: "加入房間", create: "建立好友房間", match: "隨機配對", eventIntro: "聚會來場同樂賽：分隊、安排項目，還能搭配現場大螢幕", createEvent: "建立活動",
@@ -20,6 +22,7 @@ export const lobby = {
     available: "{{name}} · 可以開始", availableLabel: "（可以開始）", players: "建議人數", playersExact: "{{count}} 人", playersRange: "{{min}}–{{max}} 人", time: "預計時間", minutes: "約 {{minutes}} 分鐘", difficulty: "遊玩建議：", unknown: "遊戲項目",
   },
   ja: {
+    all:"すべて",
     playTime: { ownPace: "時間制限なし", memory: "記憶 8 秒・回答 90 秒", ninetySeconds: "制限時間 90 秒", threeMinutes: "制限時間 3 分", fourMinutes: "制限時間 4 分", strategy: "全 8 ターン・各 20 秒", settings: "ルームの設定による", program: "イベントの進行による" }, partyPlayers: "種目に合わせて参加",
     tag: "ウマ娘好きのみんなで遊ぼう", title: "トレーナーさん、当ててみよう！", intro: "よく知っているウマ娘から予想して、九つのヒントで正解を探そう", formats: "一人で挑戦、フレンドと対戦、みんなで大会。好きな遊び方で！",
     examples: "クイズに登場するキャラクターの例", start: "キャラクター当てを始める", checking: "遊べるゲームを確認中……", closed: "キャラクター当ては現在遊べません", rules: "遊び方を確認", duration: "一回約 {{minutes}} 分", noRegistration: "登録不要、すぐに遊べます", withFriends: "フレンドと遊ぶ", friendIntro: "フレンドから届いたルームコードで、一緒に遊ぼう", join: "ルームに参加", create: "フレンドルームを作成", match: "対戦相手を探す", eventIntro: "集まりで大会を開催。チーム分けや種目の進行、会場の大画面表示にも対応", createEvent: "イベントを作成",

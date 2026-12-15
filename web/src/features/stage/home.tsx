@@ -1,3 +1,4 @@
+import { Fullscreen } from "@/components/uma/fullscreen";
 import bounds from "./bounds.json";
 import { useState, useRef, useEffect, type CSSProperties } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router";
@@ -13,7 +14,7 @@ import {
   Menu,
   School,
   Sunset,
-  PanelsTopLeft,
+  LogIn,
 } from "lucide-react";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { TrainerProfile } from "@/components/uma/trainer-profile";
@@ -97,6 +98,7 @@ function Settings() {
       <DialogContent aria-describedby={undefined} className="stage-settings">
         <DialogTitle>{t("menu")}</DialogTitle>
         <LanguageSelect fullWidth />
+        <Fullscreen />
         <Link to="/help">
           <BookOpen />
           {common("nav.help")}
@@ -105,9 +107,9 @@ function Settings() {
           <LibraryBig />
           {common("nav.sources")}
         </Link>
-        <Link to="/?layout=classic">
-          <PanelsTopLeft />
-          {t("baseline")}
+        <Link to="/join">
+          <LogIn />
+          {common("nav.join")}
         </Link>
         <small>{common("footer.copyright")}</small>
       </DialogContent>

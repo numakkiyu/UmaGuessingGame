@@ -121,7 +121,7 @@ function PracticeGame({initial}:{initial:Loaded}) {
   const view=manual??(wide?"table":"cards");
   return <GameStage mode="classic" illustration={false} className="flex flex-col gap-5">
     <header className="flex flex-wrap items-center justify-between gap-3">
-      <div className="min-w-0"><Link className="text-sm font-semibold text-[var(--color-blue-deep)] underline underline-offset-4" to="/play/classic">{t("practice")}</Link><h1 className="mt-1">{t("title")}</h1></div>
+      <div className="min-w-0"><Link className="text-sm font-semibold text-[var(--color-blue-deep)]" to="/play/classic">{t("practice")}</Link><h1 className="mt-1">{t("title")}</h1></div>
       <p className="text-sm text-[var(--color-muted)]">{t("attempts",{count:game.guesses.length})}</p>
     </header>
     {warning?<Alert tone="warning" title={t("warning")}>{warning}</Alert>:null}
@@ -132,7 +132,19 @@ function PracticeGame({initial}:{initial:Loaded}) {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start"><SearchInput className="w-full min-w-0 sm:flex-1" items={characters} onSelect={setSelected} excludeIds={excluded} disabled={busy||stale} hideLabel /><Button className="w-full shrink-0 sm:w-auto" variant="primary" size="primary" onClick={()=>{if(selected)void act(selected);}} disabled={!selected||busy||stale}>{t(busy?"saving":"guess")}</Button></div>
         {selected?<div className="uma-game-selected"><AvatarImage characterId={selected.characterId} src={selected.imagePath} alt="" size="sm"/><span className="font-semibold">{characterName(selected)}</span></div>:<p className="text-sm leading-6 text-[var(--color-muted)]">{t("chooseHint")}</p>}
       </section>:<section className="uma-panel uma-reveal-row grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-[var(--color-brand-green)] p-5 sm:flex" aria-labelledby="practice-result"><AvatarImage characterId={progress.answer.characterId} src={progress.answer.imagePath} alt="" size="lg"/><div className="min-w-0 flex-1"><h2 id="practice-result" className="text-lg font-extrabold">{t(progress.solved?"resultSolved":"resultAnswer")}</h2><p className="mt-1 text-xl font-bold text-[var(--color-action-green)]">{characterName(progress.answer)}</p><p className="mt-1 text-sm text-[var(--color-muted)]">{t(progress.solved?"resultCount":"resultTryAgain",{count:game.guesses.length})}</p></div><Button className="col-span-2 w-full sm:w-auto" variant="primary" onClick={()=>void again()} disabled={busy}><RotateCcw className="size-4" aria-hidden="true"/>{t("again")}</Button></section>}
-      <aside className="uma-game-quota"><GameCompanion mode="classic"/><div className="min-w-0"><strong className="tabular-nums">{t(progress.finished?progress.solved?"solved":"ended":"remaining",{count:progress.remainingWrong})}</strong><p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{t("attempts",{count:game.guesses.length})}</p></div></aside>
+      <aside className="uma-game-quota">
+        <GameCompanion mode="classic"/>
+        <div className="min-w-0">
+          <strong className="tabular-nums">
+            {t(progress.finished ? progress.solved ? "solved" : "ended" : "remaining", {count:progress.remainingWrong})}
+          </strong>
+          {!progress.finished && (
+            <div className="arena-attempts" aria-hidden="true" data-low={progress.remainingWrong <= 2}>
+              {Array.from({length:game.wrongBudget}, (_, i) => <span key={i} data-spent={i >= progress.remainingWrong}/>)}
+            </div>
+          )}
+        </div>
+      </aside>
     </div>
     {message?<p role="status" className="text-sm leading-6 text-[var(--color-ink)]">{message}</p>:null}
     <section ref={historyRef} className="uma-game-history min-w-0 space-y-4" aria-label={t("guesses")}>

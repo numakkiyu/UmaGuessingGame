@@ -1,0 +1,103 @@
+@media (prefers-reduced-motion: reduce) {
+  .uma-app-shell *,
+  .uma-app-shell *::before,
+  .uma-app-shell *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[data-motion="reduced"] .uma-app-shell *,
+[data-motion="reduced"] .uma-app-shell *::before,
+[data-motion="reduced"] .uma-app-shell *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.arena-fullscreen {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.uma-mobile-menu .arena-fullscreen {
+  margin-top: 14px;
+  background: white;
+  color: #243765;
+  border-radius: 14px;
+  padding: 0 15px;
+  width: 100%;
+  box-shadow: 0 3px 0 #bed1f0;
+}
+.arena-transition-art {
+  max-width: min(92vw, 540px);
+  height: min(77dvh, 132vw);
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px #27499430);
+}
+.uma-curtain-center {
+  width: min(90vw, 550px);
+}
+.uma-curtain-center:before {
+  background: radial-gradient(closest-side, #fffef2, #ffffffc9 58%, transparent);
+  filter: none;
+}
+.uma-route-curtain[data-active="true"] .uma-curtain-wing:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 37%, #fff7 46%, transparent 57%);
+  animation: arena-light 1.15s var(--snap) both;
+}
+.uma-match-curtain .mc-content .uma-panel {
+  background: linear-gradient(130deg, #ffffffed, #edf5ffef);
+  border-radius: 26px;
+  border: 3px solid white;
+  padding: clamp(16px, 3vw, 40px);
+  box-shadow: var(--plate-shadow);
+}
+.uma-match-curtain .mc-content h2 {
+  font: 600 clamp(26px, 3vw, 40px) var(--race-title);
+  color: #2254b8;
+}
+.uma-match-curtain .mc-timing {
+  color: #30467a;
+}
+.uma-match-curtain .mc-timing:after {
+  content: "";
+  width: min(80%, 280px);
+  height: 7px;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #5375e8, #8dedff, #ffc8fd, #5375e8) 0 0/200% 100%;
+  animation: arena-queue 2.1s linear infinite;
+}
+@keyframes arena-queue {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* Sweep across the principal action once on hover or keyboard focus */
+@media (hover: hover) {
+  .uma-main .uma-button[data-variant="primary"]:not(:disabled) {
+    position: relative;
+    overflow: hidden;
+  }
+  .uma-main .uma-button[data-variant="primary"]:is(:hover, :focus-visible):not(:disabled)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 34%, #fff5 48%, transparent 64%);
+    pointer-events: none;
+    animation: arena-sweep 0.68s cubic-bezier(0.2, 0.62, 0.32, 1) both;
+  }
+}
+@keyframes arena-sweep {
+  from {
+    transform: translateX(-95%);
+  }
+  to {
+    transform: translateX(95%);
+  }
+}

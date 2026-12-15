@@ -16,7 +16,7 @@ export function DeferredRouteCurtain({ stageEnabled = false }: { stageEnabled?: 
     // The stage plays its own entrance when returning from a game.
     if (stageEnabled && nextLocation.pathname === "/") {
       const params = new URLSearchParams(nextLocation.search);
-      if (!params.has("form") && params.get("layout") !== "classic") return false;
+      if (!["team","multiplayer"].includes(params.get("form")??"")) return false;
     }
     return !nextLocation.state?.umaMatchCurtain && !failed && !reduced && !document.hidden
       && canBlock.current && typeof Element.prototype.animate === "function"

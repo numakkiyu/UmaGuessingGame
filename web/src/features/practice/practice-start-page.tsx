@@ -1,3 +1,4 @@
+import { MenuCharacterArt } from "@/components/uma/menu-character-art";
 import { useConfirmation } from "@/lib/confirmation";
 import { LocalizedNotice } from "@/lib/player-notice";
 import { useEffect, useRef, useState } from "react";
@@ -79,9 +80,8 @@ export function PracticeStartPage() {
     if(!(await confirmAction({ns:"classic",key:"removeConfirm"},"remove")))return;
     try{await removePracticeGame(id);setGames(items=>items.filter(g=>g.gameId!==id));}catch{setMessage("removeFailed");}
   }
-  return <div className="mx-auto flex w-full max-w-4xl flex-col gap-5">
-    <header className="uma-panel relative overflow-hidden p-5 sm:p-7">
-      <div className="pointer-events-none absolute inset-0 bg-[url('/assets/ui/scenes/lobby-classroom.jpg')] bg-cover bg-center opacity-10" aria-hidden="true" />
+  return <div className="arena-launch" data-mode="classic">
+    <header className="arena-launch-banner"><MenuCharacterArt mode="classic" className="arena-launch-art" />
       <div className="relative"><p className="text-sm font-bold text-[var(--color-action-green)]">{t("tag")}</p>
         <h1 className="u-fluid-title mt-1 text-[var(--color-ink)]">{t("title")}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-muted)]">{t("intro")}</p>

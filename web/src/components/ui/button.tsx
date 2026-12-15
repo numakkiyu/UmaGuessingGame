@@ -32,7 +32,7 @@ const buttonVariants = cva(
         secondary:
           "border border-[var(--color-line-strong)] bg-[var(--color-panel)] text-[var(--color-ink)] hover:bg-[var(--color-panel-soft)]",
         ghost: "text-[var(--color-ink)] hover:bg-[var(--color-panel-soft)]",
-        link: "text-[var(--color-blue-deep)] underline-offset-4 hover:underline",
+        link: "text-[var(--color-blue-deep)]",
         danger: "bg-[var(--color-danger)] text-white hover:brightness-95",
       },
       size: {
@@ -63,7 +63,7 @@ export type ButtonProps = ComponentProps<"button"> &
 
 export function Button({ className, variant, size, block, asChild = false, ...props }: ButtonProps) {
   const Comp = asChild ? Slot : "button";
-  return <Comp className={cn(buttonVariants({ variant, size, block }), className)} {...props} />;
+  return <Comp data-variant={variant??"secondary"} className={cn(buttonVariants({ variant, size, block }), className)} {...props} />;
 }
 
 export { buttonVariants };

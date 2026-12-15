@@ -1,3 +1,4 @@
+import { MenuCharacterArt } from "@/components/uma/menu-character-art";
 import { useConfirmation } from "@/lib/confirmation";
 import "@/i18n/memory";
 import "@/i18n/practice-flow";
@@ -60,8 +61,8 @@ export function MemoryPracticeStartPage() {
     if (!(await confirmAction({ns:"practice",key:"removeConfirm"},"remove"))) return;
     try { await memoryStore.remove(id); setGames(items => items.filter(g => g.gameId !== id)); } catch { setMessage("removeFailed"); }
   }
-  return <div className="uma-prose mx-auto space-y-5">
-    <header className="uma-panel relative overflow-hidden p-5 sm:p-7"><div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[url('/assets/ui/scenes/lobby-classroom.jpg')] bg-cover bg-center opacity-10" /><div className="relative"><h1 className="u-fluid-title">{t("title")}</h1><p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{t("summary")}</p></div></header>
+  return <div className="arena-launch" data-mode="memory">
+    <header className="arena-launch-banner"><MenuCharacterArt mode="memory" className="arena-launch-art" /><div className="relative"><h1 className="u-fluid-title">{t("title")}</h1><p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{t("summary")}</p></div></header>
     <section className="uma-panel space-y-4 p-5" aria-labelledby="memory-practice-heading"><h2 id="memory-practice-heading" className="text-lg font-bold">{tp("practice")}</h2><p className="text-sm leading-6 text-[var(--color-muted)]">{t("hint")}</p>
       {warning ? <Alert tone="warning" title={tp("warning")}>{warning}</Alert> : null}
       {loading ? <p role="status">{tp("loading")}</p> : <Button variant="primary" size="primary" onClick={() => void (pack ? start() : prepare())} disabled={busy} block>{pack ? <Play className="size-4" aria-hidden="true" /> : <Download className="size-4" aria-hidden="true" />}{busy ? tp("busy") : pack ? t("startRound") : t("prepare")}</Button>}

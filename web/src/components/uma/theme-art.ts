@@ -15,10 +15,11 @@ export function pageScene(path: string): string {
   if (path === "/") return "/assets/ui/backgrounds/academy.webp";
   if (/^\/(party|events)(\/|$)/.test(path)) return "/assets/ui/backgrounds/concert-stage.webp";
   if (/^\/(friends|join|rooms)(\/|$)/.test(path)) return "/assets/ui/backgrounds/clubroom.webp";
-  if (/^\/matchmaking(?:\/|$)/.test(path)) return "/assets/ui/backgrounds/stage.webp";
+  if (/^\/matchmaking(?:\/|$)/.test(path)) return "/assets/ui/stage/track.webp";
   if (/^\/help(?:\/|$)/.test(path)) return "/assets/ui/scenes/results-riverside.jpg";
   if (/^\/sources(?:\/|$)/.test(path)) return "/assets/ui/backgrounds/academy.webp";
   if (/^\/(play|practice)\/(concentration|classic|sort|pedigree|race-rebuild|audio)/.test(path)) return "/assets/ui/scenes/lobby-classroom.jpg";
-  if (/^\/(play|practice|challenges)(\/|$)/.test(path)) return "/assets/ui/backgrounds/academy.webp";
+  if (/^\/(play|practice)\/(?:strategy-race|co-race-path|draft)/.test(path)) return "/assets/ui/stage/track.webp";
+  if (/^\/(play|practice|challenges)(\/|$)/.test(path)) return "/assets/ui/stage/academy.webp";
   return "/assets/ui/backgrounds/training-course.webp";
 }

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { Link, Navigate, useLocation } from "react-router";
+import { Navigate, useLocation } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Copy, RefreshCw } from "lucide-react";
+import { Copy, RefreshCw } from "lucide-react";
 import { usePublicConfig } from "@/lib/api/queries";
 import { useApi } from "@/lib/api";
 import { canPlay } from "@/lib/deployment/capabilities";
@@ -36,10 +36,6 @@ export default function ClubPage() {
   return (
     <section className={"club-page club-" + mode}>
       <header>
-        <Link to="/">
-          <ArrowLeft size={18} />
-          {t("back")}
-        </Link>
         <h1>{t(mode, { ns: "clubEntry" })}</h1>
       </header>
       {mode === "cards" ? (

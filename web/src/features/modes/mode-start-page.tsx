@@ -8,6 +8,7 @@ import { useCallback } from "react";
 import { Link } from "react-router";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { MenuCharacterArt } from "@/components/uma/menu-character-art";
 import { StartProgress } from "@/features/modes/start-progress";
 import { useStartRound } from "@/features/modes/use-start-round";
 import { canPlay } from "@/lib/deployment/capabilities";
@@ -15,7 +16,7 @@ import { useModes, usePublicConfig } from "@/lib/api/queries";
 import { describeUnavailable } from "@/lib/copy/unavailable";
 
 export type ModeStartConfig = {
-  modeId: keyof typeof modeRules["zh-Hans"];
+  modeId: keyof (typeof modeRules)["zh-Hans"];
   /** Game configuration is independent of localized presentation. */
   modeConfig?: Record<string, unknown>;
 };
@@ -23,13 +24,18 @@ export type ModeStartConfig = {
 export function ModeStartPage({ config }: { config: ModeStartConfig }) {
   const { t } = useTranslation(["entry", "modes", "modeRules", "common"]);
   const title = t(`${config.modeId}.name`, { ns: "modes" });
-  const summary = t(config.modeId === "strategy-race" && config.modeConfig?.practice === true ? "strategy-race.practiceSummary" : `${config.modeId}.summary`, { ns: "modeRules" });
+  const summary = t(
+    config.modeId === "strategy-race" && config.modeConfig?.practice === true
+      ? "strategy-race.practiceSummary"
+      : `${config.modeId}.summary`,
+    { ns: "modeRules" },
+  );
   const duration = t(`${config.modeId}.duration`, { ns: "modeRules" });
   const rules = t(`${config.modeId}.rules`, { ns: "modeRules", returnObjects: true }) as readonly string[];
   const modesQuery = useModes();
- const publicConfig = usePublicConfig();
- const soloAllowed = canPlay(publicConfig.data,config.modeId,"solo");
- const friendAllowed = canPlay(publicConfig.data,config.modeId,"friend");
+  const publicConfig = usePublicConfig();
+  const soloAllowed = canPlay(publicConfig.data, config.modeId, "solo");
+  const friendAllowed = canPlay(publicConfig.data, config.modeId, "friend");
   const displayName = usePlayerName();
 
   const controller = useStartRound({
@@ -41,9 +47,8 @@ export function ModeStartPage({ config }: { config: ModeStartConfig }) {
 
   const mode = (modesQuery.data ?? []).find((item) => item.modeId === config.modeId);
   // Translate admission diagnostics into player-facing explanations
-  const unavailable = mode && mode.availability !== "available"
-    ? describeUnavailable(config.modeId, mode.unavailableReason)
-    : null;
+  const unavailable =
+    mode && mode.availability !== "available" ? describeUnavailable(config.modeId, mode.unavailableReason) : null;
 
   /*
    * 需要多人才能开的玩法，不能在单人入口页让玩家直接点「开始对局」。
@@ -60,33 +65,42 @@ export function ModeStartPage({ config }: { config: ModeStartConfig }) {
   }, [controller]);
 
   return (
-    <div className="uma-prose mx-auto flex flex-col gap-5">
-      <header>
-        <h1 className="u-fluid-title text-[var(--color-ink)]">{title}</h1>
-        <p className="mt-2 text-base leading-7 text-[var(--color-ink)]">{summary}</p>
-        {duration ? (
-          <p className="mt-1 text-sm text-[var(--color-muted)]">{t("start.duration", { duration })}</p>
-        ) : null}
+    <div className="arena-launch arena-mode-start" data-mode={config.modeId}>
+      <header className="arena-launch-banner">
+        <MenuCharacterArt mode={config.modeId} className="arena-launch-art" />
+        <div>
+          <h1 className="u-fluid-title text-[var(--color-ink)]">{title}</h1>
+          <p className="mt-2 text-base leading-7 text-[var(--color-ink)]">{summary}</p>
+          {duration ? (
+            <p className="mt-1 text-sm text-[var(--color-muted)]">{t("start.duration", { duration })}</p>
+          ) : null}
+        </div>
       </header>
 
-      {unavailable ? (
-        <Alert tone="warning" title={unavailable.title}>
-          <p>{unavailable.detail}</p>
-        </Alert>
-      ) : null}
-
-      {!soloAllowed && !needsParty ? <Alert tone="info" title={t("start.soloClosed")}>{t("start.soloClosedDetail")}</Alert> : null}
-      {friendAllowed ? <Button asChild variant={needsParty ? "primary" : "secondary"} size="primary"><Link to={`/rooms/new?mode=${encodeURIComponent(config.modeId)}`}>{t("start.friend")}</Link></Button> : null}
       <section className="uma-panel flex flex-col gap-4 p-5" aria-labelledby="mode-start">
         <h2 id="mode-start" className="text-base font-bold text-[var(--color-ink)]">
           {t("start.settings")}
         </h2>
 
+        {unavailable ? (
+          <Alert tone="warning" title={unavailable.title}>
+            <p>{unavailable.detail}</p>
+          </Alert>
+        ) : null}
+
+        {!soloAllowed && !needsParty ? (
+          <Alert tone="info" title={t("start.soloClosed")}>
+            {t("start.soloClosedDetail")}
+          </Alert>
+        ) : null}
+        {friendAllowed ? (
+          <Button asChild variant={needsParty ? "primary" : "secondary"} size="primary">
+            <Link to={`/rooms/new?mode=${encodeURIComponent(config.modeId)}`}>{t("start.friend")}</Link>
+          </Button>
+        ) : null}
         {needsParty ? (
           <Alert tone="info" title={t("start.party", { count: mode?.minPlayers })}>
-            <p>
-              {t("start.partyDetail", { count: mode?.minPlayers })}
-            </p>
+            <p>{t("start.partyDetail", { count: mode?.minPlayers })}</p>
           </Alert>
         ) : null}
 
@@ -94,7 +108,9 @@ export function ModeStartPage({ config }: { config: ModeStartConfig }) {
           variant="primary"
           size="primary"
           onClick={onStart}
-          disabled={controller.running || Boolean(unavailable) || needsParty || !soloAllowed || publicConfig.isLoading}
+          disabled={
+            controller.running || Boolean(unavailable) || needsParty || !soloAllowed || publicConfig.isLoading
+          }
           block
         >
           {controller.running ? t("start.busy") : t("start.play")}
@@ -124,7 +140,7 @@ export function ModeStartPage({ config }: { config: ModeStartConfig }) {
         </ul>
       </details>
 
-      <div className="flex flex-col gap-2 border-t border-[var(--color-line)] pt-4 sm:flex-row">
+      <div className="arena-start-links">
         <Button asChild variant="secondary" size="primary">
           <Link to="/play/classic">{t("start.classic")}</Link>
         </Button>

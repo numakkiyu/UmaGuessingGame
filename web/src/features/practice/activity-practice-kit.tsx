@@ -1,3 +1,4 @@
+import { MenuCharacterArt } from "@/components/uma/menu-character-art";
 import { subscribePracticeChanges } from "@/lib/local/practice-channel";
 import { useConfirmation } from "@/lib/confirmation";
 import "@/i18n/practice-flow";
@@ -72,8 +73,8 @@ export function ActivityPracticeStart<P, G extends PracticeBase>({ adapter: a, c
     if (!(await confirmAction({ns:"practice",key:"removeConfirm"},"remove"))) return;
     try { await a.store.remove(id); setGames(items => items.filter(g => g.gameId !== id)); } catch { setMessage("removeFailed"); }
   }
-  return <div className="uma-prose mx-auto space-y-5">
-    <header className="uma-panel relative overflow-hidden p-5 sm:p-7"><div className="pointer-events-none absolute inset-0 bg-[url('/assets/ui/scenes/lobby-classroom.jpg')] bg-cover bg-center opacity-10" aria-hidden="true" /><div className="relative"><h1 className="u-fluid-title">{a.title}</h1><p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{a.summary}</p></div></header>
+  return <div className="arena-launch" data-mode={a.modeId}>
+    <header className="arena-launch-banner"><MenuCharacterArt mode={a.modeId} className="arena-launch-art" /><div className="relative"><h1 className="u-fluid-title">{a.title}</h1><p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{a.summary}</p></div></header>
     <section className="uma-panel space-y-4 p-5" aria-labelledby="activity-start-heading"><h2 id="activity-start-heading" className="text-lg font-bold">{t("practice")}</h2><p className="text-sm leading-6 text-[var(--color-muted)]">{a.hint}</p>
       {warning ? <Alert tone="warning" title={t("warning")}>{warning}</Alert> : null}
       {options}
