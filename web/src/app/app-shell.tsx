@@ -10,13 +10,14 @@ import { SiteFooter } from "@/components/uma/site-footer";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { usePublicConfig } from "@/lib/api/queries";
-import { anyCanPlay } from "@/lib/deployment/capabilities";
+import { anyCanPlay, canPlay } from "@/lib/deployment/capabilities";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/i18n";
 import { LanguageSelect } from "@/i18n/language-select";
 import { TrainerProfile } from "@/components/uma/trainer-profile";
 import { DeferredRouteCurtain } from "@/components/uma/deferred-route-curtain";
 import { pageScene } from "@/components/uma/theme-art";
+const Stage = lazy(() => import("@/features/stage/home"));
 const ConfirmationDialog = lazy(() => import("@/components/uma/confirmation-dialog").then(m => ({default:m.ConfirmationDialog})));
 
 const NAV_ITEMS = [
@@ -61,10 +62,15 @@ function NavLinks({ onNavigate, primary = false, menu = false }: {onNavigate?:()
 }
 
 export function AppShell() {
-  const config = usePublicConfig().data;
+  const { data: config, isPending } = usePublicConfig();
   const [menuOpen,setMenuOpen]=useState(false);
   const { t } = useTranslation("common");
   const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const home = location.pathname === "/" && !params.has("form") && params.get("layout") !== "classic";
+  const stageEnabled = canPlay(config, "classic", "local");
+  const stage = home && (isPending || stageEnabled);
+  const loading = <div className="grid min-h-screen place-items-center" role="status">{t("state.loading")}</div>;
   const { t: themeT } = useTranslation("theme");
   // 对局页（/rooms/*）用精简页脚；大厅、说明、来源页保留完整页脚
   const inRound = /^\/(rooms|play|practice|challenges|events|join|matchmaking)(\/|$)/.test(location.pathname);
@@ -83,13 +89,13 @@ export function AppShell() {
 
   return (
     <AccountConfigContext.Provider value={config?.accounts}><MatchCurtainProvider><div className="uma-app-shell">
-      <div className="uma-page-backdrop" style={{ backgroundImage: `url("${pageScene(location.pathname)}")` }} aria-hidden="true" />
+      {!stage && <div className="uma-page-backdrop" style={{ backgroundImage: `url("${pageScene(location.pathname)}")` }} aria-hidden="true" />}
       {/* 键盘用户第一站 */}
       <a href="#main-content" className="uma-skip-link">
         {t("nav.skip")}
       </a>
 
-      <header className="uma-header">
+      {!stage && <header className="uma-header">
         <div className="uma-header__inner">
           <SiteBrand compact showTitle={false} accentName subtitle={themeT("subtitle")} className="uma-header-brand" />
 
@@ -134,10 +140,10 @@ export function AppShell() {
             </Sheet>
           </div>
         </div>
-      </header>
+      </header>}
 
-      <main id="main-content" className="uma-main" tabIndex={-1}>
-        <Outlet />
+      <main id="main-content" className={stage ? "stage-main" : "uma-main"} tabIndex={-1}>
+        {stage ? <Suspense fallback={loading}>{isPending ? loading : <Stage />}</Suspense> : <Outlet />}
       </main>
 
       {/*
@@ -145,13 +151,13 @@ export function AppShell() {
         推到很远。信息没有删除——精简页脚保留版权声明和两个入口，完整内容在 /sources 与
         /help 里。
       */}
-      <SiteFooter compact={inRound} />
+      {!stage && <SiteFooter compact={inRound} />}
       <Suspense fallback={null}><ConfirmationDialog /></Suspense>
       {config?.accounts?.enabled ? <Suspense fallback={null}><AccountRuntime /></Suspense> : null}
-      <nav className="uma-bottom-nav" aria-label={t("nav.main")}>
+      {!stage && <nav className="uma-bottom-nav" aria-label={t("nav.main")}>
         {[["/", "nav.single", Home], ["/matchmaking", "nav.matchmaking", Swords], ["/friends", "nav.friends", Users], ["/party", "nav.party", Flag]].filter(([to]) => to !== "/matchmaking" || (config?.matchmakingLobbyEnabled !== false && anyCanPlay(config,"matchmaking"))).map(([to, label, Icon]) => { const Mark = Icon as typeof Home; return <NavLink key={String(to)} to={String(to)} end={to === "/"}><Mark aria-hidden="true" /><span>{t(String(label))}</span></NavLink>; })}
-      </nav>
-      <DeferredRouteCurtain />
+      </nav>}
+      <DeferredRouteCurtain stageEnabled={stageEnabled} />
     </div></MatchCurtainProvider></AccountConfigContext.Provider>
   );
 }

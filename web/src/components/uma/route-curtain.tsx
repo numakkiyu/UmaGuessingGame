@@ -18,7 +18,7 @@ const stories = [
   ["story-anime-6.webp", "story-game-6.webp"],
   ["story-anime-7.webp", "story-game-7.webp"],
 ] as const;
-type Visual = { left: string; right: string; runner: string; quote: typeof characters[number] };
+type Visual = { portrait?: string; left: string; right: string; runner: string; quote: typeof characters[number] };
 const sleep = (ms: number, signal: AbortSignal) => new Promise<void>(resolve => {
   if (signal.aborted) { resolve(); return; }
   const done = () => { clearTimeout(timer); signal.removeEventListener("abort", done); resolve(); };
@@ -51,12 +51,19 @@ export function RouteCurtain({ blocker, allowBlocking, reduced }: RouteCurtainPr
     const abort = new AbortController(); controller.current = abort;
     const pair = warmStory.current;
     warmStory.current = pickDifferent(stories, pair);
-    const next: Visual = { left: pair[0], right: pair[1], runner: previous.current ? pickDifferent(runners, previous.current.runner) : warmRunner.current, quote: pickDifferent(characters, previous.current?.quote) };
+    const portrait = document.querySelector<HTMLImageElement>(".stage-actor:not(.stage-outgoing) img")?.src;
+    const leavingStage = !!portrait;
+    const next: Visual = { portrait, left: pair[0], right: pair[1], runner: previous.current ? pickDifferent(runners, previous.current.runner) : warmRunner.current, quote: pickDifferent(characters, previous.current?.quote) };
     previous.current = next; setVisual(next);
     const main = document.getElementById("main-content");
     if (main) { main.inert = true; main.setAttribute("aria-busy", "true"); }
     const motion = (element: Element, frames: Keyframe[], duration: number, delay = 0) => {
-      const animation = element.animate(frames, { duration, delay, fill: "forwards", easing: "cubic-bezier(.2,0,0,1)" });
+      const animation = element.animate(frames, {
+        duration: leavingStage ? duration * .75 : duration,
+        delay: leavingStage ? delay * .72 : delay,
+        fill: "forwards",
+        easing: leavingStage ? "cubic-bezier(.25,.76,.24,1)" : "cubic-bezier(.2,0,0,1)",
+      });
       animations.current.push(animation); return animation.finished.catch(() => undefined);
     };
     async function run() {
@@ -67,7 +74,9 @@ export function RouteCurtain({ blocker, allowBlocking, reduced }: RouteCurtainPr
         await Promise.all([
           motion(left, [{ transform: "translateX(-101%)" }, { transform: "translateX(-48%)", offset: .48 }, { transform: "translateX(0)" }], 390),
           motion(right, [{ transform: "translateX(101%)" }, { transform: "translateX(48%)", offset: .48 }, { transform: "translateX(0)" }], 390),
-          motion(center, [{ opacity: 0 }, { opacity: 1 }], 160, 300),
+          motion(center, leavingStage
+            ? [{ opacity: 0, scale: .9 }, { opacity: 1, scale: 1.035, offset: .7 }, { opacity: 1, scale: 1 }]
+            : [{ opacity: 0 }, { opacity: 1 }], 160, 300),
         ]);
         if (abort.signal.aborted) return;
         allowBlocking(false);
@@ -78,10 +87,10 @@ export function RouteCurtain({ blocker, allowBlocking, reduced }: RouteCurtainPr
           while (!abort.signal.aborted && document.querySelector("[data-route-loading]") && performance.now() - began < 7400) await sleep(50, abort.signal);
           if (abort.signal.aborted) return;
           const pictures = [...document.querySelectorAll<HTMLImageElement>("#main-content img:not([loading=lazy])")].map(image => image.decode().catch(() => undefined));
-          await Promise.all([...pictures, decode(artRoot + next.left), decode(artRoot + next.right), decode(artRoot + "runners/" + next.runner), decode(pageScene(window.location.pathname))]);
+          await Promise.all([...pictures, decode(artRoot + next.left), decode(artRoot + next.right), leavingStage ? undefined : decode(artRoot + "runners/" + next.runner), decode(pageScene(window.location.pathname))]);
         };
         let path = window.location.pathname;
-        await Promise.all([sleep(1000, abort.signal), Promise.race([ready(), sleep(7500, abort.signal)])]);
+        await Promise.all([sleep(leavingStage ? 460 : 1000, abort.signal), Promise.race([ready(), sleep(7500, abort.signal)])]);
         while (!abort.signal.aborted && path !== window.location.pathname && performance.now() - began < 7500) { path = window.location.pathname; await Promise.race([ready(), sleep(7500 - (performance.now() - began), abort.signal)]); }
         if (abort.signal.aborted) return;
         await Promise.all([
@@ -124,13 +133,21 @@ export function RouteCurtain({ blocker, allowBlocking, reduced }: RouteCurtainPr
 
   useEffect(() => {
     if (visual || reduced || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
-    const timer = setTimeout(() => { for (const file of [...warmStory.current, "runners/" + warmRunner.current]) void decode(artRoot + file); }, 1800);
+    const timer = setTimeout(() => {
+      for (const file of warmStory.current) void decode(artRoot + file);
+      if (!document.querySelector(".stage-main")) void decode(artRoot + "runners/" + warmRunner.current);
+    }, 1800);
     return () => clearTimeout(timer);
   }, [reduced, visual]);
 
   return <div className="uma-route-curtain" ref={root} data-active={!!visual} data-story={visual?.left} aria-hidden="true">
     <div className="uma-curtain-wing uma-curtain-left"><img src={visual ? artRoot + visual.left : undefined} alt="" /><span /></div>
     <div className="uma-curtain-wing uma-curtain-right"><img src={visual ? artRoot + visual.right : undefined} alt="" /><span /></div>
-    <div className="uma-curtain-center"><div className="uma-runner-disc"><img src={visual ? artRoot + "runners/" + visual.runner : undefined} alt="" width={248} height={248} /></div><figure><blockquote>{visual ? stage(`${visual.quote.key}.quote`) : ""}</blockquote><figcaption>{visual ? stage(`${visual.quote.key}.name`) : ""}</figcaption></figure></div>
+    <div className="uma-curtain-center">
+      {visual?.portrait ? <img alt="" src={visual.portrait} style={{height:"min(86dvh, 142vw)", objectFit:"contain"}} /> : <>
+        <div className="uma-runner-disc"><img src={visual ? artRoot + "runners/" + visual.runner : undefined} alt="" width={248} height={248} /></div>
+        <figure><blockquote>{visual ? stage(`${visual.quote.key}.quote`) : ""}</blockquote><figcaption>{visual ? stage(`${visual.quote.key}.name`) : ""}</figcaption></figure>
+      </>}
+    </div>
   </div>;
 }

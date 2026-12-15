@@ -6,13 +6,22 @@ import { canAnimateRoute } from "./route-curtain-policy";
 export type RouteCurtainProps = { blocker: Blocker; allowBlocking: (allowed: boolean) => void; reduced: boolean };
 
 /** Decoration loads after first paint; a failed download must not block navigation. */
-export function DeferredRouteCurtain() {
+export function DeferredRouteCurtain({ stageEnabled = false }: { stageEnabled?: boolean }) {
   const { reduced } = useReducedMotion();
   const canBlock = useRef(true);
   const allowBlocking = useCallback((allowed: boolean) => { canBlock.current = allowed; }, []);
   const [Curtain, setCurtain] = useState<ComponentType<RouteCurtainProps> | null>(null);
   const [failed, setFailed] = useState(false);
-  const blocker = useBlocker(({ currentLocation, nextLocation }) => !nextLocation.state?.umaMatchCurtain && !failed && !reduced && !document.hidden && canBlock.current && typeof Element.prototype.animate === "function" && canAnimateRoute(currentLocation.pathname, nextLocation.pathname));
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => {
+    // The stage plays its own entrance when returning from a game.
+    if (stageEnabled && nextLocation.pathname === "/") {
+      const params = new URLSearchParams(nextLocation.search);
+      if (!params.has("form") && params.get("layout") !== "classic") return false;
+    }
+    return !nextLocation.state?.umaMatchCurtain && !failed && !reduced && !document.hidden
+      && canBlock.current && typeof Element.prototype.animate === "function"
+      && canAnimateRoute(currentLocation.pathname, nextLocation.pathname);
+  });
   useEffect(() => {
     let active = true;
     void import("./route-curtain").then(module => {
