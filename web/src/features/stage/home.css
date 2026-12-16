@@ -373,45 +373,46 @@
   gap: clamp(14px, 2.85vh, 36px);
 }
 .stage-tickets a {
-  --color: #72ce2b;
-  --dark: #349529;
-  --light: #e8ff71;
+  --color: #175675;
+  --dark: #112b4c;
+  --light: #0e8e88;
   position: relative;
   display: flex;
   align-items: center;
   height: clamp(75px, 11.2vh, 145px);
   border-radius: 16px 36px 16px 36px;
   transform: skewX(-9deg);
-  background: linear-gradient(164deg, var(--light), var(--color) 65%);
-  border: 4px solid white;
+  background: linear-gradient(112deg, var(--dark), var(--color) 46%, var(--light));
+  border: 2px solid #e9f5ff;
   box-shadow:
-    0 5px 0 var(--dark),
-    0 9px 0 #ffffffc2,
+    0 4px 0 var(--dark),
+    inset 5px 0 var(--light),
     0 14px 25px #1324534d;
   animation: stage-pick 0.61s 0.055s var(--ease) backwards;
   overflow: hidden;
 }
 .stage-tickets a[data-entry="classic"] {
+  border-color: #ffeca1;
   height: clamp(94px, 14vh, 172px);
   width: 110%;
   margin-left: -7%;
 }
 .stage-tickets [data-entry="matchmaking"] {
-  --light: #9bfbff;
-  --color: #339cec;
-  --dark: #3367ca;
+  --light: #365abc;
+  --color: #1e3569;
+  --dark: #162b59;
   animation-delay: 0.17s;
 }
 .stage-tickets [data-entry="friends"] {
-  --light: #ffe995;
-  --color: #ffb039;
-  --dark: #dc6e26;
+  --light: #117e94;
+  --color: #1e496c;
+  --dark: #14344f;
   animation-delay: 0.24s;
 }
 .stage-tickets [data-entry="party"] {
-  --light: #ffd4f6;
-  --color: #f776aa;
-  --dark: #c0468e;
+  --light: #974d91;
+  --color: #523b78;
+  --dark: #332358;
   animation-delay: 0.31s;
 }
 .stage-ticket-art {
@@ -420,7 +421,7 @@
   overflow: hidden;
   background: repeating-linear-gradient(118deg, transparent 0 12px, #fff9 12px 13px, transparent 13px 20px);
   background-size: 120% 100%;
-  mask-image: linear-gradient(115deg, #0002 0 32%, black 50%);
+  mask-image: linear-gradient(106deg, transparent 16%, #0003 36%, black 62%);
 }
 .stage-ticket-art img {
   width: 76%;
@@ -1421,5 +1422,51 @@
 @media (max-width: 680px) {
   .stage-weather i:nth-child(even) {
     display: none;
+  }
+}
+
+/* A wider feature image with the two social entries paired underneath */
+@media (min-width: 1051px) and (orientation: landscape) and (min-height: 621px) {
+  .stage-tickets {
+    width: clamp(365px, 33vw, 600px);
+    right: max(4.7vw, env(safe-area-inset-right));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2.3vh, 28px) clamp(22px, 3vh, 32px);
+  }
+  .stage-tickets :is([data-entry="classic"], [data-entry="matchmaking"], .stage-directory) {
+    grid-column: 1/-1;
+  }
+  .stage-tickets a[data-entry="classic"] {
+    height: clamp(122px, 20vh, 240px);
+    width: 103%;
+    margin-left: -1.5%;
+    box-shadow: inset 7px 0 #ffe28c, 0 4px 0 #9c662a, 0 9px 26px #12224559;
+  }
+  .stage-tickets a[data-entry="classic"] img {
+    object-position: 50% 34%;
+  }
+  .stage-tickets a:is([data-entry="friends"], [data-entry="party"]) {
+    align-items: end;
+    height: clamp(95px, 14vh, 170px);
+    padding-bottom: 9px;
+  }
+  .stage-tickets :is([data-entry="friends"], [data-entry="party"]) .stage-ticket-art {
+    mask-image: linear-gradient(#000 5%, #0009 51%, transparent 94%);
+  }
+  .stage-tickets :is([data-entry="friends"], [data-entry="party"]) img {
+    width: 108%;
+    mask-image: none;
+  }
+  body .stage-home .stage-tickets a:is([data-entry="friends"], [data-entry="party"]) strong {
+    font-size: clamp(19px, 1.8vw, 32px);
+  }
+  .stage-tickets a:is([data-entry="friends"], [data-entry="party"]) > svg {
+    width: 18px;
+    height: 22px;
+  }
+  body .stage-home .stage-directory {
+    width: 80%;
+    justify-content: center;
+    margin-top: 1px;
   }
 }

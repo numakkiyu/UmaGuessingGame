@@ -1,0 +1,676 @@
+/* Themed surfaces load with GameStage, including local and network games. */
+.uma-main .uma-game-stage[data-game-mode] {
+  --team: #1558a3;
+  --light: #57e4d3;
+  --land: url(/assets/ui/stage/academy.webp);
+  --game-shadow: 0 3px #aec4de, 0 8px 17px #1529521c;
+  --color-brand-green-soft: #d3f7ec;
+  --color-action-green: #076b63;
+  --color-correct: #adedd8;
+  --color-near: #ffe09e;
+  --color-wrong: #e1e8f3;
+  --ice: color-mix(in srgb, var(--team) 8%, white);
+  background: linear-gradient(128deg, #effaffef, #e6effaf5);
+  border: 1px solid white;
+  padding: clamp(10px, 1.1vw, 18px);
+  gap: 15px;
+  border-radius: 24px;
+  box-shadow: 0 12px 34px #142c534d;
+}
+.uma-main
+  .uma-game-stage:is(
+    [data-game-mode="memory"],
+    [data-game-mode="pedigree"],
+    [data-game-mode="sort"],
+    [data-game-mode="clue-puzzle"]
+  ) {
+  --team: #6047ad;
+  --light: #d8b5ff;
+  --land: url(/assets/ui/backgrounds/clubroom.webp);
+}
+.uma-main
+  .uma-game-stage:is(
+    [data-game-mode="strategy-race"],
+    [data-game-mode="race-rebuild"],
+    [data-game-mode="co-race-path"],
+    [data-game-mode="aptitude-grid"]
+  ) {
+  --team: #006969;
+  --light: #c1f584;
+  --land: url(/assets/ui/stage/track.webp);
+}
+.uma-main
+  .uma-game-stage:is(
+    [data-game-mode="draft"],
+    [data-game-mode="audio"],
+    [data-game-mode="creative"],
+    [data-game-mode="rapport"],
+    [data-game-mode="concentration"]
+  ) {
+  --team: #933868;
+  --light: #ffca87;
+  --land: url(/assets/ui/scenes/event-stage.jpg);
+}
+.uma-main .uma-game-stage:is([data-game-mode="trade"], [data-game-mode="bluff"]) {
+  --team: #2b428c;
+  --light: #ffc865;
+  --land: url(/assets/ui/scenes/lobby-classroom.jpg);
+}
+.uma-main
+  .uma-game-stage[data-game-mode]
+  > :is(header, section):has(h1):not(.uma-concentration-welcome, .uma-concentration-result) {
+  position: relative;
+  background:
+    linear-gradient(104deg, #122849 0%, var(--team) 35%, #152f59a8 76%, #18294fab),
+    var(--land) center 53% / cover;
+  color: white;
+  border: 0;
+  border-left: 6px solid var(--light);
+  border-radius: 15px 30px 15px 15px;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--team) 30%, white);
+  padding-block: 14px;
+  min-height: 0;
+  --color-muted: #edf7ff;
+  --color-blue-deep: #bbfaff;
+}
+.uma-main .uma-game-stage[data-illustration="true"] > :is(header, section):has(h1) {
+  padding-inline-end: 122px;
+  min-height: 102px;
+}
+.uma-main .uma-game-stage[data-illustration="true"] > :is(header, section):has(h1):after {
+  width: 108px;
+  height: 106px;
+  right: 8px;
+  filter: drop-shadow(0 3px 2px #18315a66);
+}
+.uma-main
+  .uma-game-stage[data-game-mode]
+  > :is(header, section):not(.uma-concentration-welcome, .uma-concentration-result)
+  h1 {
+  font: 500 clamp(24px, 2.5vw, 38px) / 1.25 var(--race-title);
+  color: white;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 4px #11254966;
+}
+.uma-main .uma-game-stage > header:has(h1) :is(p.tabular-nums, [role="timer"]),
+.uma-main .uma-game-stage[data-game-mode="classic"] > header > p {
+  color: #fff3ba;
+  font-weight: 700;
+  background: #102642e6;
+  border: 1px solid #ffffff42;
+  padding: 7px 13px;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.uma-main .uma-game-stage > header:has(h1) p[data-urgent="true"] {
+  background: #a72541;
+  color: #fff;
+}
+.uma-main .uma-game-stage[data-game-mode] :is(.uma-panel, .uma-game-history, .uma-game-answer, .uma-card) {
+  border-radius: 16px;
+  border: 1px solid white;
+  box-shadow: var(--game-shadow);
+  background: linear-gradient(120deg, #fff 45%, var(--ice) 150%);
+}
+.uma-main .uma-game-stage[data-game-mode] :is(.uma-panel, .uma-game-history, .uma-game-answer) h2 {
+  color: var(--team);
+  font: 600 clamp(18px, 1.55vw, 24px) / 1.4 var(--race-title);
+  letter-spacing: 0.025em;
+}
+.uma-main .uma-game-stage[data-game-mode] details.uma-disclosure {
+  background: var(--ice);
+  padding: 10px 14px;
+  border: 1px solid white;
+}
+.uma-main .uma-game-stage details summary {
+  color: var(--team);
+  align-content: center;
+  min-height: 38px;
+}
+.uma-main .uma-game-stage aside > div.flex:has(> .uma-button[data-variant="ghost"]) {
+  gap: 10px;
+}
+.uma-main .uma-game-stage aside > div.flex:has(> .uma-button) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.uma-main .uma-game-stage .uma-button[data-variant="ghost"]:not(:disabled) {
+  background: #ffffffc7;
+  border: 1px solid #c4d7e7;
+  color: #324e70;
+}
+.uma-main .uma-game-stage[data-game-mode] :is([aria-labelledby$="-result"], .uma-reveal-row) {
+  background: linear-gradient(105deg, #fff, #fff6d9 80%, #ffebbd);
+  border-left: 5px solid #efab34;
+}
+.uma-main .uma-game-stage[data-game-mode] .uma-game-quota {
+  background: linear-gradient(117deg, #15325e 10%, #12668b);
+  border: 0;
+}
+.uma-main .uma-game-stage .uma-game-quota strong {
+  color: white;
+}
+.uma-main .uma-game-stage .arena-attempts span:not([data-spent="true"]) {
+  background: #56edc3;
+}
+.uma-main .uma-game-stage .arena-attempts[data-low="true"] span:not([data-spent="true"]) {
+  background: #ffb356;
+}
+.uma-main .uma-game-stage .arena-attempts span[data-spent="true"] {
+  background: #112e50;
+  box-shadow: none;
+}
+.uma-main .uma-game-stage .uma-game-selected {
+  background: #dcf6f1;
+}
+.uma-main .uma-game-stage .uma-game-tools {
+  padding-top: 10px;
+}
+.uma-main .uma-game-stage .uma-game-tools button {
+  min-height: 42px;
+}
+.uma-main .uma-game-stage :is(.uma-sort-table, .uma-guess-table) thead th {
+  background: var(--team);
+  color: white;
+  padding-block: 10px;
+}
+.uma-main .uma-game-stage .uma-sort-board {
+  background: #fff;
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: var(--game-shadow);
+}
+.uma-main .uma-game-stage .uma-sort-table {
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+.uma-main .uma-game-stage .uma-sort-table tr > *:first-child {
+  border-radius: 10px 0 0 10px;
+}
+.uma-main .uma-game-stage .uma-sort-table tr > *:last-child {
+  border-radius: 0 10px 10px 0;
+}
+.uma-main .uma-game-stage .uma-sort-table tbody :is(td, th) {
+  background: var(--ice);
+  padding-block: 5px;
+  border: none;
+}
+.uma-main .uma-game-stage .uma-sort-table tbody .uma-sort-table__row--tied > * {
+  background: #fff1c4;
+}
+.uma-main .uma-game-stage .uma-sort-table__rank > .uma-code {
+  background: var(--team);
+}
+.uma-main .uma-game-stage .uma-sort-table button:enabled {
+  background: white;
+  color: var(--team);
+  box-shadow: 0 2px #d3cdea;
+}
+.uma-main .uma-game-stage .uma-sort-table button:disabled {
+  opacity: 0.45;
+}
+.uma-main .uma-game-stage .uma-race-track__field {
+  height: 50px;
+  background:
+    repeating-linear-gradient(90deg, #fff4 0 1px, transparent 1px 5%),
+    linear-gradient(#104a4766, #113c5885),
+    url(/assets/ui/backgrounds/training-course.webp) center 70% / cover;
+}
+.uma-main .uma-game-stage .uma-race-track__marker-wrap {
+  top: 5px;
+  transition-duration: 0.6s;
+}
+.uma-main .uma-game-stage .uma-race-track__marker {
+  height: 32px;
+  width: 32px;
+  border: 2px solid #ffce5e;
+  box-shadow: 0 2px 6px #18384e66;
+}
+.uma-main .uma-game-stage .uma-race-track__field > span {
+  border-color: #fff79e;
+}
+.uma-main .uma-game-stage [data-tactic] {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #c2d7e1;
+  border-left: 5px solid var(--lane, #418ccc);
+  background: linear-gradient(115deg, #fff, var(--ice));
+}
+[data-tactic="sprint"] {
+  --lane: #fa7854;
+}
+[data-tactic="recover"] {
+  --lane: #05b795;
+}
+[data-tactic="follow"] {
+  --lane: #846ce1;
+}
+.uma-main .uma-game-stage [data-tactic] > span:first-child {
+  font-size: 16px;
+}
+.uma-main .uma-game-stage [data-tactic][aria-pressed="true"] {
+  background: #fff0b5;
+  box-shadow: 0 3px #e8b35f;
+  border-color: #f4b451;
+  color: #623b16;
+}
+.uma-main .uma-game-stage .uma-audio-submit {
+  position: static;
+  background: var(--ice);
+  border-color: transparent;
+}
+.uma-main .uma-game-stage[data-game-mode="audio"] tbody tr:nth-child(odd):not([data-playing="true"]) {
+  background: var(--ice);
+}
+.uma-main .uma-game-stage[data-game-mode="audio"] :is(td, th) {
+  padding-block: 9px;
+  padding-inline: 8px;
+}
+.uma-main .uma-game-stage .uma-concentration-progress progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--team), #e87095);
+}
+.uma-main .uma-game-stage .uma-concentration-form h2 {
+  border-color: var(--team);
+}
+@media (min-width: 920px) {
+  .uma-main .uma-game-stage.uma-concentration:has(> .uma-concentration-form) {
+    display: grid;
+    max-width: 1140px;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    & > * {
+      grid-column: 1/-1;
+      min-width: 0;
+    }
+    & .uma-concentration-portrait {
+      grid-area: 3/1;
+      height: 100%;
+      min-height: 360px;
+      contain: size;
+    }
+    & .uma-concentration-form {
+      grid-area: 3/2;
+      gap: 15px;
+      padding: 12px;
+    }
+    & .uma-concentration-fields {
+      gap: 10px;
+    }
+    & .uma-concentration-form section {
+      gap: 9px;
+      padding: 10px;
+    }
+  }
+}
+@media (min-width: 360px) and (max-width: 639px) {
+  .uma-main .uma-game-stage :is([aria-labelledby="draft-tasks"], [aria-labelledby="tasks-heading"]) {
+    padding: 11px;
+  }
+  .uma-main .uma-game-stage :is(ol, ul):has(> [data-task-state]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 8px;
+  }
+  .uma-main .uma-game-stage [data-task-state] {
+    padding: 9px 7px;
+    display: flex;
+    flex-direction: column;
+    & > div:first-child {
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    & > div:last-child {
+      flex: 1;
+    }
+    & .flex-wrap:has(> .uma-code) {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto;
+      gap: 4px;
+      font-size: 12px;
+    }
+    & .flex-wrap > .uma-code {
+      grid-column: span 2;
+    }
+    & .uma-button {
+      padding-inline: 4px;
+    }
+    & .flex-col > .flex-col {
+      margin-top: auto;
+    }
+  }
+}
+.uma-main .uma-game-stage [data-task-state] {
+  border-radius: 15px;
+  box-shadow: 0 3px 0 #dbdeec;
+}
+.uma-main .uma-game-stage [data-task-state] h3 {
+  color: var(--team);
+  font: 500 20px var(--race-title);
+}
+.uma-main .uma-game-stage [data-task-state="vacant"] {
+  background: linear-gradient(140deg, white, var(--ice));
+  border-color: #d4b5ca;
+}
+.uma-main .uma-game-stage [data-task-state="filled"] {
+  background: linear-gradient(135deg, #fff, #ddfaf2);
+  border-color: #52c6b1;
+}
+.uma-main .uma-game-stage [data-task-state="invalid"] {
+  border-color: #c23e54;
+}
+.uma-game-stage .budget-meter {
+  order: 1;
+  width: 100%;
+  height: 7px;
+  appearance: none;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #e9eafa;
+  --fill: var(--team);
+}
+.uma-main .uma-game-stage .budget-meter[data-over="true"] {
+  --fill: #c13550;
+}
+.budget-meter::-webkit-progress-bar {
+  background: #e9eafa;
+}
+.budget-meter::-webkit-progress-value {
+  background: var(--fill);
+  transition: width 0.38s var(--snap);
+}
+.budget-meter::-moz-progress-bar {
+  background: var(--fill);
+}
+.uma-main .uma-game-stage .pair-meter {
+  display: flex;
+  gap: 4px;
+  margin: 12px 0;
+}
+.pair-meter i {
+  flex: 1;
+  height: 11px;
+  transform: skew(-12deg);
+  background: #e2ddf6;
+  border-radius: 3px;
+}
+.pair-meter i[data-found="true"] {
+  background: var(--team);
+}
+.uma-main .uma-game-stage [aria-labelledby="memory-progress"] dl {
+  padding: 10px;
+  background: var(--ice);
+  border-radius: 12px;
+}
+.uma-main .uma-game-stage .uma-flip-card[data-face] {
+  border-color: white;
+  box-shadow: 0 3px 0 #b0acd7;
+  border-radius: 15%;
+}
+.uma-main .uma-game-stage .uma-flip-card[data-face="matched"] {
+  border-color: #36bc96;
+  box-shadow: 0 3px #119078;
+}
+.uma-main .uma-game-stage .uma-game-grid-cell:not(:has(img), [aria-pressed="true"]) {
+  background:
+    radial-gradient(#fff 1px, transparent 1px) 0 0/9px 9px,
+    linear-gradient(135deg, #f1ffff, #cbebe4);
+  border-color: #faffff;
+  box-shadow: 0 3px 0 #83b9b5;
+}
+.uma-main .uma-game-stage .uma-game-grid-cell [class*="font-bold"] {
+  color: #155964;
+}
+.uma-main .uma-game-stage [data-pedigree-slot] > button:not([aria-pressed="true"]) {
+  background: linear-gradient(120deg, #fff, var(--ice));
+  border: 1px solid #b4afd5;
+  box-shadow: 0 3px #d5cce6;
+}
+.uma-main .uma-game-stage [aria-labelledby="path-destination"] .flex > div:has(img) {
+  background: #dcf6ed;
+  border: 1px solid #95dbcd;
+}
+.uma-main .uma-game-stage[data-game-mode="audio"] [data-playing="true"] {
+  background: #ffe7f0;
+  box-shadow: inset 5px 0 var(--team);
+}
+.uma-main .uma-game-stage[data-game-mode="audio"] [data-playing="true"] button:enabled {
+  color: #7d2453;
+  background: #fff;
+}
+.uma-main .uma-game-stage[data-game-mode="concentration"]:has(.uma-concentration-welcome) {
+  max-width: 790px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.uma-main .uma-game-stage .uma-concentration-welcome {
+  background: linear-gradient(125deg, #fff, #ffe7ed);
+  border-top: 5px solid var(--team);
+}
+.uma-main .uma-game-stage .uma-concentration-tags span {
+  background: var(--team);
+  color: white;
+}
+.uma-main .uma-game-stage .uma-concentration-form > section {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--ice);
+}
+.uma-main
+  .uma-game-stage:is(
+    [data-game-mode="trade"],
+    [data-game-mode="bluff"],
+    [data-game-mode="creative"],
+    [data-game-mode="rapport"],
+    [data-game-mode="clue-puzzle"]
+  ) {
+  & :is(fieldset, dl.grid > div, li:has(> label)) {
+    min-width: 0;
+    border-radius: 14px;
+  }
+  & :is(.grid > button[aria-pressed="false"], dl.grid > div, li > label:has(input)) {
+    padding: 14px;
+    background: linear-gradient(120deg, #fff, var(--ice));
+    border: 1px solid #cddbee;
+    border-radius: 14px;
+  }
+  & :is(li > label:has(:checked), [aria-pressed="true"]) {
+    background: #ffefbc;
+    border-color: #e6ae42;
+    color: #563e14;
+  }
+  & textarea {
+    background: repeating-linear-gradient(transparent 0 27px, #dae6f5 27px 28px), white;
+    line-height: 28px;
+    padding: 12px;
+  }
+}
+@media (min-width: 1024px) {
+  .uma-main .uma-game-stage[data-game-mode="memory"] > .grid:has(.uma-flip-card) {
+    grid-template-columns: minmax(0, 1fr) minmax(275px, 32%);
+  }
+  .uma-main .uma-game-stage[data-game-mode="memory"] .grid:has(> .uma-flip-card) {
+    max-width: clamp(320px, 47vh, 475px);
+  }
+  .uma-main .uma-game-stage[data-game-mode="memory"] :is(section, div):has(> .grid > .uma-flip-card) {
+    background: radial-gradient(ellipse at center, #4c5487, #20234f);
+    color: white;
+  }
+  .uma-main .uma-game-stage[data-game-mode="memory"] section:has(> .grid > .uma-flip-card) > p {
+    color: #f6f5ff;
+  }
+  .uma-main .uma-game-stage[data-game-mode="draft"] ol:has(> [data-task-state]) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .uma-main .uma-game-stage [aria-labelledby="draft-tasks"] > .border-t {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+  }
+  .uma-main .uma-game-stage [aria-labelledby="draft-tasks"] > .border-t > .uma-button {
+    width: min(45%, 340px);
+  }
+  .uma-main .uma-game-stage [aria-labelledby="strategy-action"] [role="group"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .uma-main .uma-game-stage [data-tactic] > span:first-child {
+    display: grid;
+    gap: 4px;
+  }
+}
+@media (max-width: 639px) {
+  body .uma-main:has(.uma-game-stage) {
+    padding-inline: 10px;
+  }
+  .uma-main .uma-game-stage[data-game-mode] {
+    padding: 6px;
+    gap: 12px;
+    border-radius: 19px;
+  }
+  .uma-main
+    .uma-game-stage[data-game-mode]
+    > :is(header, section):has(h1):not(.uma-concentration-welcome, .uma-concentration-result) {
+    padding-block: 11px;
+    padding-left: 12px;
+  }
+  .uma-main .uma-game-stage[data-illustration="true"] > :is(header, section):has(h1) {
+    padding-inline-end: 78px;
+    min-height: 90px;
+  }
+  .uma-main .uma-game-stage[data-illustration="true"] > :is(header, section):has(h1):after {
+    width: 70px;
+    height: 85px;
+    right: 2px;
+  }
+  .uma-main .uma-game-stage > header:has(h1) :is(p.tabular-nums, [role="timer"]),
+  .uma-main .uma-game-stage[data-game-mode="classic"] > header > p {
+    font-size: 13px;
+    padding: 4px 8px;
+  }
+  .uma-main .uma-game-stage .uma-game-quota > div {
+    flex: 1;
+  }
+  .uma-main .uma-game-stage .uma-game-history {
+    padding: 14px 10px;
+  }
+  .uma-main .uma-game-stage .uma-game-tools > p {
+    flex-basis: 100%;
+  }
+  .uma-main .uma-game-stage .uma-game-tools .uma-button {
+    flex: 1;
+    padding-inline: 5px;
+  }
+  .uma-main .uma-game-stage .uma-concentration-form > section {
+    padding: 9px;
+  }
+  .uma-main .uma-game-stage aside > div.flex:has(> .uma-button) {
+    grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) .uma-game-stage {
+    &
+      :is(
+        .uma-reveal-row,
+        [role="status"]:not(:empty, .uma-connbar),
+        [data-task-state="filled"] img,
+        .uma-game-selected,
+        .uma-concentration-portrait img
+      ) {
+      animation: round-enter 0.38s var(--snap) backwards;
+    }
+    &
+      :is(
+        .pair-meter i[data-found="true"],
+        .uma-flip-card[data-face="matched"],
+        button[aria-pressed="true"]:not(.uma-button),
+        .uma-game-grid-cell:has(img)
+      ) {
+      animation: round-hit 0.34s var(--snap);
+    }
+    &
+      :is(
+        [data-tactic],
+        [data-task-state],
+        .uma-game-grid-cell,
+        [data-pedigree-slot] button,
+        .uma-sort-table button,
+        .grid > button[aria-pressed]
+      ) {
+      transition:
+        translate 0.24s var(--snap),
+        box-shadow 0.3s,
+        border-color 0.22s,
+        scale 0.2s;
+    }
+    &
+      :is(
+        [data-tactic],
+        .uma-game-grid-cell,
+        [data-pedigree-slot] button,
+        .grid > button[aria-pressed]
+      ):active:enabled {
+      scale: 0.97;
+    }
+    & [data-playing="true"] .uma-audio-character img {
+      animation: round-pulse 1s ease-in-out infinite alternate;
+    }
+    & .uma-race-track__marker-wrap {
+      transition-timing-function: cubic-bezier(0.18, 0.72, 0.22, 1);
+    }
+    @media (hover: hover) {
+      &
+        :is(
+          [data-tactic],
+          .uma-game-grid-cell,
+          [data-pedigree-slot] button,
+          .grid > button[aria-pressed]
+        ):enabled:hover {
+        translate: 0 -2px;
+        box-shadow: 0 4px 0 var(--team);
+      }
+    }
+  }
+}
+@keyframes round-hit {
+  from {
+    scale: 0.96;
+  }
+  55% {
+    scale: 1.025;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes round-enter {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes round-pulse {
+  to {
+    scale: 1.08;
+    rotate: 4deg;
+  }
+}
+
+.uma-main
+  .uma-game-stage[data-game-mode="sort"]
+  aside
+  .uma-panel
+  .flex:has(> .uma-button[data-variant="primary"]) {
+  flex-direction: column;
+  gap: 12px;
+}
+.uma-main .uma-game-stage[data-game-mode="sort"] aside .uma-panel .uma-button {
+  flex: auto;
+}
+.uma-main .uma-game-stage[data-game-mode="memory"] [role="progressbar"] > div {
+  background: var(--team);
+}
+.uma-main .uma-game-stage[data-game-mode="memory"] .uma-flip-card__face--back {
+  background-color: #423389;
+}

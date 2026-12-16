@@ -45,7 +45,7 @@
   padding: 20px;
   border: 2px solid #fff;
   border-radius: 30px;
-  background: linear-gradient(140deg, #fffefeef, #d3e5fff5);
+  background: linear-gradient(145deg, #122849f5, #23577deb);
   box-shadow: var(--plate-shadow);
 }
 .arena-categories {
@@ -68,12 +68,12 @@
   padding: 6px 6px 12px;
   align-content: start;
   scrollbar-color: #89abde transparent;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 .arena-choice {
-  --tile: #d7f0ff;
-  --rim: #74afe9;
-  --label: #1d65be;
+  --tile: #b8f7ee;
+  --rim: #49d4c0;
+  --label: #116779;
   display: flex;
   flex-direction: column;
   isolation: isolate;
@@ -83,7 +83,8 @@
   height: 100%;
   min-height: 149px;
   border: 2px solid white;
-  border-radius: 16px 24px 16px 24px;
+  border-radius: 12px 22px;
+  border-left: 5px solid var(--rim);
   padding: 14px 10px 12px 14px;
   box-shadow:
     0 4px 0 var(--rim),
@@ -98,9 +99,9 @@
   animation-delay: 0.11s;
 }
 .arena-choice[data-category="strategy"] {
-  --tile: #ffe5d2;
-  --rim: #f8a275;
-  --label: #ab4c1e;
+  --tile: #ffe8b2;
+  --rim: #ffc561;
+  --label: #894617;
 }
 .arena-choice[data-category="coop"] {
   --tile: #eadfff;
@@ -197,7 +198,7 @@
 .arena-pools {
   display: grid;
   align-items: center;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(22px, 4vw, 66px);
 }
 .arena-pool-list h2 {
@@ -217,10 +218,10 @@
   position: relative;
   min-height: clamp(84px, 11.8vh, 133px);
   padding: 14px 28px 14px 98px;
-  background: linear-gradient(116deg, #ceeaff, #fff 55%);
+  background: linear-gradient(116deg, #cce3f2, #f2fbff 75%);
   border: 3px solid #fff;
   box-shadow: var(--plate-shadow);
-  border-radius: 16px 33px;
+  border-radius: 12px 23px;
   transition:
     translate 0.35s var(--snap),
     scale 0.35s var(--snap);
@@ -235,17 +236,18 @@
   background: var(--blue-stripe);
 }
 .arena-match .uma-match-pool[aria-pressed="true"] {
-  background: linear-gradient(135deg, #fff5b4, #ffce51);
+  background: linear-gradient(110deg, #173259, #065f72);
+  color: white;
   border-color: #fffbe1;
   box-shadow:
-    0 4px 0 #e39734,
-    0 0 0 4px #ffcc64,
-    0 0 25px #ffdd7a85;
+    0 3px 0 #0c3555,
+    0 0 0 2px #ffd881,
+    0 0 20px #ffd8816e;
   translate: 12px 0;
 }
 .arena-match .uma-match-pool[aria-pressed="true"]:after {
   background:
-    repeating-linear-gradient(125deg, #ffffff1a 0 8px, transparent 8px 16px), linear-gradient(#ff9739, #f96349);
+    repeating-linear-gradient(125deg, #ffffff1a 0 8px, transparent 8px 16px), linear-gradient(#ffc95d, #c96a2e);
 }
 .arena-pool-number {
   position: absolute;
@@ -332,7 +334,7 @@
 }
 .arena-launch:is([data-mode="strategy-race"], [data-mode="race-rebuild"], [data-mode="co-race-path"]) {
   --scene: url(/assets/ui/stage/track.webp);
-  --accent: #c35639;
+  --accent: #006969;
 }
 .arena-launch:is([data-mode="audio"], [data-mode="draft"]) {
   --scene: url(/assets/ui/scenes/event-stage.jpg);
@@ -442,7 +444,7 @@
   position: relative;
   isolation: isolate;
   background:
-    linear-gradient(105deg, #194595ed 20%, #3a77d0aa 80%),
+    linear-gradient(105deg, #11294cee 20%, #08777dbb 80%),
     url(/assets/ui/stage/academy.webp) center/cover;
   border-radius: 20px;
   padding: 24px 24% 24px 24px;
@@ -489,98 +491,6 @@
 .uma-app-shell[data-screen="events"] .uma-main > div:has(> form) {
   max-width: 920px;
 }
-.uma-main .club-page > header h1 {
-  color: white;
-  font-size: clamp(30px, 3.4vw, 56px);
-  text-shadow:
-    0 4px 0 #163e96,
-    0 6px 15px #13285894;
-  -webkit-text-stroke: 5px #2354b3;
-  paint-order: stroke fill;
-}
-.uma-main .club-page {
-  padding: 0;
-}
-.uma-main .club-page :is(.club-picker, .club-profile, .club-board, .club-guide, .uma-guess-card) {
-  border: 3px solid white;
-  background: var(--wash-panel);
-  box-shadow: var(--plate-shadow);
-  border-radius: 24px;
-}
-.uma-main .club-page .club-guide {
-  padding: 20px 15px 14px;
-}
-.uma-main .club-guide h2 {
-  font: 600 23px var(--race-title);
-}
-.uma-main .club-guide .club-key {
-  margin: 18px 0 0;
-}
-.uma-main .club-openers button {
-  border: 2px solid white;
-  box-shadow:
-    0 4px 0 #93b7eb,
-    0 5px 12px #22347133;
-  background: linear-gradient(145deg, #e8f9ff, #c8e9ff);
-  transition:
-    scale 0.3s var(--snap),
-    translate 0.35s var(--snap);
-  animation: arena-in 0.55s 0.16s var(--snap) backwards;
-}
-.uma-main .club-openers button:nth-child(2) {
-  background: linear-gradient(145deg, #fffad5, #ffe7b1);
-  box-shadow:
-    0 4px 0 #e8aa58,
-    0 5px 12px #22347133;
-  animation-delay: 0.23s;
-}
-.uma-main .club-openers button:nth-child(3) {
-  background: linear-gradient(145deg, #fce5ff, #edcbff);
-  box-shadow:
-    0 4px 0 #c296e8,
-    0 5px 12px #22347133;
-  animation-delay: 0.3s;
-}
-.uma-main .club-openers button:hover {
-  translate: 0 -4px;
-}
-.uma-main .club-openers button:active {
-  scale: 0.96;
-}
-.uma-main .club-meter i {
-  height: 9px;
-  transform: skewX(-18deg);
-}
-.uma-main .club-page .club-silhouette {
-  background:
-    radial-gradient(ellipse at center, #fff9d6, transparent 66%),
-    repeating-conic-gradient(from 0.1turn, #fff2 0 7deg, transparent 7deg 14deg),
-    linear-gradient(130deg, #8fe6ff, #b2a0fa);
-}
-.uma-main .club-portrait {
-  background:
-    linear-gradient(#fff3, #d5edff73),
-    url(/assets/ui/stage/academy.webp) center/cover;
-}
-.uma-main .club-record a,
-.uma-main .club-bio > a {
-  color: #1758bf;
-}
-.uma-main .club-page .club-player {
-  background: #214790;
-  color: white;
-  padding: 4px 12px;
-  border-radius: 10px;
-}
-.uma-main .club-bio h2 {
-  font-family: var(--race-title);
-  color: #2153a4;
-}
-.uma-main .club-options button[aria-pressed="true"] {
-  background: #fff4ca;
-  border-color: #f6b64f;
-}
-.uma-main .club-board input[role="combobox"],
 .uma-main input[role="combobox"] {
   box-shadow: none;
   background: transparent;
@@ -627,4 +537,118 @@
 .uma-main [aria-labelledby="preview-heading"] h2 {
   font: 600 23px var(--race-title);
   color: #264e96;
+}
+
+.arena-match .uma-match-pool[aria-pressed="true"] .mt-3 {
+  color: #bcfff4;
+}
+.arena-match .uma-match-pool[aria-pressed="true"] .font-bold {
+  color: white;
+}
+.arena-match .arena-pools .arena-chosen h2 {
+  color: #0b6274;
+}
+@media (min-width: 901px) {
+  .arena-social {
+    grid-template-columns: minmax(220px, 24%) minmax(0, 1fr);
+    gap: 2vw;
+  }
+  .arena-library {
+    padding: 16px;
+  }
+  .arena-categories {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    background: #0b203cbf;
+  }
+  .arena-categories button {
+    flex: 1;
+    border-radius: 11px;
+    padding-inline: 6px;
+  }
+  .arena-vs .uma-match-selected-art {
+    height: clamp(148px, 30vh, 320px);
+  }
+  .arena-launch > section:first-of-type {
+    border-top: 6px solid var(--accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) .arena-chosen > * {
+    animation: arena-in .36s var(--snap) backwards;
+  }
+  html:not([data-motion="reduced"]) .arena-chosen > p {
+    animation-delay: .05s;
+  }
+}
+
+/* Room setup and event management */
+.uma-app-shell[data-screen="join"] .uma-main form input {
+  min-height: 58px;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(16px, 1.5vw, 22px);
+  background: #e8f5fc;
+  border: 2px solid #acd5e7;
+  color: #144a6d;
+}
+.uma-app-shell[data-screen="events"] .uma-main > div > form fieldset {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 15px;
+  background: #edf4fa;
+}
+.uma-app-shell[data-screen="events"] .uma-main > div > form legend {
+  padding: 5px 14px;
+  color: white;
+  background: #1b456b;
+  border-radius: 9px;
+}
+.uma-app-shell[data-screen="events"] .uma-main form label:has(:checked) {
+  background: #d8fcf2;
+  color: #123c59;
+  border-color: #158879;
+}
+.uma-main [aria-labelledby="host-heading"].uma-panel {
+  background: linear-gradient(100deg,#edfaff 10%, #ebf6ffde 60%,#e2f6ffa8),url(/assets/ui/scenes/event-stage.jpg) center/cover;
+  border-left: 7px solid #119582;
+}
+.uma-main :is([aria-labelledby="controls-heading"], [aria-labelledby="room-invitation"]).uma-panel {
+  background: linear-gradient(130deg, #d5f7f1, #edf7ff);
+  border-top: 5px solid #148d85;
+}
+.uma-main :is([aria-labelledby="programme-heading"],[aria-labelledby="preview-heading"]) h2 {
+  font: 600 22px var(--race-title);
+  color: #184878;
+}
+@media(min-width:940px){
+  .uma-app-shell[data-screen="events"] .uma-main > div.uma-prose:has(> form) {
+    max-width: 1130px;
+  }
+  .uma-app-shell[data-screen="events"] .uma-main > div.uma-prose > form:has(fieldset) {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    & > :is(.border-t,[role=alert],p) {grid-column:1/-1}
+    & > .border-t > a{flex-shrink:0;min-width:124px}
+  }
+  .uma-app-shell[data-screen="join"] .uma-main > div:not(.uma-game-stage):has(> form) {
+    display:grid;
+    grid-template-columns:minmax(0, 4fr) minmax(0, 5fr);
+    gap:20px;
+    max-width:950px;
+    & > header:first-child {
+      margin:0;
+      padding:28px;
+      padding-bottom:180px;
+      background:linear-gradient(#112754ee,#04616ba6),url(/assets/ui/stage/academy.webp) center/cover;
+    }
+    & > header:first-child:after{
+      inset:auto 0 0;
+      width:100%;
+      height:175px;
+    }
+    & > :not(form,header) {grid-column:1/-1}
+  }
 }

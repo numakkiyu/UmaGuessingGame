@@ -22,6 +22,17 @@ import {
   type NormalizedGuessRow,
 } from "@/lib/api/classic";
 import { cn } from "@/lib/utils";
+import "./clues.css";
+
+export function EmptyClues({ message }: { message: string }) {
+  const { t } = useTranslation("classic");
+  return <div className="clue-preview">
+    <div>{[...CORE_FIELDS, ...SECONDARY_FIELDS].map(field =>
+      <span key={field}>{t("fields." + field)}<b aria-hidden="true">?</b></span>
+    )}</div>
+    <p>{message}</p>
+  </div>;
+}
 
 /**
  * 三态视觉。
@@ -196,8 +207,8 @@ export function GuessCard({ row, latest = false, className }: GuessCardProps) {
           )}
         />
       </button>
-      <div id={detailId} hidden={!expanded} className="mt-1">
-        {expanded ? <FieldRow row={row} fields={SECONDARY_FIELDS} compact /> : null}
+      <div id={detailId} hidden={!expanded} className="clue-extra" inert={!expanded}>
+        <FieldRow row={row} fields={SECONDARY_FIELDS} compact />
       </div>
     </article>
   );

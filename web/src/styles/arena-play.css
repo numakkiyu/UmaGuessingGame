@@ -156,10 +156,6 @@
   border-radius: 14px;
   box-shadow: 0 3px 0 #c3d5f3;
 }
-.uma-main .uma-game-stage [aria-labelledby="draft-tasks"] li:has(> div h3) {
-  background: linear-gradient(125deg, #e0f1ff, #fff);
-  border-radius: 17px;
-}
 .uma-main .uma-game-stage [aria-labelledby="path-destination"] .flex > div:has(img) {
   padding: 10px 16px;
   border-radius: 18px;
@@ -289,22 +285,6 @@
 .uma-main .uma-game-stage[data-game-mode="memory"] .uma-flip-card {
   border-color: #fff;
   box-shadow: 0 3px 0 #bccde5;
-}
-.uma-main .uma-game-stage [aria-labelledby="strategy-action"] button[aria-pressed="false"] {
-  background: linear-gradient(100deg, #dcefff, #fff);
-  border: 2px solid white;
-  box-shadow: 0 3px 0 #95b4e5;
-}
-.uma-main .uma-game-stage [aria-labelledby="strategy-action"] button[aria-pressed="true"] {
-  box-shadow: 0 3px 0 #eaaa42;
-}
-.uma-main .uma-game-stage [aria-labelledby="strategy-action"] button[aria-pressed] {
-  transition:
-    translate 0.26s var(--snap),
-    box-shadow 0.26s var(--snap);
-}
-.uma-main .uma-game-stage [aria-labelledby="strategy-action"] button[aria-pressed]:not(:disabled):hover {
-  translate: 0 -3px;
 }
 @media (min-width: 760px) {
   .uma-main .uma-game-stage[data-game-mode="memory"] .grid.grid-cols-4 {

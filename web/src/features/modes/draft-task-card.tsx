@@ -57,7 +57,7 @@ export function TaskCard({
   const points = card ? taskPointsFor(card, task) : null;
 
   return (
-    <li
+    <li data-task-state={problemSeverity === "error" ? "invalid" : card ? "filled" : "vacant"}
       className={cn(
         "min-w-0 rounded-[var(--radius-card)] border-2 bg-[var(--color-panel)] p-3",
         problemSeverity === "error"

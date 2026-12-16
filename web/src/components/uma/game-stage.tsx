@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import "@/styles/gameplay.css";
+import "@/styles/round.css";
 
 const companions: Readonly<Record<string, readonly string[]>> = {
   concentration: ["ikuno-notes", "specialweek-quiz", "nature-thinking"],

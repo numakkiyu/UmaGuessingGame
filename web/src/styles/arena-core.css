@@ -12,7 +12,7 @@
   --wash-panel: linear-gradient(119deg, #fff 25%, #f1f7ff 100%);
   --blue-stripe:
     repeating-linear-gradient(122deg, #ffffff0c 0 10px, transparent 10px 18px),
-    linear-gradient(145deg, #3772ea, #254db0);
+    linear-gradient(145deg, #287999, #173b70);
 }
 html body {
   --color-page: #eaf3ff;
@@ -68,13 +68,14 @@ body .stage-home .stage-tickets a:first-child strong {
   font-size: clamp(34px, 3.15vw, 52px);
 }
 body .stage-home .stage-tickets a {
-  border-radius: 13px 31px;
+  border-radius: 11px 23px;
   transition:
     translate 0.4s var(--snap),
     scale 0.32s var(--snap),
     filter 0.32s;
 }
 body .stage-home .stage-plate {
+  background: linear-gradient(100deg, #122443eb, #1a4369e3);
   border: 2px solid #fffb;
   box-shadow:
     0 3px 0 #38467762,
@@ -92,7 +93,9 @@ body .stage-home .stage-ticket-art:after {
 }
 body .stage-home .stage-quick span {
   border: 1px solid white;
-  background: linear-gradient(175deg, #fff 45%, #e6f2ff);
+  background: #142d54ed;
+  color: #fff;
+  box-shadow: 0 3px 8px #0d265458;
 }
 body .stage-home .stage-directory {
   background: var(--blue-stripe);
@@ -126,9 +129,9 @@ body .uma-button[data-variant="secondary"]:not(:disabled),
     inset 0 0 0 1px #dce7fa;
 }
 body .uma-button:is([data-variant="primary"], [data-variant="brand"]):not(:disabled) {
-  --button-hi: #20bd90;
-  --button-lo: #068469;
-  --base: #08615c;
+  --button-hi: #008c88;
+  --button-lo: #075b72;
+  --base: #113960;
   background:
     linear-gradient(178deg, #ffffff38, transparent 46%, #005a4b1c 47%, transparent),
     repeating-linear-gradient(115deg, transparent 0 12px, #ffffff0c 12px 18px),
@@ -177,7 +180,7 @@ body .uma-page-backdrop {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(#22347433, #b5d8fe47 40%, #21408761), linear-gradient(96deg, #2951aa32, transparent 65%);
+    linear-gradient(#1024455e, #436aa82b 40%, #0d264ca3), linear-gradient(96deg, #2951aa32, transparent 65%);
 
 }
 body .uma-main {
@@ -332,7 +335,7 @@ body .uma-display-body main {
 .arena-categories {
   gap: 4px;
   padding: 4px;
-  background: #1a3461df;
+  background: #122947f5;
   border-color: #ffffffed;
   box-shadow: 0 4px 9px #18234f38;
 }
@@ -352,7 +355,7 @@ body .uma-display-body main {
 }
 .arena-tabs a[aria-current],
 .arena-categories button[aria-pressed="true"] {
-  background: linear-gradient(#fff799, #ffc955);
+  background: linear-gradient(#ffeab6, #ffc45b);
   box-shadow: inset 0 -2px 0 #efa03b;
   color: #46304b;
 }

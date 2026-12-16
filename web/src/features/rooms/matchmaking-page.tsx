@@ -252,7 +252,7 @@ export function MatchmakingPage() {
         <div className="arena-vs" key={selected?.poolId}>
           <MenuCharacterArt pool={selected?.poolId ?? "classic-duel"} className="uma-match-selected-art" />
         </div>
-        {selected && <div className="arena-chosen" aria-live="polite"><h2>{t("pools."+selected.poolId+".name")}</h2><p>{t("pools."+selected.poolId+".rule")}</p></div>}
+        {selected && <div className="arena-chosen" aria-live="polite"><h2 key={selected.poolId}>{t("pools."+selected.poolId+".name")}</h2><p key={selected.poolId+"-rule"}>{t("pools."+selected.poolId+".rule")}</p></div>}
         <details className="uma-disclosure"><summary id="queue-start" className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold">{t("rules")}<ChevronDown aria-hidden="true" className="uma-disclosure__chevron size-4"/></summary><p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{t("readyRule")}</p>{lobby && (lobby.idleSeconds??0)>0?<p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{t("idleRule",{count:lobby.idleSeconds})}</p>:null}</details>
         {busy==="create"?<p role="status" className="mt-3 text-sm leading-6 text-[var(--color-muted)]">{t("enteringDetail")}</p>:null}
         <Button className="mt-5" variant="primary" size="primary" disabled={!!busy || restoring || !selected} onClick={()=>void startQueue()} block>{busy?<Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin"/>:<Users aria-hidden="true" className="size-4"/>}{t(busy?"entering":failure?"retry":"start")}</Button>

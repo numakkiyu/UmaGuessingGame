@@ -15,7 +15,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SearchInput } from "@/components/uma/search-input";
 import { AvatarImage } from "@/components/uma/avatar-image";
 import { LoadingBlock } from "@/components/uma/page-state";
-import { GuessCard, GuessTable } from "@/features/classic/guess-card";
+import { GuessCard, GuessTable, EmptyClues } from "@/features/classic/guess-card";
 import { classicProgress, guessClassic, type ClassicGame, type PracticeCharacter, type PracticePack } from "@/lib/domain/classic-practice";
 import { readPracticePack } from "@/lib/local/practice-pack";
 import { createClassicGame, loadPracticeGame, PracticeConflict, practiceWriterId, savePracticeGame } from "@/lib/local/practice-store";
@@ -149,7 +149,7 @@ function PracticeGame({initial}:{initial:Loaded}) {
     {message?<p role="status" className="text-sm leading-6 text-[var(--color-ink)]">{message}</p>:null}
     <section ref={historyRef} className="uma-game-history min-w-0 space-y-4" aria-label={t("guesses")}>
       <div className="flex flex-wrap items-center gap-3"><h2 className="mr-auto text-xl font-bold">{t("guesses")} <span className="ml-1 text-sm font-normal text-[var(--color-muted)]">{t("count",{count:progress.rows.length})}</span></h2><Tabs value={manual??"auto"} onValueChange={v=>setManual(v==="auto"?null:v==="table"?"table":"cards")}><TabsList aria-label={t("display")}><TabsTrigger className="whitespace-nowrap" value="auto">{t("auto")}</TabsTrigger><TabsTrigger className="whitespace-nowrap" value="table">{t("table")}</TabsTrigger><TabsTrigger className="whitespace-nowrap" value="cards">{t("cards")}</TabsTrigger></TabsList></Tabs></div>
-      {progress.rows.length?view==="table"?<GuessTable rows={progress.rows}/>:<div className="space-y-3">{[...progress.rows].reverse().map(row=><GuessCard key={row.characterId} row={row} latest={row.attempt===progress.rows.length}/>)}</div>:<div className="rounded-[var(--radius-card)] border border-dashed border-[var(--color-line)] bg-[var(--color-panel-soft)] px-5 py-8 text-center text-sm leading-7 text-[var(--color-muted)]">{t("empty")}</div>}
+      {progress.rows.length?view==="table"?<GuessTable rows={progress.rows}/>:<div className="space-y-3">{[...progress.rows].reverse().map(row=><GuessCard key={row.characterId} row={row} latest={row.attempt===progress.rows.length}/>)}</div>:<EmptyClues message={t("empty")} />}
       <div className="uma-game-tools"><p className="min-w-0 flex-1 text-xs leading-6 text-[var(--color-muted)]">{t("colors")}</p><Button variant="ghost" onClick={exportRecord}><Download className="size-4" aria-hidden="true"/>{t("export")}</Button>{!progress.finished?<Button variant="ghost" onClick={()=>void finish()} disabled={busy||stale}><Flag className="size-4" aria-hidden="true"/>{t("finish")}</Button>:<Button variant="secondary" onClick={()=>void share()}><Share2 className="size-4" aria-hidden="true"/>{t("share")}</Button>}</div>
     </section>
     <details className="uma-card uma-disclosure p-4"><summary className="cursor-pointer font-bold">{t("gameRules")}</summary><div className="mt-3 space-y-2 text-sm leading-6 text-[var(--color-muted)]"><p>{t("gameRule1")}</p><p>{t("gameRule2")}</p><p>{t("gameRule3")}</p><p>{t(persisted?"saved":"unsavedShort")}</p></div></details>

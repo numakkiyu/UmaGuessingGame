@@ -438,3 +438,228 @@
   line-height: 26px;
   color: var(--color-ink-strong);
 }
+
+.uma-main .club-page > header h1 {
+  color: white;
+  font-size: clamp(30px, 3.4vw, 56px);
+  text-shadow:
+    0 4px 0 #163e96,
+    0 6px 15px #13285894;
+  -webkit-text-stroke: 5px #2354b3;
+  paint-order: stroke fill;
+}
+.uma-main .club-page {
+  padding: 0;
+}
+.uma-main .club-page :is(.club-picker, .club-profile, .club-board, .club-guide, .uma-guess-card) {
+  border: 3px solid white;
+  background: var(--wash-panel);
+  box-shadow: var(--plate-shadow);
+  border-radius: 24px;
+}
+.uma-main .club-page .club-guide {
+  padding: 20px 15px 14px;
+}
+.uma-main .club-guide h2 {
+  font: 600 23px var(--race-title);
+}
+.uma-main .club-guide .club-key {
+  margin: 18px 0 0;
+}
+.uma-main .club-openers button {
+  min-width: 0;
+  border: 2px solid white;
+  box-shadow:
+    0 4px 0 #93b7eb,
+    0 5px 12px #22347133;
+  background: linear-gradient(145deg, #e8f9ff, #c8e9ff);
+  transition:
+    scale 0.3s var(--snap),
+    translate 0.35s var(--snap);
+  animation: arena-in 0.55s 0.16s var(--snap) backwards;
+}
+.uma-main .club-openers button:nth-child(2) {
+  background: linear-gradient(145deg, #fffad5, #ffe7b1);
+  box-shadow:
+    0 4px 0 #e8aa58,
+    0 5px 12px #22347133;
+  animation-delay: 0.23s;
+}
+.uma-main .club-openers button:nth-child(3) {
+  background: linear-gradient(145deg, #fce5ff, #edcbff);
+  box-shadow:
+    0 4px 0 #c296e8,
+    0 5px 12px #22347133;
+  animation-delay: 0.3s;
+}
+.uma-main .club-openers button:hover {
+  translate: 0 -4px;
+}
+.uma-main .club-openers button:active {
+  scale: 0.96;
+}
+.uma-main .club-meter i {
+  height: 9px;
+  transform: skewX(-18deg);
+}
+.uma-main .club-page .club-silhouette {
+  background:
+    radial-gradient(ellipse at center, #fff9d6, transparent 66%),
+    repeating-conic-gradient(from 0.1turn, #fff2 0 7deg, transparent 7deg 14deg),
+    linear-gradient(130deg, #8fe6ff, #b2a0fa);
+}
+.uma-main .club-portrait {
+  background:
+    linear-gradient(#fff3, #d5edff73),
+    url(/assets/ui/stage/academy.webp) center/cover;
+}
+.uma-main .club-record a,
+.uma-main .club-bio > a {
+  color: #1758bf;
+}
+.uma-main .club-page .club-player {
+  background: #214790;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 10px;
+}
+.uma-main .club-bio h2 {
+  font-family: var(--race-title);
+  color: #2153a4;
+}
+.uma-main .club-options button[aria-pressed="true"] {
+  background: #fff4ca;
+  border-color: #f6b64f;
+}
+
+.club-page .club-quiz {
+  --accent: #146c7b;
+  --color-correct: #adedd8;
+  --color-near: #ffe09e;
+  --color-wrong: #e1e8f3;
+  max-width: 1080px;
+}
+.club-banner {
+  background:
+    linear-gradient(10deg, #1036687a, transparent),
+    url(/assets/ui/stage/academy.webp) center/cover;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+.club-relay .club-banner {
+  background-image: linear-gradient(10deg, #1036687a, transparent), url(/assets/ui/stage/track.webp);
+}
+.club-banner img {
+  height: clamp(135px, 25vh, 280px);
+  margin: auto;
+  object-fit: contain;
+}
+.club-log {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  align-content: start;
+}
+.club-log .clue-preview {
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--wash-panel);
+  box-shadow: var(--plate-shadow);
+}
+.club-log .clue-preview > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.club-board .club-round strong {
+  font: 600 24px var(--race-title);
+}
+.club-board .club-meter i[data-status="used"] {
+  background: #ccd8ea;
+}
+.club-board .club-meter i[data-status="hit"] {
+  background: #ffb23d;
+}
+.uma-main .club-page .club-picker {
+  background: linear-gradient(140deg, #122a4e, #1a5875);
+  color: white;
+}
+.uma-main .club-options button:not([aria-pressed="true"]) {
+  color: white;
+  background: #ffffff0e;
+}
+.uma-main .club-options button[aria-pressed="true"] {
+  color: #182b4d;
+}
+.uma-main .club-options button:hover {
+  box-shadow: inset 0 0 0 2px #75efdb;
+}
+.club-profile .club-bio h2 {
+  color: #0c6173;
+}
+.club-profile .club-bio dl {
+  background: #d8f4f1;
+  padding: 10px;
+  border-radius: 12px;
+}
+.club-profile .club-record li {
+  background: #e8effc;
+  border-radius: 9px;
+  padding: 5px 10px;
+}
+@media (min-width: 901px) {
+  .club-page .club-quiz {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: start;
+  }
+  .club-quiz .club-board {
+    position: sticky;
+    top: 20px;
+    z-index: 1;
+    padding: 20px;
+    min-width: 0;
+  }
+  .club-quiz .club-log:has(.club-guide, .clue-preview) {
+    align-self: center;
+  }
+  .uma-main .club-page .club-guide {
+    padding: 32px 18px;
+  }
+  .club-quiz .club-openers button {
+    min-height: 165px;
+  }
+}
+@media (max-width: 900px) {
+  .club-banner img {
+    height: clamp(82px, 15vh, 140px);
+  }
+  .club-banner {
+    margin-bottom: 10px;
+  }
+  .club-board .club-round strong {
+    font-size: 19px;
+  }
+  .uma-main .club-page .club-picker {
+    padding: 10px;
+  }
+  .club-quiz .club-openers {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) .club-quiz {
+    & .club-log > div:first-child,
+    .club-finish {
+      animation: arena-in 0.4s var(--snap) backwards;
+    }
+    & .club-banner img {
+      animation: arena-art 0.6s var(--snap) backwards;
+    }
+    & .club-meter i:not([data-status="free"]) {
+      animation: club-point 0.42s var(--snap);
+    }
+  }
+}
+@keyframes club-point {
+  45% {
+    scale: 1 1.65;
+  }
+}

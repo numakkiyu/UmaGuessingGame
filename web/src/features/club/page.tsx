@@ -12,7 +12,7 @@ import { useTranslation } from "@/i18n";
 import { Button } from "@/components/ui/button";
 import { AvatarImage } from "@/components/uma/avatar-image";
 import { SearchInput } from "@/components/uma/search-input";
-import { GuessCard } from "../classic/guess-card";
+import { EmptyClues, GuessCard } from "../classic/guess-card";
 import catalog from "../concentration/catalog.json";
 import { Profiles } from "./profiles";
 import { limit, dailyKey, dayAt, dailyAnswer, restore, score } from "./game";
@@ -143,6 +143,18 @@ function Round({
   return (
     <div className="club-quiz">
       <div className="club-board">
+        {mode !== "shadow" && (
+          <div aria-hidden="true" className="club-banner">
+            <img
+              alt=""
+              src={
+                mode === "relay"
+                  ? "/assets/ui/stage/duel-teio-mcqueen.webp"
+                  : "/assets/ui/stage/specialweek-quiz.webp"
+              }
+            />
+          </div>
+        )}
         <div className="club-round" aria-live="polite">
           <strong>
             {ended
@@ -222,35 +234,38 @@ function Round({
         {daily ? <small>{t("tz")}</small> : relay ? <small>{t("relayNote", { ns: "clubEntry" })}</small> : null}
         {failed ? <p role="alert">{t("storage")}</p> : null}
       </div>
-      {rows.length === 0 && mode !== "shadow" ? (
-        <div className="club-guide">
-          <h2>{t("opening")}</h2>
-          <div className="club-openers">
-            {characters.slice(0, 3).map((c) => (
-              <button type="button" key={c.characterId} onClick={() => guess(c)}>
-                <AvatarImage characterId={c.characterId} src={c.imagePath} alt="" size="md" />
-                {characterName(c)}
-              </button>
-            ))}
+      <div className="club-log">
+        {rows.length === 0 && mode === "shadow" && <EmptyClues message={t("shadowClues")} />}
+        {rows.length === 0 && mode !== "shadow" ? (
+          <div className="club-guide">
+            <h2>{t("opening")}</h2>
+            <div className="club-openers">
+              {characters.slice(0, 3).map((c) => (
+                <button type="button" key={c.characterId} onClick={() => guess(c)}>
+                  <AvatarImage characterId={c.characterId} src={c.imagePath} alt="" size="md" />
+                  {characterName(c)}
+                </button>
+              ))}
+            </div>
+            <div className="club-key">
+              {(["correct", "near", "wrong"] as const).map((status, i) => (
+                <span key={status}>
+                  <b style={{ background: "var(--color-" + status + ")" }}>{["✓", "≈", "×"][i]}</b>
+                  {classic("status." + status)}
+                </span>
+              ))}
+            </div>
           </div>
-          <div className="club-key">
-            {(["correct", "near", "wrong"] as const).map((status, i) => (
-              <span key={status}>
-                <b style={{ background: "var(--color-" + status + ")" }}>{["✓", "≈", "×"][i]}</b>
-                {classic("status." + status)}
-              </span>
-            ))}
+        ) : null}
+        {[...rows].reverse().map((row) => (
+          <div key={row.characterId}>
+            {relay ? (
+              <strong className="club-player">{t("player", { n: 1 + ((row.attempt - 1) % 2) })}</strong>
+            ) : null}
+            <GuessCard row={row} latest={row.attempt === count} />
           </div>
-        </div>
-      ) : null}
-      {rows.reverse().map((row) => (
-        <div key={row.characterId}>
-          {relay ? (
-            <strong className="club-player">{t("player", { n: 1 + ((row.attempt - 1) % 2) })}</strong>
-          ) : null}
-          <GuessCard row={row} latest={row.attempt === count} />
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
