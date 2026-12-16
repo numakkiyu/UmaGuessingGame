@@ -19,7 +19,7 @@ COPY data/normalized/characters/ /data/normalized/characters/
 RUN pnpm run build
 
 
-FROM golang:1.26.12-bookworm AS server
+FROM golang:1.27.5-bookworm AS server
 
 WORKDIR /src
 ARG GO_MODULE_PROXY=https://proxy.golang.org,direct
