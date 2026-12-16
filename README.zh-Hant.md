@@ -185,7 +185,7 @@
 
 ## 把遊戲執行起來
 
-需要 Go 1.26.11、Node.js 24、pnpm 10.33.0 與 GNU Make，請在專案根目錄執行
+需要 Go 1.26.12、Node.js 24、pnpm 10.33.0 與 GNU Make，請在專案根目錄執行
 
 ```bash
 make web-install

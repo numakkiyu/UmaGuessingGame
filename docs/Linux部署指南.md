@@ -4,7 +4,7 @@
 
 ## 准备
 
-安装 Git、Docker Engine、Compose 插件；从源码生成题包还需要 Go 1.26.11。若在宿主构建前端，则另需 Node.js 24、pnpm 10.33.0 与 Make。具体安装方式以发行版及工具官方文档为准
+安装 Git、Docker Engine、Compose 插件；从源码生成题包还需要 Go 1.26.12。若在宿主构建前端，则另需 Node.js 24、pnpm 10.33.0 与 Make。具体安装方式以发行版及工具官方文档为准
 
 ```bash
 docker version

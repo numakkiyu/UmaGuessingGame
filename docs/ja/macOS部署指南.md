@@ -4,7 +4,7 @@
 
 ## ネイティブ実行
 
-Go 1.26.11、Node.js 24、pnpm 10.33.0、Make を用意し、[クイックスタート](快速开始.md)の手順でビルドします。`make dev` は `.cache/runtime`、Go の直接実行は `data/runtime` を使います
+Go 1.26.12、Node.js 24、pnpm 10.33.0、Make を用意し、[クイックスタート](快速开始.md)の手順でビルドします。`make dev` は `.cache/runtime`、Go の直接実行は `data/runtime` を使います
 
 ```bash
 corepack enable

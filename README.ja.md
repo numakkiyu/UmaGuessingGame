@@ -185,7 +185,7 @@
 
 ## ゲームを動かす
 
-Go 1.26.11、Node.js 24、pnpm 10.33.0、GNU Make が必要です。リポジトリのルートで実行します
+Go 1.26.12、Node.js 24、pnpm 10.33.0、GNU Make が必要です。リポジトリのルートで実行します
 
 ```bash
 make web-install

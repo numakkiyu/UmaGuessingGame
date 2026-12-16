@@ -4,7 +4,7 @@
 
 ## WSL2
 
-在 WSL2 发行版安装 Git、Go 1.26.11、Node.js 24、pnpm 10.33.0 和 Make。建议把仓库与 SQLite 运行数据放在 WSL 的 Linux 文件系统中，避免网络共享和跨文件系统 I/O 影响数据库行为
+在 WSL2 发行版安装 Git、Go 1.26.12、Node.js 24、pnpm 10.33.0 和 Make。建议把仓库与 SQLite 运行数据放在 WSL 的 Linux 文件系统中，避免网络共享和跨文件系统 I/O 影响数据库行为
 
 在仓库根目录：
 

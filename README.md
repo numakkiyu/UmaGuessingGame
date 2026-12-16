@@ -187,7 +187,7 @@
 
 大厅和对局顶栏可以打开学园电台，支持网易云歌单、同步歌词和音频文件，在线歌曲需[启动独立音乐服务](music-api/README.md)并配置 `UMA_MUSIC_API`
 
-需要 Go 1.26.11、Node.js 24、pnpm 10.33.0 和 GNU Make，命令在仓库根目录执行
+需要 Go 1.26.12、Node.js 24、pnpm 10.33.0 和 GNU Make，命令在仓库根目录执行
 
 ```bash
 make web-install

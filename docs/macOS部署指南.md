@@ -4,7 +4,7 @@ macOS 适合开发、预演和小型局域网活动。长时间公网运行仍�
 
 ## 原生开发
 
-安装 Go 1.26.11、Node.js 24、pnpm 10.33.0 与 Make，确认 `go version`、`node --version`、`pnpm --version`。在仓库根目录执行：
+安装 Go 1.26.12、Node.js 24、pnpm 10.33.0 与 Make，确认 `go version`、`node --version`、`pnpm --version`。在仓库根目录执行：
 
 ```bash
 corepack enable
