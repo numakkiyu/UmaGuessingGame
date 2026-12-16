@@ -14,6 +14,8 @@ import (
 
 // Config describes where the assets live on disk.
 type Config struct {
+	// MusicAPI is the optional internal base URL for the read-only music service.
+	MusicAPI string
 	// SPADir overrides the embedded SPA with a Vite output directory.
 	SPADir string
 	// ContentDir is the published content directory holding public/assets.
@@ -35,6 +37,7 @@ type Config struct {
 func Handler(cfg Config, next http.Handler) http.Handler {
 	// DirOrEmbedded prefers an explicit directory and otherwise serves the embedded SPA used by production images.
 	spa := spafs.DirOrEmbedded(cfg.SPADir)
+	music := musicHandler(cfg.MusicAPI)
 	media := newMediaHandler(cfg.ContentDir, cfg.FaceAlias)
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -63,9 +66,12 @@ func Handler(cfg Config, next http.Handler) http.Handler {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		// Scripts must come from this deployment or the optional admission widget.
 		// Inline styles remain available for Radix positioning and React styling.
-		w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+		w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.music.126.net; media-src 'self' blob: https://*.music.126.net; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 
 		switch {
+		case strings.HasPrefix(p, "/api/music/"):
+			music.ServeHTTP(w, r)
+			return
 		case strings.HasPrefix(p, "/api/"):
 			next.ServeHTTP(w, r)
 			return

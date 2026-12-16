@@ -201,7 +201,7 @@ export function SearchInput<T extends SearchableCharacter>({
         className={cn(
           "flex min-h-12 items-center gap-2 rounded-[var(--radius-control-lg)] px-3",
           "border border-[var(--color-line-strong)] bg-[var(--color-panel)]",
-          "focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-[var(--color-blue-deep)]",
+          "focus-within:border-[var(--color-blue-deep)] focus-within:ring-1 focus-within:ring-inset focus-within:ring-[var(--color-blue-deep)]",
           disabled && "opacity-70",
         )}
       >

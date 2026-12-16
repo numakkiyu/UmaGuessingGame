@@ -17,6 +17,7 @@
 # Node
 node_modules/
 web/node_modules/
+music-api/node_modules/
 docs/node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/

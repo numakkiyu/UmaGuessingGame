@@ -1,0 +1,135 @@
+.stage-tools .radio-dock,
+.radio-open,
+.radio-toggle,
+.radio-mini,
+.radio-bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stage-tools .radio-dock {
+  pointer-events: auto;
+  color: white;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(122deg, #294884, #313464 68%, #265776);
+  border: 2px solid white;
+  border-radius: 40px;
+  box-shadow:
+    0 3px #8da9db,
+    0 7px 20px #1e366b4a;
+  overflow: hidden;
+}
+.radio-open {
+  height: 44px;
+  gap: 9px;
+  padding-inline: 15px;
+  font-weight: 700;
+  max-width: clamp(160px, 16vw, 240px);
+}
+.radio-open > span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.radio-open svg,
+.radio-bars {
+  color: #89ffe7;
+  flex: none;
+  width: 21px;
+}
+.radio-open img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-left: -9px;
+  object-fit: cover;
+}
+.radio-toggle {
+  border-radius: 50%;
+  background: #f7fcff;
+  color: #234887;
+  width: 34px;
+  height: 34px;
+  margin-right: 5px;
+}
+.radio-toggle svg {
+  width: 16px;
+  fill: currentColor;
+}
+.radio-bars {
+  height: 20px;
+  gap: 2px;
+  color: #50edce;
+}
+.arena-user .radio-bars {
+  color: #2b64c4;
+}
+.radio-bars i {
+  width: 3px;
+  height: 100%;
+  background: currentColor;
+  border-radius: 5px;
+  transform: scaleY(0.6);
+}
+.radio-bars i:nth-child(2) {
+  animation-delay: -0.52s;
+  transform: scaleY(1);
+}
+.radio-bars i:nth-child(3) {
+  animation-delay: -0.3s;
+}
+.radio-bars i:nth-child(4) {
+  animation-delay: -0.66s;
+  transform: scaleY(0.3);
+}
+@keyframes radio-pulse {
+  from {
+    transform: scaleY(0.24);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) .radio-bars i {
+    animation-name: radio-pulse;
+    animation-duration: 0.61s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+}
+@media (max-width: 900px) {
+  .stage-tools .radio-open {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .radio-open > span:last-child,
+  .radio-dock .radio-toggle,
+  .radio-open img {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .stage-home .stage-tools .stage-venue span {
+    display: none;
+  }
+  .stage-home .stage-tools .stage-venue svg {
+    display: block;
+  }
+  .stage-home .stage-tools .stage-venue,
+  .stage-home .stage-tools .stage-round {
+    min-height: 40px;
+    width: 40px;
+    padding: 0;
+  }
+  .stage-tools .radio-open {
+    width: 36px;
+    height: 36px;
+  }
+  .stage-home .stage-tools {
+    gap: 6px;
+  }
+}

@@ -491,6 +491,9 @@
 .uma-app-shell[data-screen="events"] .uma-main > div:has(> form) {
   max-width: 920px;
 }
+body input[role="combobox"]:focus {
+  outline: none;
+}
 .uma-main input[role="combobox"] {
   box-shadow: none;
   background: transparent;

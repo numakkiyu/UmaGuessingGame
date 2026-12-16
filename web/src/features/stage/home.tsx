@@ -1,3 +1,4 @@
+import { RadioButton } from "@/features/radio/dock";
 import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import bounds from "./bounds.json";
 import { lazy, Suspense, useState, useRef, useEffect, type CSSProperties } from "react";
@@ -314,9 +315,10 @@ export default function Stage() {
             <h1>{common("brand.name")}</h1>
           </div>
           <div className="stage-tools">
-            <button className="stage-venue" aria-busy={switching} onClick={() => void changeScene()}>
+            <RadioButton home />
+            <button aria-label={t(track ? "school" : "track")} className="stage-venue" aria-busy={switching} onClick={() => void changeScene()}>
               {track ? <School /> : <Sunset />}
-              {t(track ? "school" : "track")}
+              <span>{t(track ? "school" : "track")}</span>
             </button>
             <InfoTip label={t("hide")}>
               <button className="stage-round" onClick={() => setClean(true)} aria-label={t("hide")}>
