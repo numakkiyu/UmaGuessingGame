@@ -2,6 +2,8 @@ import { LocalizedNotice } from "@/lib/player-notice";
 import type { PracticeCharacter } from "@/lib/domain/classic-practice";
 
 export async function prepareOfflineShell(characters: readonly Pick<PracticeCharacter,"imagePath">[], signal: AbortSignal, progress: (done: number,total: number)=>void): Promise<boolean> {
+  // Vite only emits the offline worker during the production build.
+  if (import.meta.env.MODE === "development") return false;
   // LAN HTTP supports local play in the open page, but not offline navigation.
   if (!window.isSecureContext || !("serviceWorker" in navigator) || !("caches" in window)) return false;
   const registration=await navigator.serviceWorker.register("/practice-sw.js",{scope:"/"});

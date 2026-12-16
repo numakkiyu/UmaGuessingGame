@@ -1,0 +1,249 @@
+/* Full-bleed still, a quick camera move, then a streak of reflected light. */
+.race-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  overflow: hidden;
+  isolation: isolate;
+  contain: strict;
+  --film: #7af5fa;
+  --sun: #fff0af;
+  background: linear-gradient(138deg, #7bbbe0, #72cce6 42%, #f8dfbb 70%, #d3b5dd);
+  pointer-events: auto;
+}
+.race-transition:is([data-shot="team"], [data-shot="sunset"], [data-shot="dusk"]) {
+  --film: #ffb8da;
+  --sun: #ffdd93;
+  background: linear-gradient(144deg, #6679b7, #f49d9c, #ffeca2);
+}
+.race-transition:is([data-shot="performance"], [data-shot="encore"]) {
+  --film: #ff9af6;
+  --sun: #ffdf99;
+}
+.race-transition > div:not(.scene-caption) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.scene-camera {
+  animation: scene-focus 1.32s cubic-bezier(0.15, 0.68, 0.26, 1) both;
+  transform-origin: 58% 43%;
+}
+.scene-camera img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 36%;
+}
+.scene-exposure {
+  background:
+    linear-gradient(23deg, #0c214cd1 0%, #11214c61 18%, transparent 43%),
+    linear-gradient(0deg, #170f354a, transparent 28%),
+    radial-gradient(ellipse at 86% -10%, #fff8bd60, transparent 44%);
+}
+.scene-refraction {
+  overflow: hidden;
+  mask-image: linear-gradient(120deg, black, transparent 38% 60%, black);
+}
+.scene-refraction i {
+  position: absolute;
+  top: -20%;
+  height: 140%;
+  width: 15vmin;
+  transform: skewX(-24deg);
+  right: 5%;
+  background: linear-gradient(90deg, #fff5, transparent 5%, #fff1 80%, #fff8);
+  border-inline: 1px solid #fffc;
+
+  animation: scene-glass 1.15s cubic-bezier(0.24, 0.76, 0.24, 1) both;
+}
+.scene-refraction i:nth-child(2) {
+  right: 2%;
+  width: 2.4vmin;
+  animation-delay: 60ms;
+}
+.scene-refraction i:nth-child(3) {
+  right: auto;
+  left: 1%;
+  width: 5vmin;
+  animation-delay: 90ms;
+}
+.scene-glints {
+  animation: scene-wind 1.09s cubic-bezier(0.19, 0.69, 0.39, 1) both;
+}
+.scene-glints i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--radius);
+  height: var(--radius);
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 0 6px 2px var(--sun),
+    0 0 16px 3px var(--sun);
+  animation: scene-mote 1.36s var(--offset) ease-in-out infinite alternate;
+}
+.scene-glints i:nth-child(3n) {
+  width: 10vmin;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, white);
+  border-radius: 0;
+  box-shadow: 0 0 3px var(--film);
+  rotate: -18deg;
+}
+.scene-glints i:nth-child(5n) {
+  width: 4vmin;
+  height: 4vmin;
+  opacity: 0.42;
+  filter: blur(5px);
+}
+.scene-caption {
+  position: absolute;
+  left: max(7.2vw, env(safe-area-inset-left));
+  bottom: max(10vh, env(safe-area-inset-bottom));
+  color: white;
+  white-space: nowrap;
+  font: 500 min(11vmin, calc(77vw / var(--count)), 128px) / 1.36 var(--race-title);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0.03em 0.18em #15254499;
+  animation: scene-title 0.52s 0.025s cubic-bezier(0.16, 0.79, 0.24, 1) both;
+}
+.scene-caption::before {
+  content: "";
+  position: absolute;
+  top: -0.12em;
+  left: -7.3vw;
+  height: 2px;
+  width: calc(7.3vw + 100%);
+  background: linear-gradient(90deg, transparent, var(--film) 18%, white 38%, #fff0 98%);
+  box-shadow: 0 -1px 14px #ffd4986b;
+  transform-origin: left center;
+  animation: scene-slit 0.57s var(--snap) both;
+}
+.scene-caption::after {
+  content: "";
+  position: absolute;
+  top: calc(-0.12em - 13px);
+  left: 0.18em;
+  width: 28px;
+  height: 28px;
+  clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
+  background: white;
+}
+.scene-flare {
+  background: linear-gradient(
+    114deg,
+    transparent 24%,
+    #a1efff42 37%,
+    #fff6e78c 46%,
+    white 49%,
+    #ffdfe46b 50%,
+    transparent 68%
+  );
+  animation: scene-leak 0.6s cubic-bezier(0.43, 0, 0.17, 1) both;
+}
+.race-transition[data-phase="release"] .scene-caption {
+  animation: scene-caption-out 0.32s cubic-bezier(0.5, 0, 0.72, 0.41) both;
+}
+.race-transition[data-phase="release"] .scene-flare {
+  animation: scene-exit 0.36s cubic-bezier(0.32, 0.06, 0.19, 1) both;
+}
+@keyframes scene-focus {
+  0% {
+    scale: 1.27;
+    translate: -4% 1%;
+  }
+  61% {
+    scale: 1.04;
+    translate: 0 0;
+  }
+  100% {
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes scene-glass {
+  from {
+    translate: -52vw 0;
+    opacity: 0;
+  }
+  39% {
+    opacity: 0.85;
+  }
+  to {
+    translate: 5vw 0;
+    opacity: 0.18;
+  }
+}
+@keyframes scene-wind {
+  from {
+    translate: -22vw 8vh;
+  }
+  to {
+    translate: 6vw -2vh;
+  }
+}
+@keyframes scene-mote {
+  from {
+    opacity: 0.17;
+    scale: 0.45;
+  }
+  to {
+    opacity: 0.94;
+    scale: 1.1;
+  }
+}
+@keyframes scene-title {
+  from {
+    translate: -10vw 1vh;
+    opacity: 0;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@keyframes scene-caption-out {
+  to {
+    translate: 8vw -1vh;
+    opacity: 0;
+  }
+}
+@keyframes scene-leak {
+  from {
+    translate: -90% 0;
+  }
+  to {
+    translate: 110% 0;
+  }
+}
+@keyframes scene-exit {
+  from {
+    translate: -90% 0;
+  }
+  to {
+    translate: 110% 0;
+  }
+}
+@keyframes scene-slit {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  .scene-caption {
+    bottom: 12%;
+    font-size: min(12vw, calc(78vw / var(--count)));
+  }
+  .scene-camera img {
+    object-position: 50% 30%;
+  }
+
+  .scene-glints i:nth-child(2n) {
+    display: none;
+  }
+}

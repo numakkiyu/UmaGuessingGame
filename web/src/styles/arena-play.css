@@ -1,0 +1,366 @@
+/* Round controls */
+.uma-main .uma-game-stage {
+  border-radius: 25px;
+  box-shadow: var(--plate-shadow);
+  --game-edge: #c1d6f5;
+  --game-shadow: 0 3px 0 #b3c9ed, 0 8px 20px #193e7b20;
+  background: #ecf4ffed;
+  padding: clamp(12px, 1.6vw, 24px);
+  gap: 17px;
+}
+.uma-main .uma-game-stage > :is(header, section):has(h1):not(.uma-concentration-result) {
+  background:
+    repeating-linear-gradient(122deg, #fff1 0 12px, transparent 12px 28px), linear-gradient(115deg, #fff, #d9eeff);
+  border: 2px solid white;
+  box-shadow: var(--plate-shadow);
+}
+.uma-main .uma-game-stage h1 {
+  font-size: clamp(25px, 2.6vw, 40px);
+  color: #234c97;
+}
+.uma-main .uma-game-stage :is(.uma-game-history, .uma-game-answer, .uma-game-quota) {
+  box-shadow: var(--game-shadow);
+  border: 2px solid white;
+}
+.uma-main .uma-game-stage .uma-game-quota {
+  background: linear-gradient(120deg, #e1fbff, #d4e3ff);
+}
+.uma-main .uma-game-stage .uma-game-quota:after {
+  border-color: #fff7;
+}
+.uma-main .uma-game-stage .uma-game-quota strong {
+  color: #204eaf;
+  font-family: var(--race-title);
+  font-size: clamp(21px, 1.85vw, 26px);
+}
+.uma-main .uma-game-stage .uma-flip-card__face--back {
+  border: 3px solid #fff;
+  box-shadow:
+    0 3px 0 #26398a,
+    inset 0 0 0 3px #ffdfa3;
+}
+.uma-main .uma-game-stage .uma-flip-card__face--back > span {
+  color: #fff4bd;
+}
+.uma-main .uma-game-stage .uma-game-grid-cell {
+  border-radius: 15px;
+  border: 2px solid white;
+  box-shadow: 0 3px 0 #a4c6ef;
+}
+.uma-main .uma-game-stage :is(.uma-game-grid-cell, button[aria-pressed]):not(:disabled)[aria-pressed="true"] {
+  background: linear-gradient(135deg, #fff6be, #ffdd85);
+  border-color: #f59a29;
+  color: #61360c;
+}
+.uma-main .uma-game-stage :is(.uma-sort-table, .uma-guess-table) th {
+  background: #e3eeff;
+  color: #23417e;
+}
+.uma-main .uma-game-stage .uma-sort-table__rank > .uma-code {
+  background: var(--blue-stripe);
+  color: white;
+}
+.uma-main .uma-game-stage[data-game-mode="audio"] [data-playing="true"] {
+  background: linear-gradient(100deg, #dde4ff, #c2f8f0);
+  border-color: #50b4b9;
+}
+.uma-main .uma-game-stage .uma-race-track__field {
+  background:
+    linear-gradient(#86c88d99, #398e6980),
+    url(/assets/ui/backgrounds/training-course.webp) center/cover;
+}
+.uma-main .uma-game-stage :is([role="timer"], .uma-game-detailed-heading .tabular-nums) {
+  font-variant-numeric: tabular-nums;
+}
+.uma-main .uma-game-stage.uma-concentration:has(.uma-concentration-welcome) {
+  max-width: 760px;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+.uma-main .uma-game-stage .uma-concentration-welcome {
+  gap: 16px;
+  padding: clamp(18px, 2.6vw, 34px);
+}
+.uma-main .uma-game-stage .uma-concentration-tags span {
+  background: #234f99;
+  color: white;
+  border-radius: 20px;
+}
+.uma-main .uma-concentration-portrait {
+  background:
+    linear-gradient(#fff4, #f1faff82),
+    url(/assets/ui/stage/academy.webp) center/cover;
+}
+.uma-main .uma-game-stage .uma-concentration-rules {
+  padding: 10px 22px;
+}
+/* Game feedback */
+.arena-attempts {
+  display: flex;
+  gap: 3px;
+  margin-block: 8px;
+  transform: skewX(-12deg);
+}
+.arena-attempts span {
+  flex: 1;
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(#42d2b2, #0c9d90);
+  box-shadow: 0 1px 0 #fff;
+  transition: background-color 0.28s;
+}
+.arena-attempts[data-low="true"] span {
+  background: #ef774b;
+}
+.arena-attempts span[data-spent="true"] {
+  background: #adc3df;
+  animation: arena-spent 0.42s var(--snap);
+}
+@keyframes arena-spent {
+  from {
+    scale: 1 1.55;
+    background: #fff;
+  }
+}
+.uma-main .uma-game-stage[data-illustration="true"] > header:has(h1):after {
+  animation: arena-art 0.52s var(--snap) backwards;
+}
+.uma-main .uma-game-stage > header:has(h1) p.tabular-nums {
+  border-radius: 14px;
+  background: #264c90;
+  padding: 7px 15px;
+  color: white;
+  text-align: center;
+}
+.uma-main .uma-game-stage .uma-game-grid-cell:not(:has(img), [aria-pressed="true"]) {
+  background:
+    radial-gradient(#fff 1px, transparent 1px) 0 0/8px 8px,
+    linear-gradient(125deg, #e6f5ff, #d7e4ff);
+}
+.uma-main .uma-game-stage .uma-game-grid-cell:has(img) {
+  background: linear-gradient(#edfff7, #c3f3de);
+  border-color: #8cdec6;
+}
+.uma-main .uma-game-stage .uma-game-grid-cell img {
+  animation: arena-in 0.3s var(--snap);
+}
+.uma-main .uma-game-stage .uma-sort-table__rank > .uma-code {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 10px 5px;
+}
+.uma-main .uma-game-stage [data-pedigree-slot] > button {
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #c3d5f3;
+}
+.uma-main .uma-game-stage [aria-labelledby="path-destination"] .flex > div:has(img) {
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: #e8efff;
+}
+.uma-main .uma-play-surface > .uma-disclosure {
+  background: var(--wash-panel);
+  padding: 8px 20px;
+  box-shadow: var(--plate-shadow);
+  border-radius: 18px;
+}
+.uma-main .uma-game-stage .uma-flip-card {
+  animation: arena-deal 0.42s var(--snap) backwards;
+}
+.uma-main .uma-game-stage .uma-flip-card:nth-child(4n + 2) {
+  animation-delay: 0.04s;
+}
+.uma-main .uma-game-stage .uma-flip-card:nth-child(4n + 3) {
+  animation-delay: 0.08s;
+}
+.uma-main .uma-game-stage .uma-flip-card:nth-child(4n) {
+  animation-delay: 0.12s;
+}
+@keyframes arena-deal {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+    rotate: -4deg;
+  }
+}
+@media (hover: hover) {
+  .uma-main :is(.uma-sort-table tbody tr, .uma-game-grid-cell:not(:disabled)):hover {
+    background-color: #e7f3ff;
+    filter: brightness(1.025);
+  }
+  .uma-main .uma-button[data-variant="primary"]:not(:disabled):hover {
+    box-shadow:
+      0 5px 0 var(--base),
+      0 9px 0 #fffc,
+      0 12px 20px #0b798d40,
+      inset 0 2px 2px #fff8;
+  }
+}
+
+/* Rooms and mode controls */
+.uma-main > .uma-stack:has(> .arena-room) {
+  max-width: 1150px;
+}
+.uma-main > .uma-play-surface:has(.uma-game-stage) {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.uma-main .arena-room {
+  max-width: 1100px;
+  margin-inline: auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.uma-main .arena-room > * {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.uma-main .arena-room > .arena-room-title {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(125deg, #2952a6ed, #124080bb),
+    url(/assets/ui/stage/academy.webp) center/cover;
+  color: white;
+  padding-right: 40%;
+}
+.uma-main .arena-room > .arena-room-title:has(+ [aria-labelledby="room-invitation"]) {
+  grid-column: 1;
+}
+.uma-main .arena-room > [aria-labelledby="room-invitation"] {
+  grid-column: 2;
+}
+.arena-room-title:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 42%;
+  z-index: -1;
+  background: url(/assets/ui/chibi/duel-special-suzuka.webp) center bottom/contain no-repeat;
+}
+.arena-room-title :is(h1, p) {
+  color: white;
+  text-shadow: 0 1px 5px #19367e;
+}
+.arena-room .arena-roster :is(li, tr)[data-ready="true"] {
+  background: #ddf8e6;
+}
+.arena-room .arena-roster :is(li, tr)[data-ready="false"] {
+  background: #edf4ff;
+}
+.arena-room .arena-roster td {
+  padding: 12px;
+}
+.arena-room > .uma-button.arena-ready {
+  width: min(100%, 310px);
+  justify-self: center;
+}
+.arena-room .arena-start-round {
+  text-align: center;
+}
+.arena-room .arena-start-round .uma-button {
+  min-width: min(100%, 225px);
+}
+.uma-main .uma-game-stage[data-game-mode="memory"] .uma-flip-card__face--back {
+  background:
+    radial-gradient(#fff2 1px, transparent 1.4px) 0 0/7px 7px,
+    linear-gradient(135deg, #68b5fb, #3349b5 78%);
+}
+.uma-main .uma-game-stage[data-game-mode="memory"] .uma-flip-card__face--back > span {
+  background: url(/assets/ui/branding/party-logo.webp) center/contain no-repeat;
+  border: none;
+  transform: none;
+  width: 58%;
+  aspect-ratio: 1;
+}
+.uma-main .uma-game-stage[data-game-mode="memory"] .uma-flip-card__face--back > span > * {
+  visibility: hidden;
+}
+.uma-main .uma-game-stage[data-game-mode="memory"] .uma-flip-card {
+  border-color: #fff;
+  box-shadow: 0 3px 0 #bccde5;
+}
+@media (min-width: 760px) {
+  .uma-main .uma-game-stage[data-game-mode="memory"] .grid.grid-cols-4 {
+    width: min(100%, max(320px, calc(100dvh - 460px)));
+  }
+  .uma-main .uma-game-stage:is([data-game-mode="memory"], [data-game-mode="strategy-race"]) > header:has(h1) {
+    min-height: 92px;
+    padding-block: 10px;
+  }
+  .uma-main
+    .uma-game-stage:is([data-game-mode="memory"], [data-game-mode="strategy-race"])
+    > header:has(h1):after {
+    height: 100px;
+  }
+}
+@media (max-width: 759px) {
+  .uma-main .arena-room {
+    display: flex;
+    flex-direction: column;
+  }
+  .uma-main .arena-room > .arena-room-title {
+    padding-right: 35%;
+  }
+  .uma-main .arena-room > .arena-ready {
+    align-self: center;
+  }
+  .arena-room-title:after {
+    width: 34%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uma-match-curtain .mc-timing:after {
+    animation: none;
+  }
+}
+[data-motion="reduced"] .uma-match-curtain .mc-timing:after {
+  animation: none;
+}
+
+/* Live room indicators */
+.uma-main .uma-connbar {
+  border-radius: 14px;
+}
+.uma-main .uma-connbar:not([data-tone]) {
+  background: #203e72;
+  color: white;
+  border: 1px solid #ffffffad;
+  box-shadow: 0 2px 0 #92b1e7;
+}
+.uma-main .uma-connbar:not([data-tone]) svg {
+  color: #80ffc9;
+}
+.uma-main [aria-labelledby="match-progress-title"] {
+  background: var(--wash-panel);
+  border: 2px solid #fff;
+  box-shadow: var(--game-shadow);
+  border-radius: 18px;
+}
+.uma-main [aria-labelledby="match-progress-title"] h2 {
+  color: #214481;
+}
+.uma-main [aria-labelledby="match-progress-title"] li {
+  border-radius: 12px;
+  padding: 6px 12px;
+  background: linear-gradient(106deg, #e0f5ff, #e7eaff);
+  border-left: 5px solid #4f85de;
+}
+.uma-main [aria-labelledby="match-progress-title"] li:only-child {
+  grid-column: 1/-1;
+}
+.uma-main [aria-labelledby="match-progress-title"] li:nth-child(2) {
+  border-color: #fd9f47;
+}
+.uma-main [aria-labelledby="match-progress-title"] li:nth-child(3) {
+  border-color: #997be8;
+}
+.uma-main .uma-game-stage .uma-concentration-progress progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #00b990, #4597f9);
+}

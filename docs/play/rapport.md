@@ -6,6 +6,8 @@ outline: [2, 3]
 
 一起聊了这么久，队友的心思你猜得中吗？轮流选喜好，锁定后一起揭晓答案
 
+<ScreenGuide scenes="rapport" />
+
 ![默契问答](../public/media/play/rapport-zh-Hans-desktop.webp)
 
 ## 怎么玩

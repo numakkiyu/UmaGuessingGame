@@ -19,7 +19,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ShareResultButton } from "@/components/uma/share-result-button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { GuessCard, GuessTable } from "@/features/classic/guess-card";
+import { EmptyClues, GuessCard, GuessTable } from "@/features/classic/guess-card";
 import { useApi } from "@/lib/api";
 import {
   guessedCharacterIds,
@@ -371,10 +371,7 @@ export function ClassicRoomPage() {
                         </h2>
                         <p className="text-[length:var(--text-aux)] text-[var(--color-muted)]">{t("total", { count: 0 })}</p>
                       </div>
-                      <EmptyView
-                        title={t("noGuess")}
-                        detail={t("noGuessDetail")}
-                      />
+                      <EmptyClues message={t("noGuessDetail")} />
                     </>
                   ) : (
                     /*

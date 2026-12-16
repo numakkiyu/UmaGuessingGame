@@ -84,7 +84,7 @@ export function DraftRoundPage(){
   return member?member.publicCode&&/^\d{6}$/.test(member.publicCode)?`${member.displayName} · ${member.publicCode}`:member.displayName:t("participant");
  };
  function update(next:LineupDraft){if(!editable)return;setDraft(next);setNotice("");if(draftScope&&!saveLineupDraft(draftScope,next))setNotice("saveFailed");}
- function closePicker(){setOpenTaskId(null);setQuery("");requestAnimationFrame(()=>triggerRef.current?.focus());}
+ function closePicker(){setOpenTaskId(null);setQuery("");}
  function pick(cardId:string){if(!editable||!openTask)return;if(used.has(cardId)&&draft.assignments[openTask.taskId]!==cardId)return;update({assignments:{...draft.assignments,[openTask.taskId]:cardId}});closePicker();}
  async function submit(retry=false){
   if(!roundId||command.busy||refreshing)return;
@@ -106,6 +106,7 @@ export function DraftRoundPage(){
   <TeamRoundControl room={roomQuery.data?.room} raw={snapshot.raw} onChanged={snapshot.refetch}/><ConnectionBar status={connectionStatus} detail={roomDisplayName(roomQuery.data?.room, t("room"))}/>
   {round&&!cancelled&&!ended?<div className="sticky z-[var(--z-sticky)] rounded-[var(--radius-card)] border border-[var(--color-line-strong)] bg-[var(--color-panel)] px-3 py-2 shadow-[var(--shadow-soft)]" style={{top:"calc(var(--header-h) + 4px)"}}>
    <dl className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm"><div><dt className="inline text-[var(--color-muted)]">{t("budget")} </dt><dd className="uma-code inline font-bold">{spent} / {budget}</dd><dd className={cn("ml-2 inline",remaining<0&&"text-[var(--color-danger)]")}>{t(remaining<0?"over":"remaining",{count:Math.abs(remaining)})}</dd></div><div><dt className="inline">{t("tasks")} </dt><dd className="uma-code inline font-bold">{Object.keys(shownDraft.assignments).length} / {tasks.length}</dd></div>{collecting&&snapshot.meta?.deadlineAt?<div><dt className="inline">{t("time")} </dt><dd className="uma-code inline font-bold" aria-live="off">{countdown.text}</dd></div>:null}</dl>
+   <progress className="budget-meter mt-2" aria-label={t("budget")} max={budget} value={spent} data-over={spent > budget}/>
   </div>:null}
   <section className="uma-panel p-4"><h1 className="u-fluid-task">{t("title")}</h1><p className="mt-1 text-sm text-[var(--color-muted)]">{t("prompt")}</p><p className="mt-1 text-sm">{phaseLabel(phase)}{snapshot.meta?.paused?` · ${t("paused")}`:""}{locked?` · ${t("locked")}`:""}</p></section>
   {command.pending&&!command.busy?<Alert tone="warning" title={t("confirmTitle")}><p>{t("confirmDetail")}</p><Button variant="secondary" className="h-auto min-h-12 whitespace-normal" disabled={refreshing} onClick={()=>void submit(true)}>{t("confirmAction")}</Button></Alert>:null}
@@ -119,7 +120,7 @@ export function DraftRoundPage(){
   {roundId&&snapshot.isError?<ErrorView failure={describeFailure(snapshot.error)} onRetry={()=>void snapshot.refetch()}/>:null}
   {round&&!cancelled?<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
    <div className="uma-stack uma-stack--tight min-w-0"><section className="uma-panel p-4" aria-labelledby="tasks-heading"><div className="uma-section-head"><h2 id="tasks-heading" className="text-base font-bold">{t("slots")}</h2><p className="text-sm text-[var(--color-muted)]">{t("unique")}</p></div>
-    <ul className="mt-3 flex flex-col gap-3">{tasks.map((task,index)=>{
+    <ul className="mt-3 grid gap-3 sm:grid-cols-2">{tasks.map((task,index)=>{
      const rawCard=cards.find(card=>card.id===shownDraft.assignments[task.taskId]),card=rawCard?{...rawCard,name:rawCard.name||t("unknownCard")}:null;
      const problem=!locked&&!ended?problems.find(problem=>problem.taskId===task.taskId):undefined;
      return <TaskCard key={task.taskId} task={task} index={index} card={card} problem={problem?.message??null} problemSeverity={problem?.severity??null} disabled={!editable} onOpen={()=>{triggerRef.current=document.activeElement instanceof HTMLElement?document.activeElement:null;setOpenTaskId(task.taskId);setQuery("");}} onClear={()=>{const next={...draft.assignments};delete next[task.taskId];update({assignments:next});}}/>;

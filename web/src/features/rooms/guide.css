@@ -1,0 +1,83 @@
+.uma-main > article.uma-prose:has(.guide-index) {
+  max-width: 1150px;
+  gap: 18px;
+  background: #e8f4fff0;
+  & > header {
+    background:
+      linear-gradient(95deg, #122a51 5%, #105574e6 51%, #14345f66),
+      url(/assets/ui/scenes/results-riverside.jpg) center/cover;
+    border-left: 5px solid #59e8d0;
+  }
+  & > section h2 {
+    color: #134e76;
+    font: 600 24px/1.4 var(--race-title);
+    scroll-margin-top: 32px;
+  }
+  & dl > div,
+  & [aria-labelledby="modes-heading"] li {
+    border: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #eff7ff, #e5f5f2);
+  }
+  & [aria-labelledby="modes-heading"] li:has(a:hover) {
+    background: #fff0cc;
+  }
+  & > section:has(h2:target) {
+    box-shadow: 0 0 0 2px #118079;
+  }
+}
+.guide-index {
+  display: flex;
+  overflow: auto;
+  align-items: stretch;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 17px;
+  background: linear-gradient(142deg, #122849, #1b5578);
+  & a {
+    color: white;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 11px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition:
+      background-color 0.25s,
+      color 0.2s;
+  }
+}
+.uma-main .guide-index a:is(:focus-visible, :hover) {
+  background: #ffdc84;
+  color: #192f50;
+}
+@media (min-width: 940px) {
+  .uma-main > article.uma-prose:has(.guide-index) {
+    display: grid;
+    grid-template-columns: 222px minmax(0, 1fr);
+    &:has(#formats-heading) .guide-index {
+      grid-row: 2 / span 10;
+    }
+    & > header {
+      grid-column: 1/-1;
+    }
+    & > :is(section, div) {
+      grid-column: 2;
+    }
+  }
+  .guide-index {
+    position: sticky;
+    top: 18px;
+    align-self: start;
+    flex-direction: column;
+    grid-row: 2 / span 4;
+    grid-column: 1;
+    max-height: calc(100dvh - 36px);
+    & a {
+      flex-basis: auto;
+    }
+  }
+}

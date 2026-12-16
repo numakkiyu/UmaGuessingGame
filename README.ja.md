@@ -7,14 +7,16 @@
 
 <p align="center">
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-7753a3?style=flat-square" alt="MIT"></a>
-<a href="docs/ja/玩法与规则.md"><img src="https://img.shields.io/badge/Modes-15%20available-609570?style=flat-square" alt="15 available modes"></a>
+<a href="docs/ja/玩法与规则.md"><img src="https://img.shields.io/badge/Modes-14%20active-609570?style=flat-square" alt="14 active modes"></a>
 <img src="https://img.shields.io/badge/Languages-zh--Hans%20%2F%20zh--Hant%20%2F%20ja-5583a1?style=flat-square" alt="简体中文 / 繁體中文 / 日本語">
 <a href="docs/ja/快速开始.md"><img src="https://img.shields.io/badge/PC%20%26%20Mobile-Responsive-bb7a61?style=flat-square" alt="PC and mobile"></a>
 </p>
 
-<p align="center"><img src="docs/public/media/party-keyvisual.webp" alt="ウマ娘あてクイズ" width="1200"></p>
+<p align="center"><a href="docs/ja/大厅指南.md"><img src="docs/public/media/lobby-ja.webp" alt="ホームの使い方" width="1200"></a></p>
 
-<p align="center">九つのヒントでキャラクター当て。記憶・声・レースの知識を使うクイズや、友達との協力・対戦も楽しめます</p>
+<p align="center">最初の一人を選んで、九つのヒントから答えを探そう。友達と遊ぶときはルームを作ってコードを共有します</p>
+
+<p align="center"><strong>プレイ動画</strong>　<a href="docs/public/media/reels/lobby.mp4">ホーム</a> · <a href="docs/public/media/reels/mobile.mp4">スマホ</a> · <a href="docs/public/media/reels/classic.mp4">キャラクター当て</a> · <a href="docs/public/media/reels/matchmaking.mp4">ランダム対戦</a> · <a href="docs/public/media/reels/event.mp4">パーティー</a> · <a href="docs/public/media/reels/radio.mp4">学園ラジオ</a></p>
 
 <p align="center"><a href="#play"><strong>種目ガイド</strong></a> · <a href="#start"><strong>起動方法</strong></a> · <a href="#docs"><strong>ドキュメント</strong></a> · <a href="#contribute"><strong>参加する</strong></a> · <a href="https://numakkiyu.github.io/UmaGuessingGame/ja/"><strong>Web ガイド</strong></a></p>
 
@@ -24,6 +26,14 @@
 <tr><td width="50%" valign="top"><h3>一人で挑戦</h3><p>データの準備が終われば開始。対応する種目は保存して続けられます</p></td><td width="50%" valign="top"><h3>フレンド</h3><p>ルームコードを共有して友達を招待</p></td></tr>
 <tr><td width="50%" valign="top"><h3>ランダム対戦</h3><p>待機列に入り、全員が確認すると自動で開始</p></td><td width="50%" valign="top"><h3>パーティー</h3><p>進行役がチームとラウンドを設定。大画面にも表示</p></td></tr>
 </table>
+
+### ホームの使い方
+
+[ホームの使い方](docs/ja/大厅指南.md) · [学園ラジオ](docs/ja/学园电台.md) · [音楽 API の設定](music-api/README.md)
+
+名前を押すと一覧、立ち絵を押すと戦績を確認できます。右上のヘッドホンからラジオを開けます。声当てが始まると音楽は一時停止します
+
+<p align="center"><a href="docs/ja/大厅指南.md"><img src="docs/public/media/play/cards-ja-desktop.webp" width="48%" alt="キャラ名鑑"></a> <a href="docs/ja/学园电台.md"><img src="docs/public/media/play/radio-ja-desktop.webp" width="48%" alt="学園ラジオ"></a></p>
 
 <a id="play"></a>
 
@@ -41,13 +51,13 @@
 <a href="docs/ja/play/classic.md"><img src="docs/public/media/play/classic-ja-thumb.webp" alt="キャラクター当て" width="480"></a>
 <h4><a href="docs/ja/play/classic.md">キャラクター当て</a></h4>
 <p>九つのヒントから、思い浮かぶ一人を探そう</p>
-<p><a href="docs/ja/play/classic.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/classic.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/classic.mp4">動画</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="docs/ja/play/aptitude-grid.md"><img src="docs/public/media/play/aptitude-grid-ja-thumb.webp" alt="適性マス埋め" width="480"></a>
 <h4><a href="docs/ja/play/aptitude-grid.md">適性マス埋め</a></h4>
 <p>行と列の適性を両方満たすウマ娘を選んで、九つのマスを埋めよう。同じ一人は一度だけ。確定後は変更できません</p>
-<p><a href="docs/ja/play/aptitude-grid.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/aptitude-grid.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/aptitude-grid.mp4">動画</a></p>
 </td>
 </tr>
 <tr>
@@ -55,13 +65,13 @@
 <a href="docs/ja/play/sort.md"><img src="docs/public/media/play/sort-ja-thumb.webp" alt="並べ替え" width="480"></a>
 <h4><a href="docs/ja/play/sort.md">並べ替え</a></h4>
 <p>身長や誕生日、ウマ娘の知識で順序を当てよう</p>
-<p><a href="docs/ja/play/sort.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/sort.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/sort.mp4">動画</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="docs/ja/play/pedigree.md"><img src="docs/public/media/play/pedigree-ja-thumb.webp" alt="モデル馬の血統パズル" width="480"></a>
 <h4><a href="docs/ja/play/pedigree.md">モデル馬の血統パズル</a></h4>
 <p>モチーフとなった競走馬は、どんな血統？父系と母系をたどり、父母や祖父母を正しい位置に当てはめよう</p>
-<p><a href="docs/ja/play/pedigree.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/pedigree.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/pedigree.mp4">動画</a></p>
 </td>
 </tr>
 </table>
@@ -74,13 +84,13 @@
 <a href="docs/ja/play/memory.md"><img src="docs/public/media/play/memory-ja-thumb.webp" alt="学園の神経衰弱" width="480"></a>
 <h4><a href="docs/ja/play/memory.md">学園の神経衰弱</a></h4>
 <p>最初の 8 秒で絵柄の位置を覚えよう。二枚ずつめくって、20 回以内に八組のペアを探します</p>
-<p><a href="docs/ja/play/memory.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/memory.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/memory.mp4">動画</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="docs/ja/play/audio.md"><img src="docs/public/media/play/audio-ja-thumb.webp" alt="声当て" width="480"></a>
 <h4><a href="docs/ja/play/audio.md">声当て</a></h4>
 <p>聞き覚えのある声、誰だか分かるかな？各ボイスは 2 回まで再生できます。話しているウマ娘と組み合わせよう。間違えても追加の減点はありません</p>
-<p><a href="docs/ja/play/audio.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/audio.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/audio.mp4">動画</a></p>
 </td>
 </tr>
 </table>
@@ -93,13 +103,13 @@
 <a href="docs/ja/play/race-rebuild.md"><img src="docs/public/media/play/race-rebuild-ja-thumb.webp" alt="レース着順の再現" width="480"></a>
 <h4><a href="docs/ja/play/race-rebuild.md">レース着順の再現</a></h4>
 <p>あの一戦を思い出して、出題された出走者を史実の着順に並べよう。同着の組み合わせも忘れずに</p>
-<p><a href="docs/ja/play/race-rebuild.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/race-rebuild.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/race-rebuild.mp4">動画</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="docs/ja/play/co-race-path.md"><img src="docs/public/media/play/co-race-path-ja-thumb.webp" alt="共通レースのつながり" width="480"></a>
 <h4><a href="docs/ja/play/co-race-path.md">共通レースのつながり</a></h4>
 <p>モチーフ馬が同じレースに出た記録をたどり、一人から別のウマ娘へ。短いルートほど高得点です</p>
-<p><a href="docs/ja/play/co-race-path.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/co-race-path.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/co-race-path.mp4">動画</a></p>
 </td>
 </tr>
 </table>
@@ -112,13 +122,13 @@
 <a href="docs/ja/play/draft.md"><img src="docs/public/media/play/draft-ja-thumb.webp" alt="公開ドラフト編成" width="480"></a>
 <h4><a href="docs/ja/play/draft.md">公開ドラフト編成</a></h4>
 <p>限られた予算で、四つの課題を誰に任せる？コストと適性を見ながら、異なる四人を選ぼう</p>
-<p><a href="docs/ja/play/draft.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/draft.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/draft.mp4">動画</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="docs/ja/play/strategy-race.md"><img src="docs/public/media/play/strategy-race-ja-thumb.webp" alt="ターン制レース" width="480"></a>
 <h4><a href="docs/ja/play/strategy-race.md">ターン制レース</a></h4>
 <p>スパートのタイミングは今？8 ターン分の体力を考え、毎ターン行動を一斉に公開。最後に一番前にいるチームの勝ちです</p>
-<p><a href="docs/ja/play/strategy-race.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/strategy-race.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/strategy-race.mp4">動画</a></p>
 </td>
 </tr>
 <tr>
@@ -126,7 +136,7 @@
 <a href="docs/ja/play/trade.md"><img src="docs/public/media/play/trade-ja-thumb.webp" alt="カード交換" width="480"></a>
 <h4><a href="docs/ja/play/trade.md">カード交換</a></h4>
 <p>欲しいカードは、誰かにとって交換したいカードかも。手札は公開、お題は秘密。3 ラウンドの交渉で秘密の目標を目指そう</p>
-<p><a href="docs/ja/play/trade.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/trade.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/trade.mp4">動画</a></p>
 </td><td width="50%"></td>
 </tr>
 </table>
@@ -139,13 +149,13 @@
 <a href="docs/ja/play/clue-puzzle.md"><img src="docs/public/media/play/clue-puzzle-ja-thumb.webp" alt="チーム情報パズル" width="480"></a>
 <h4><a href="docs/ja/play/clue-puzzle.md">チーム情報パズル</a></h4>
 <p>自分のヒントと仲間のヒント、どうつながる？情報を持ち寄って、プロフィールカードの順番を解き明かそう</p>
-<p><a href="docs/ja/play/clue-puzzle.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/clue-puzzle.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/clue-puzzle.mp4">動画</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="docs/ja/play/rapport.md"><img src="docs/public/media/play/rapport-ja-thumb.webp" alt="以心伝心クイズ" width="480"></a>
 <h4><a href="docs/ja/play/rapport.md">以心伝心クイズ</a></h4>
 <p>いつも一緒の仲間なら、選ぶ答えも分かる？好みを選ぶ役を交代しながら予想して、一斉に答え合わせしよう</p>
-<p><a href="docs/ja/play/rapport.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/rapport.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/rapport.mp4">動画</a></p>
 </td>
 </tr>
 <tr>
@@ -153,13 +163,13 @@
 <a href="docs/ja/play/creative.md"><img src="docs/public/media/play/creative-ja-thumb.webp" alt="創作企画" width="480"></a>
 <h4><a href="docs/ja/play/creative.md">創作企画</a></h4>
 <p>休み時間の企画会議！配られたウマ娘・場面・条件から、80 文字以内でアイデアを考えよう。作品は匿名で公開し、参加者票と観客票の合計でアイデア賞を決めます</p>
-<p><a href="docs/ja/play/creative.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/creative.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/creative.mp4">動画</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="docs/ja/play/bluff.md"><img src="docs/public/media/play/bluff-ja-thumb.webp" alt="にせプロフィール発表会" width="480"></a>
 <h4><a href="docs/ja/play/bluff.md">にせプロフィール発表会</a> · 問題を確認中</h4>
 <p>このプロフィール、空欄に入るのは？本当らしいウソを考えて選択肢に紛れ込ませ、みんなの答えから真実を見抜こう</p>
-<p><a href="docs/ja/play/bluff.md">画像付きガイド ↗</a></p>
+<p><a href="docs/ja/play/bluff.md">画像付きガイド ↗</a> · <a href="docs/public/media/reels/bluff.mp4">動画</a></p>
 </td>
 </tr>
 </table>
@@ -175,7 +185,7 @@
 
 ## ゲームを動かす
 
-Go 1.26.11、Node.js 24、pnpm 10.33.0、GNU Make が必要です。リポジトリのルートで実行します
+Go 1.26.12、Node.js 24、pnpm 10.33.0、GNU Make が必要です。リポジトリのルートで実行します
 
 ```bash
 make web-install

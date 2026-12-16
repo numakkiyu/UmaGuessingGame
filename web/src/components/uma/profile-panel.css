@@ -1,0 +1,85 @@
+body .uma-profile-dialog[data-sheet-side] {
+  width: min(540px, 97vw);
+  border: 0;
+  border-right: 3px solid white;
+  border-radius: 0 26px 26px 0;
+  background: linear-gradient(158deg, #cfecff, #f9faff 60%, #e3eaff);
+}
+.uma-profile-dialog .profile-banner {
+  align-items: center;
+  background-image: linear-gradient(20deg, #173586ed, #4078bd32), url(/assets/ui/stage/academy.webp);
+}
+.profile-banner img {
+  width: clamp(56px, 15vw, 80px);
+  background: linear-gradient(150deg, #fff, #b4e9ff);
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 4px #1d3c939e;
+}
+.profile-banner h2 {
+  font-size: clamp(23px, 5.4vw, 31px);
+}
+.uma-profile-dialog form {
+  margin: 0;
+  padding: clamp(14px, 4vw, 26px);
+  padding-bottom: max(26px, env(safe-area-inset-bottom));
+}
+.uma-profile-dialog :is(legend, label) {
+  color: #2a5095;
+  font-weight: 700;
+}
+.uma-profile-dialog input,
+.uma-profile-dialog .uma-avatar-dropdown {
+  border: 2px solid #afcbee;
+  background: white;
+  box-shadow: 0 2px 0 #cadbf5;
+  border-radius: 14px;
+}
+.uma-profile-dialog .uma-avatar-picker {
+  padding: 15px 12px;
+  border-radius: 19px;
+  background: #e0ecff;
+  border: 2px solid white;
+}
+.uma-profile-dialog legend {
+  background: var(--blue-stripe);
+  color: white;
+  border-radius: 20px;
+  padding: 5px 15px;
+  margin: 0;
+}
+.uma-profile-dialog :is(.uma-avatar-choices, .uma-avatar-catalog) button {
+  border: 2px solid white;
+  background: linear-gradient(140deg, #fff, #dcedff);
+  box-shadow: 0 3px #b0c6ec;
+}
+.uma-profile-dialog :is(.uma-avatar-choices, .uma-avatar-catalog) button[aria-pressed="true"] {
+  background: linear-gradient(155deg, #fff4b6, #ffce64);
+  border-color: #ffaa3c;
+  box-shadow: 0 3px #ce7a30;
+}
+.uma-profile-dialog :is(.uma-avatar-choices, .uma-avatar-catalog) button > svg {
+  background: #215ac8;
+}
+.uma-profile-dialog .uma-avatar-catalog {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-bottom: 6px;
+}
+.uma-profile-dialog form > div:last-child {
+  flex-flow: row wrap;
+}
+.uma-profile-dialog form > div:last-child button {
+  flex: 1;
+  min-height: 48px;
+}
+
+@media (min-height: 760px) {
+  .uma-profile-dialog > div:first-child {
+    background:
+      linear-gradient(180deg, #e1f3ff, #eef3ff 72%, #eef3ff99 100%),
+      url(/assets/ui/stage/academy.webp) center bottom / 100% auto no-repeat;
+  }
+  .uma-profile-dialog form {
+    padding-top: clamp(25px, 4dvh, 44px);
+  }
+}

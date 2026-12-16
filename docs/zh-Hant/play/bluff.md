@@ -7,8 +7,10 @@ outline: [2, 3]
 這條檔案少了一個答案，誰編得最像真的？把你的假答案混進去，再從所有選項中找出真相
 
 ::: info 題庫狀態
-目前題庫尚未開放此玩法，下圖為實際入口，以下介紹已實作的規則
+事實題核對中，可在入口查看規則
 :::
+
+<ScreenGuide scenes="bluff" />
 
 ![假檔案發表會](../../public/media/play/bluff-zh-Hant-desktop.webp)
 

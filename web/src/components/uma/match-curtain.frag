@@ -1,13 +1,36 @@
 precision highp float;
-uniform vec2 size;uniform vec2 resolution;uniform float time;uniform float amount;uniform float progress;uniform float closing;uniform float forming;uniform float returning;uniform float returnPhase;uniform float flowOffset;uniform float failure;
+uniform vec2 size, resolution;
+uniform float time, amount, forming, orbit;
+uniform float failure, response, impulse;
+const float tau = 6.2831853;
 float sm(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
 float pulse(float x,float center,float sharpness){return pow(.5+.5*cos(6.2831853*(x-center)),sharpness);}
-float around(float start,float target,float p){float delta=mod(target-start+.5,1.)-.5;return start+delta*p;}
-vec3 palette(float x){return .57+.43*cos(6.2831853*(x+vec3(0.,.33,.67)));}
+// Cool blue to peach through violet and rose, then back through periwinkle.
+vec3 spectrum(float x) {
+  float t = fract(x);
+  vec3 ice = vec3(.14,.86,1.);
+  vec3 c = mix(ice, vec3(.16,.37,1.), smoothstep(.0,.17,t));
+  c = mix(c,vec3(.59,.26,1.),smoothstep(.15,.32,t));
+  c = mix(c,vec3(1.,.21,.69),smoothstep(.30,.48,t));
+  c = mix(c,vec3(1.,.57,.27),smoothstep(.46,.62,t));
+  c = mix(c,vec3(1.,.38,.63),smoothstep(.61,.73,t));
+  c = mix(c,vec3(.43,.48,1.),smoothstep(.72,.87,t));
+  return mix(c,ice,smoothstep(.85,1.,t));
+}
+
 void main(){
  vec2 p=vec2(gl_FragCoord.x,resolution.y-gl_FragCoord.y)/resolution*size,halfSize=size*.5;
  float perimeter=2.*(size.x+size.y);
- float depth=min(min(p.x,size.x-p.x),min(p.y,size.y-p.y));
+ float shortSide=min(size.x,size.y);
+ float radius=clamp(shortSide*.052,18.,50.);
+ vec2 d=abs(p-halfSize)-halfSize+radius;
+ float roundDepth=radius-length(max(d,0.))-min(max(d.x,d.y),0.);
+ float depth=mix(min(min(p.x,size.x-p.x),min(p.y,size.y-p.y)),max(0.,roundDepth),.68);
+ // The interior is transparent during steady flow. Skip spectral work there.
+ if (depth>shortSide*.19+36.) {
+   gl_FragColor=vec4(0.);
+   return;
+ }
  // Radial projection keeps the perimeter coordinate continuous across corner bisectors.
  vec2 q=p-halfSize,n=q/halfSize;
  vec2 rim=halfSize+q/max(.0001,max(abs(n.x),abs(n.y)));
@@ -17,67 +40,44 @@ void main(){
  }else{
    s=n.x<0.?(halfSize.x+rim.y)/perimeter:(halfSize.x+size.y+size.x+size.y-rim.y)/perimeter;
  }
- float phase=-time*.105-sin(time*.64)*.012+flowOffset;
- float head=phase,head2=phase+.5,concentrate=0.,edgeAmount=amount;
- float white=0.,seamFeed=0.,bloom=1.,frontAge=1.;
- if(forming>=0.){
-   float travel=sm(forming/.84),colorIn=sm((forming-.84)/.16);
-   float fromTop=mod(-s+1.,1.),fromBottom=mod(.5-s+1.,1.);
-   float distanceAlong=min(fromTop,fromBottom);
-   float visited=sm((travel-distanceAlong)*perimeter/9.);
-   frontAge=travel-distanceAlong;
-   bloom=sm((forming-.18)/.62)*sm(frontAge/.20);
-   head=-travel;head2=.5-travel;
-   edgeAmount=mix(visited,1.,colorIn);
-   white=1.-colorIn;
-   float distance=perimeter*travel,t=min(1.,distance/size.y);
-   float tail=size.y*(t-pow(t,6.)+3.*pow(t,5.)-2.5*pow(t,4.));
-   float consumed=sm((tail-halfSize.y*.92)/(halfSize.y*.08));
-   seamFeed=(1.-smoothstep(.45,1.1,abs(p.x-halfSize.x)))*(1.-sm((tail-abs(p.y-halfSize.y))/7.))*(1.-consumed);
+ // A pair of fronts travels in both directions from the top and bottom.
+ float head=-orbit, head2=head+.5, edgeAmount=amount;
+ float wake=1., front=0.;
+ if(forming>=0.) {
+   float wrap=smoothstep(0.,.93,forming);
+   float distanceAlong=abs(fract(s*2.+.5)-.5)*.5;
+   float age=.25*wrap-distanceAlong+.048*sm((forming-.76)/.24);
+   float tip=age*perimeter;
+   float merge=1.-smoothstep(.78,1.,wrap);
+   edgeAmount=.96*smoothstep(-6.,14.,tip)*smoothstep(0.,.13,forming);
+   wake=smoothstep(0.,.042,age)*smoothstep(0.,.37,forming);
+   front=merge*exp(-abs(tip)/max(17.,shortSide*.046));
  }
- if(returning>=0.){
-   float collect=sm(returning/.46),middle=(halfSize.x+halfSize.y)/perimeter;
-   head=around(returnPhase,middle,collect);head2=around(returnPhase+.5,middle+.5,collect);
-   concentrate=collect;edgeAmount=1.-sm((returning-.38)/.44);
- }
- float energy=pulse(s,head,mix(8.,28.,concentrate))+.90*pulse(s,head2,mix(11.,30.,concentrate));
- float width=8.+min(size.x,size.y)*(.034+.05*energy);
- float inward=exp(-pow(depth/max(1.,width*.68),1.28));
- float core=1.-smoothstep(.65,1.45,depth);
- // The narrow white trace precedes the bloom; its wake softens as it ages.
- float alpha=mix(core,inward,bloom)*(.97+.03*min(energy,1.))*edgeAmount;
- vec3 color=mix(palette(s*2.+time*.085),vec3(1.),white);
- color=mix(color,vec3(1.,.12,.09),failure*.9);
- if(seamFeed>alpha){alpha=seamFeed;color=vec3(1.);}
- if(closing>=0.){
-   float travel=sm(closing);
-   float left=halfSize.x*travel,right=size.x-halfSize.x*travel;
-   float l=1.-smoothstep(.35,1.05,abs(p.x-left));
-   float r=1.-smoothstep(.35,1.05,abs(p.x-right));
-   alpha=max(l,r);color=vec3(1.);
- }
- if(returning>=0.){
-   float reach=sm((returning-.34)/.56),left=halfSize.x*reach,right=size.x-left;
-   float tip=1.-sm((min(p.x-left,right-p.x))/8.);
-   float rise=sm((returning-.30)/.14),settle=sm((returning-.64)/.36);
-   float dy=abs(p.y-halfSize.y),line=1.-smoothstep(.45,1.15,dy);
-   float haze=exp(-pow(dy/mix(17.,1.,settle),1.5))*(1.-settle);
-   float beam=max(line,haze*.86)*tip*rise;
-   float handoff=sm((returning-.46)/.48);
-   alpha=mix(alpha,max(alpha*(1.-handoff),beam),handoff);
-   color=mix(color,vec3(1.),handoff);
- }
- if(progress>=0.){
-   float nx=abs(p.x-halfSize.x)/halfSize.x,dist=nx*nx*(3.-2.*nx);
-   float local=sm(((progress-.16)/.84-.06*dist)/.94),gap=(halfSize.y+4.)*local;
-   float breath=sin(3.14159265*local)*sin(3.14159265*dist)*min(5.,size.y*.008);
-   float dd=abs(p.y-halfSize.y)-gap-(p.y<halfSize.y?breath:-breath*.45);
-   float extent=halfSize.x+20.;
-   float radiate=sm(progress/.16),fade=1.-sm((progress-.78)/.22);
-   float core=1.-smoothstep(.45,1.15,abs(dd));
-   float halo=exp(-pow(abs(dd)/mix(1.,18.,radiate),1.5))*radiate*.88;
-   float film=max(core,halo)*(1.-sm((abs(p.x-halfSize.x)-extent+20.)/20.));
-   alpha=film*fade;color=vec3(1.);
- }
+ // Wave crests carry a narrow luminous lip, with a slower, deeper wash behind it.
+ float drift=.012*sin(tau*3.*s+time*.87)+.008*sin(tau*5.*s-time*.62);
+ float u=s+drift;
+ float crest=pulse(u,head,13.)+.84*pulse(u,head2,9.);
+ float wave=.5+.5*sin(tau*(4.*u+3.*orbit)+.6*sin(time*1.72));
+ float energy=.08+.78*crest+.31*wave+.46*front+.32*impulse;
+ float width=(6.+shortSide*.035)*(.51+energy)*(1.+response*.13);
+ float z=depth/width;
+ float body=exp(-z*z*1.45);
+ float haze=exp(-z*.95);
+ float lip=exp(-depth/(1.5+energy*3.));
+ float hue=2.*(s+orbit)+.047*sin(tau*(3.*s+orbit)+time*.41)
+          +.024*sin(tau*(5.*s+2.*orbit)-time*.47);
+ float tone=hue+.13*z+.035*wave;
+ vec3 color=spectrum(tone);
+ // Map cool peaks to violet, pink to coral and peach to honey when a match arrives.
+ vec3 sunrise=mix(vec3(.48,.36,1.),vec3(1.,.28,.61),smoothstep(.03,.46,fract(tone)));
+ sunrise=mix(sunrise,vec3(1.,.78,.32),smoothstep(.4,.62,fract(tone)));
+ sunrise=mix(sunrise,vec3(.48,.36,1.),smoothstep(.67,1.,fract(tone)));
+ color=mix(color,sunrise,response);
+ color=mix(color,vec3(1.,.19,.22),failure*.91);
+ float light=lip*(.27+.48*crest)+.23*front+.08*impulse;
+ light*=smoothstep(-radius*.46,0.,roundDepth);
+ color=mix(color,vec3(1.),clamp(light+1.-wake,0.,1.));
+ float intensity=lip*.28+body*.42+haze*.40;
+ float alpha=mix(exp(-depth/2.8),intensity,wake)*edgeAmount*(1.-smoothstep(2.5,3.6,z));
  gl_FragColor=vec4(color,clamp(alpha,0.,1.));
 }

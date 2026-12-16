@@ -1,0 +1,88 @@
+.clue-preview {
+  text-align: center;
+  color: #47627e;
+  font-size: 14px;
+}
+.clue-preview > div {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.clue-preview span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border-radius: 12px;
+  padding: 10px 3px;
+  background: linear-gradient(135deg, #edf7ff, #deeff5);
+  font-weight: 600;
+}
+.clue-preview b {
+  color: #779fb6;
+  font: 500 24px var(--race-title);
+}
+.uma-guess-card .clue-extra {
+  margin-top: 4px;
+  overflow: clip;
+}
+.uma-guess-card button[aria-controls] {
+  background: #e4f0fa;
+  color: #234c82;
+}
+@media (max-width: 740px) {
+  .clue-preview > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .clue-preview span {
+    flex-direction: row;
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+  .clue-preview b {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) {
+    & .uma-guess-card[data-latest="true"] header,
+    & .uma-guess-table tbody tr:last-child td,
+    & .clue-preview span {
+      animation: clue-turn 0.35s var(--snap) backwards;
+    }
+    & :is(.uma-guess-table tbody tr:last-child td, .clue-preview span):nth-child(3n + 2) {
+      animation-delay: 0.055s;
+    }
+    & :is(.uma-guess-table tbody tr:last-child td, .clue-preview span):nth-child(3n) {
+      animation-delay: 0.11s;
+    }
+    @supports (interpolate-size: allow-keywords) {
+      & .clue-extra {
+        interpolate-size: allow-keywords;
+        transition:
+          block-size 0.29s var(--snap),
+          opacity 0.22s,
+          display 0.29s allow-discrete;
+      }
+      & .clue-extra[hidden] {
+        block-size: 0;
+        opacity: 0;
+      }
+      @starting-style {
+        & .clue-extra:not([hidden]) {
+          block-size: 0;
+          opacity: 0;
+        }
+      }
+    }
+  }
+}
+@keyframes clue-turn {
+  from {
+    opacity: 0;
+    transform: perspective(360px) rotateX(-30deg) translateY(7px);
+  }
+}

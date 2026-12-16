@@ -1,4 +1,5 @@
 import { useTranslation } from "@/i18n";
+import { useBoardMotion } from "./use-board-motion";
 import { sortPosition } from "@/i18n/sort";
 import { cardName } from "@/i18n/entities";
 // Table and card layouts share controls and state; button-based moves also support touch and keyboard input
@@ -46,6 +47,7 @@ export function SortBoard({
 }: SortGroupProps) {
   const {t}=useTranslation("sort");
   const byId = new Map(cards.map((card) => [card.characterId, card]));
+  const body = useBoardMotion(JSON.stringify(draft));
   const labels = rankLabels(draft,positionKind === "position");
 
   return (
@@ -53,7 +55,7 @@ export function SortBoard({
     <table className="uma-sort-table">
       <caption className="sr-only">{t("board")}</caption>
       <thead><tr><th scope="col">{t("orderColumn")}</th><th scope="col">{t("characterColumn")}</th>{!readOnly ? <th scope="col">{t("controls")}</th> : null}</tr></thead>
-      <tbody>
+      <tbody ref={body}>
       {draft.map((group, index) => {
         const label = labels[index] ?? sortPosition(index+1,false,positionKind === "position");
         const isMerged = group.length > 1;

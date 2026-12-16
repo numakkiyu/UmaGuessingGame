@@ -6,6 +6,8 @@ outline: [2, 3]
 
 休み時間の企画会議！配られたウマ娘・場面・条件から、80 文字以内でアイデアを考えよう。作品は匿名で公開し、参加者票と観客票の合計でアイデア賞を決めます
 
+<ScreenGuide scenes="creative" />
+
 ![創作企画](../../public/media/play/creative-ja-desktop.webp)
 
 ## 操作の流れ

@@ -6,6 +6,8 @@ outline: [2, 3]
 
 あの一戦を思い出して、出題された出走者を史実の着順に並べよう。同着の組み合わせも忘れずに
 
+<ScreenGuide scenes="race-rebuild" />
+
 ![レース着順の再現](../../public/media/play/race-rebuild-ja-desktop.webp)
 
 ## 操作の流れ

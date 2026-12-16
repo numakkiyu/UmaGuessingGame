@@ -93,9 +93,10 @@ self.addEventListener("fetch", event => {
       /*
        * 角色头像由内容包提供（content/<pack>/public/assets/avatars/<id>.png），
        * 生产环境由 Go 静态服务同时提供 SPA 与内容素材。
-       * 开发期只代理 /assets/avatars 到后端，本地 /assets/ui 的品牌素材仍由 Vite 提供，
+       * 开发期代理头像、翻牌和音频到后端，本地 /assets/ui 的品牌素材仍由 Vite 提供，
        * 避免把 12MB 头像复制进 web/public 重复入库。
        */
+      "/assets/audio": { target: apiTarget, changeOrigin: false },
       "/assets/faces": { target: apiTarget, changeOrigin: false },
       "/assets/avatars": {
         target: apiTarget,

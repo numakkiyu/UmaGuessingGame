@@ -1,3 +1,4 @@
+import { MenuCharacterArt } from "@/components/uma/menu-character-art";
 import { useConfirmation } from "@/lib/confirmation";
 import { SelectField } from "@/components/ui/select";
 import "@/i18n/sort";
@@ -49,8 +50,8 @@ export function SortPracticeStartPage(){
   finally{setBusy(false);if(file.current)file.current.value="";}
  }
  async function remove(id:string){if(!(await confirmAction({ns:"practice",key:"removeConfirm"},"remove")))return;try{await deleteSortGame(id);setGames(items=>items.filter(g=>g.gameId!==id));}catch{setMessage("flow.removeFailed");}}
- return <div className="uma-prose mx-auto space-y-5">
-  <header className="uma-panel relative overflow-hidden p-5 sm:p-7"><div className="pointer-events-none absolute inset-0 bg-[url('/assets/ui/scenes/lobby-classroom.jpg')] bg-cover bg-center opacity-10" aria-hidden="true"/><div className="relative"><h1 className="u-fluid-title">{t("title")}</h1><p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{t("summary")}</p></div></header>
+ return <div className="arena-launch" data-mode="sort">
+  <header className="arena-launch-banner"><MenuCharacterArt mode="sort" className="arena-launch-art" /><div className="relative"><h1 className="u-fluid-title">{t("title")}</h1><p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{t("summary")}</p></div></header>
   <section className="uma-panel space-y-4 p-5" aria-labelledby="sort-practice-heading"><h2 id="sort-practice-heading" className="text-lg font-bold">{tp("practice")}</h2><p className="text-sm text-[var(--color-muted)]">{t("hint")}</p>
    {warning?<Alert tone="warning" title={tp("warning")}>{warning}</Alert>:null}
    {loading?<p role="status">{tp("loading")}</p>:pack?<>

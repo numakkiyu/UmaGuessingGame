@@ -6,6 +6,8 @@ outline: [2, 3]
 
 課間企劃會開始囉！抽到角色、場景和限制後，用 80 字寫個點子，匿名展示給大家。參賽者票與觀眾票合計選出創意獎
 
+<ScreenGuide scenes="creative" />
+
 ![創意企劃](../../public/media/play/creative-zh-Hant-desktop.webp)
 
 ## 怎麼玩

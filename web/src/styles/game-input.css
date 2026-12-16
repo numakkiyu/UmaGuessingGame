@@ -1,0 +1,189 @@
+/* Keep actual scroll containers, keyboard navigation and platform inertia. */
+html,
+html body * {
+  scrollbar-width: none !important;
+  scrollbar-gutter: auto;
+}
+html::-webkit-scrollbar,
+body *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+html {
+  overscroll-behavior-y: none;
+}
+body :is(a, button, summary, label, [role="button"], [role="tab"], .uma-menu-character-art) {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+body img:not([contenteditable]) {
+  -webkit-user-drag: none;
+}
+body :is(input, textarea) {
+  caret-color: #1c65d9;
+  user-select: text;
+}
+body input[type="number"] {
+  appearance: textfield;
+}
+body input::-webkit-inner-spin-button,
+body input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+body input[type="search"] {
+  appearance: none;
+}
+body input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 50%;
+  background:
+    linear-gradient(45deg, transparent 44%, #fff 44% 56%, transparent 56%) center / 56% 56% no-repeat,
+    linear-gradient(-45deg, transparent 44%, #fff 44% 56%, transparent 56%) center / 56% 56% no-repeat,
+    #4065ac;
+}
+body input:is([type="checkbox"], [type="radio"]) {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+  border: 2px solid #829fcb;
+  background: #f6fbff;
+  border-radius: 6px;
+  box-shadow: 0 2px 0 #bad1f0;
+}
+body input[type="radio"] {
+  border-radius: 50%;
+}
+body input:is([type="checkbox"], [type="radio"]):checked {
+  background: var(--blue-stripe);
+  border-color: #3567c9;
+}
+body input:is([type="checkbox"], [type="radio"]):checked::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: #fff;
+  border-radius: 100%;
+  animation: control-pop 0.24s var(--snap);
+}
+body input[type="checkbox"]:checked::before {
+  width: 12px;
+  border-radius: 0;
+  clip-path: polygon(0 52%, 17% 35%, 40% 60%, 83% 8%, 100% 23%, 41% 94%);
+}
+body input:is([type="checkbox"], [type="radio"]):disabled {
+  opacity: 0.62;
+}
+body input:is([type="checkbox"], [type="radio"]):focus-visible {
+  outline: 3px solid #479dff;
+  outline-offset: 3px;
+}
+body summary {
+  list-style: none;
+}
+body summary::-webkit-details-marker {
+  display: none;
+}
+body summary:not(:has(svg))::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 0.7em 0.23em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  transition: rotate 0.3s var(--snap);
+}
+body details[open] > summary:not(:has(svg))::after {
+  rotate: 225deg;
+}
+@keyframes control-pop {
+  from {
+    scale: 0.5;
+  }
+  70% {
+    scale: 1.17;
+  }
+}
+@media (pointer: fine) and (hover: hover) and (forced-colors: none) {
+  html,
+  body,
+  body .stage-cast {
+    cursor:
+      url(/assets/ui/pointer/aim.svg) 5 5,
+      auto;
+  }
+  html
+    body
+    :is(
+      a[href],
+      button:not(:disabled),
+      label[for],
+      summary,
+      [role="option"],
+      [role="button"],
+      [role="tab"],
+      input[type="radio"],
+      input[type="checkbox"],
+      .stage-cast
+    ):not([aria-disabled="true"]),
+  html
+    body
+    :is(a[href], button:not(:disabled), summary, [role="option"], [role="button"])
+    :is(span, img, strong, svg, path) {
+    cursor:
+      url(/assets/ui/pointer/select.svg) 5 5,
+      pointer !important;
+  }
+  html body :is(input:not([type="radio"], [type="checkbox"]), textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+}
+.game-sparks {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  pointer-events: none !important;
+  width: 100%;
+  height: 100%;
+  contain: strict;
+}
+@media (forced-colors: active) {
+  body input:is([type="checkbox"], [type="radio"]) {
+    appearance: auto;
+  }
+  body input:is([type="checkbox"], [type="radio"])::before,
+  .game-sparks {
+    display: none;
+  }
+}
+
+/* Only fade edges that have additional scrollable content. */
+@supports (animation-timeline: scroll(self)) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="reduced"]) :is(.stage-grid, .stage-options, .arena-choices, .uma-avatar-catalog) {
+      animation: scroll-hint linear both;
+      animation-timeline: scroll(self);
+    }
+  }
+}
+@keyframes scroll-hint {
+  0% {
+    mask-image: linear-gradient(#000 0, #000 0, #000 calc(100% - 16px), transparent 100%);
+  }
+  5%,
+  95% {
+    mask-image: linear-gradient(transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  }
+  100% {
+    mask-image: linear-gradient(transparent 0, #000 16px, #000 100%, #000 100%);
+  }
+}

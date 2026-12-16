@@ -6,6 +6,8 @@ outline: [2, 3]
 
 預算只有這麼多，四項任務各派誰上場？查看費用與適性，選出四位不同的賽馬娘
 
+<ScreenGuide scenes="draft" />
+
 ![公開編隊](../../public/media/play/draft-zh-Hant-desktop.webp)
 
 ## 怎麼玩

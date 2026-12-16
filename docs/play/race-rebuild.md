@@ -6,6 +6,8 @@ outline: [2, 3]
 
 重温那场比赛，把这次出题的参赛者按史实完赛顺序排好。遇到同着，也记得标出来
 
+<ScreenGuide scenes="race-rebuild" />
+
 ![历史赛况复原](../public/media/play/race-rebuild-zh-Hans-desktop.webp)
 
 ## 怎么玩

@@ -6,6 +6,8 @@ outline: [2, 3]
 
 モチーフ馬が同じレースに出た記録をたどり、一人から別のウマ娘へ。短いルートほど高得点です
 
+<ScreenGuide scenes="co-race-path" />
+
 ![共通レースのつながり](../../public/media/play/co-race-path-ja-desktop.webp)
 
 ## 操作の流れ

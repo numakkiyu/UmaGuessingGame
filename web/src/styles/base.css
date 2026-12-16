@@ -73,12 +73,7 @@ span {
  */
 a {
   color: inherit;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.18em;
-}
-
-a:hover {
-  text-decoration-line: underline;
+  text-decoration: none;
 }
 
 button,

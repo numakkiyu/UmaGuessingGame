@@ -6,6 +6,8 @@ outline: [2, 3]
 
 翻牌前先看 8 秒，記住頭像的位置。每次翻兩張，最多用 20 次嘗試找齊八對
 
+<ScreenGuide scenes="memory" />
+
 ![學園記憶翻牌](../../public/media/play/memory-zh-Hant-desktop.webp)
 
 ## 怎麼玩

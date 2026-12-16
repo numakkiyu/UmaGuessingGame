@@ -34,7 +34,7 @@ function GridPracticeGame({ initial }: { initial: GridArchive }) {
     return { index, row, col, cellId: String(index), rowCondition: { axis: game.rowAxis, value: game.rowAxis === "distance" ? condition.distance : condition.style }, colCondition: { axis: game.rowAxis === "distance" ? "style" : "distance", value: game.rowAxis === "distance" ? condition.style : condition.distance }, claim: claim && card ? { subjectId: "practice", characterId: card.id, name: card.name, localizedNames: card.localizedNames, imagePath: card.imagePath, turn: game.claims.indexOf(claim) + 1, satisfied: true } : null };
   });
   function choose(cell: GridCell) { setSelected(cell.index); setPicked(null); if (window.matchMedia("(max-width: 1023px)").matches) setOpen(true); }
-  async function confirm() { if (selected === null || !picked) return; if (await p.act((g, at) => claimGrid(g, cards, selected, picked, at))) { setOpen(false); setSelected(null); setPicked(null); boardHeading.current?.focus(); } }
+  async function confirm() { if (selected === null || !picked) return; if (await p.act((g, at) => claimGrid(g, cards, selected, picked, at))) { setOpen(false); setSelected(null); setPicked(null); if (!open) boardHeading.current?.focus(); } }
   const condition = selected === null ? null : gridConditions(game.rowAxis, selected);
   const picker = <GridPracticePicker cards={cards.filter(c => !used.has(c.id))} selected={picked} onPick={setPicked} disabled={disabled || selected === null} />;
   const confirmButton = <Button variant="primary" block disabled={disabled || !picked || selected === null} onClick={() => void confirm()}><Check className="size-4" aria-hidden="true" />{t("confirmCell")}</Button>;

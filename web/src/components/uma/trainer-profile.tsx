@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useContext } from "react";
+import { lazy, Suspense, useState, useContext, useRef } from "react";
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "@/i18n";
 import { usePlayerName } from "@/lib/player-name";
@@ -14,12 +14,13 @@ export function TrainerProfile({ compact = false }: { compact?: boolean }) {
   const displayedName = usePlayerName();
   const profile = useTrainerProfile();
   const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
   const accounts = useContext(AccountConfigContext);
   return <>
-    <button data-trainer-settings type="button" className={compact ? "uma-trainer-trigger" : "uma-trainer-card"} onClick={() => setOpen(true)} aria-label={t("profile.open")}>
+    <button ref={trigger} data-trainer-settings type="button" className={compact ? "uma-trainer-trigger" : "uma-trainer-card"} onClick={() => setOpen(true)} aria-label={t("profile.open")}>
       <TrainerAvatar id={profile.avatarId} loading="eager" />
       <span><strong>{displayedName}</strong><small>{accounts?.enabled ? <Suspense fallback="…"><AccountStatus /></Suspense> : t("profile.greeting")}</small></span><ChevronRight aria-hidden="true" />
     </button>
-    {open ? <Suspense fallback={<p className="uma-profile-loading" role="status">{t("profile.opening")}</p>}><ProfileEditor onClose={() => setOpen(false)} /></Suspense> : null}
+    {open ? <Suspense fallback={<p className="uma-profile-loading" role="status">{t("profile.opening")}</p>}><ProfileEditor onClose={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }); }} /></Suspense> : null}
   </>;
 }

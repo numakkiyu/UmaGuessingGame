@@ -1,0 +1,15 @@
+{
+  "name": "umaguess-music-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test *.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@mf-creations/neteasecloudmusicapi": "4.42.1"
+  }
+}

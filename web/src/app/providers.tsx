@@ -45,7 +45,15 @@ export function AppProviders({ children }: AppProvidersProps) {
   const [session, setSessionState] = useState<SessionState | null>(null);
   const [sessionLoading, setSessionLoading] = useState(() => !/^\/(practice(?:\/|$)|play\/(?:classic|sort|memory|aptitude-grid|draft|race-rebuild|co-race-path|strategy-race|pedigree|audio)\/?$)/.test(window.location.pathname));
   // 减少动态：在 Provider 层激活，保证任意页面都生效
-  useReducedMotion();
+  const { reduced } = useReducedMotion();
+  useEffect(() => {
+    if (reduced) return;
+    const controller = new AbortController();
+    void import("@/components/uma/pointer-effects").then(({ attachPointerEffects }) => {
+      if (!controller.signal.aborted) attachPointerEffects(controller.signal);
+    }).catch(() => undefined);
+    return () => controller.abort();
+  }, [reduced]);
 
   const mountedRef = useRef(true);
   useEffect(() => {

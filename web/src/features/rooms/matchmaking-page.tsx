@@ -9,8 +9,6 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { Check, ChevronDown, CircleAlert, Loader2, Radio, Users } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { SelectField } from "@/components/ui/select";
 import { ErrorView, LoadingBlock } from "@/components/uma/page-state";
 import { useApi } from "@/lib/api";
 import { ApiError, createIdempotencyKey, describeFailure, localizeFailure, type Failure } from "@/lib/api/client";
@@ -209,6 +207,7 @@ export function MatchmakingPage() {
       id: ticket.ticketId,
       title: t(label), description: t(hint),
       content: <>{ticketContent}{disconnected ? <p role="status">{t("connectionHint")}</p> : null}</>,
+      confirming: confirm,
       failed: terminal(ticket),
       ready: !!ticket.roomId && (ticket.status === "ready" || ticket.status === "playing"),
       onCovered: () => { if (ticket.roomId) navigate(`/rooms/${encodeURIComponent(ticket.roomId)}`, { replace: true }); },
@@ -219,9 +218,9 @@ export function MatchmakingPage() {
   }, [curtain, ticket, busy, retryAction, failure, disconnected, now, clockOffset, t, label, hint, navigate]);
   useEffect(() => () => curtain?.dismiss(), [curtain]);
 
-  return <div className="uma-stack mx-auto w-full max-w-5xl">
+  return <div className="arena-match">
     <header className="uma-match-header uma-panel">
-      <div className="uma-match-header-copy"><h1 className="u-fluid-title">{t("title")}</h1><p className="mt-2 text-base leading-7 text-[var(--color-muted)]">{t("intro")}</p></div><MenuCharacterArt pool={selected?.poolId ?? "classic-duel"} className="uma-match-hero-art" />
+      <div className="uma-match-header-copy"><h1 className="u-fluid-title">{t("title")}</h1><p className="mt-2 text-base leading-7 text-[var(--color-muted)]">{t("intro")}</p></div>
       {lobby && !closed ? <section className="mt-5 grid grid-cols-2 gap-2" aria-label={t("online")}>
         {(["queued","confirming","playing","rooms"] as const).map(key=><p key={key} className="rounded-xl bg-[var(--color-panel-soft)] p-3 text-sm font-semibold tabular-nums">{t(key==="rooms"?"roomCount":`${key}Count`,{count:lobby[key]})}</p>)}
       </section>:null}
@@ -229,24 +228,31 @@ export function MatchmakingPage() {
     </header>
     {restoring?<LoadingBlock label={t("recovering")} rows={1}/>:null}
     {lobbyFailure && !lobby && !closed ? <ErrorView failure={lobbyFailure} onRetry={()=>window.location.reload()} /> : null}
-    {closed && !ticket ? <Alert tone="info" title={t("closed")}>{t("closedDetail")}</Alert>:null}
+    {closed && !ticket ? <Alert tone="info" title={t("closed")}><p>{t("closedDetail")}</p>
+      <div className="mt-3 flex flex-wrap gap-3">
+        <Button asChild variant="secondary"><Link to="/">{t("home")}</Link></Button>
+        <Button asChild variant="secondary"><Link to="/friends">{t("friends")}</Link></Button>
+      </div>
+    </Alert>:null}
     {info?<Alert fault tone="warning" title={info.title}><p>{info.detail}</p></Alert>:null}
     {disconnected && ticket?<Alert tone="warning" title={t("connectionHint")}/>:null}
     {ticket && (!curtain || terminal(ticket)) ? ticketContent : null}
-    {!ticket && !closed && pools.length>0 ? <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,1fr)]">
-      <section className="hidden lg:block" aria-labelledby="pool-heading"><h2 id="pool-heading" className="mb-3 text-lg font-bold">{t("choose")}</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1" role="group" aria-labelledby="pool-heading">
-          {pools.map(p=><button key={p.poolId} type="button" aria-pressed={selected?.poolId===p.poolId} disabled={!!busy || createLocked} onClick={()=>setPoolId(p.poolId)} className={cn("uma-match-pool uma-match-art-card min-w-0 rounded-[var(--radius-card)] border text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-blue-deep)] disabled:cursor-wait",selected?.poolId===p.poolId?"border-[var(--color-brand-green)] bg-[var(--color-brand-green-soft)]":"border-[var(--color-line)] bg-[var(--color-panel)]")}>
-            <MenuCharacterArt pool={p.poolId} className="uma-match-card-art" />
+    {!ticket && !closed && pools.length>0 ? <div className="arena-pools">
+      <section className="arena-pool-list" aria-labelledby="pool-heading"><h2 id="pool-heading" className="mb-3 text-lg font-bold">{t("choose")}</h2>
+        <div className="arena-pool-grid" role="group" aria-labelledby="pool-heading">
+          {pools.map((p,index)=><button key={p.poolId} type="button" aria-pressed={selected?.poolId===p.poolId} disabled={!!busy || createLocked} onClick={()=>setPoolId(p.poolId)} className={cn("uma-match-pool uma-match-art-card min-w-0 rounded-[var(--radius-card)] border text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-blue-deep)] disabled:cursor-wait",selected?.poolId===p.poolId?"border-[var(--color-brand-green)] bg-[var(--color-brand-green-soft)]":"border-[var(--color-line)] bg-[var(--color-panel)]")}>
+            <span className="arena-pool-number" aria-hidden>0{index+1}</span>
             <span className="flex items-start justify-between gap-3 font-bold"><span>{t(`pools.${p.poolId}.name`)}</span><Users aria-hidden="true" className="mt-1 size-4 shrink-0"/></span>
-            <span className="mt-2 block text-sm leading-6 text-[var(--color-muted)]">{t(`pools.${p.poolId}.rule`)}</span>
+
             <span className="mt-3 block text-sm font-semibold text-[var(--color-action-green)]">{t("poolQueue",{count:p.queued})}</span>
           </button>)}
         </div>
       </section>
       <section className="uma-panel p-5 sm:p-6" aria-labelledby="queue-start">
-        <MenuCharacterArt pool={selected?.poolId ?? "classic-duel"} className="uma-match-selected-art" />
-        <div className="mb-5 flex flex-col gap-2 lg:hidden"><Label htmlFor="match-pool">{t("choose")}</Label><SelectField id="match-pool" value={selected?.poolId ?? ""} onValueChange={setPoolId} disabled={!!busy || createLocked} options={pools.map(p=>({value:p.poolId,label:t(`pools.${p.poolId}.name`)}))}/><p className="text-sm leading-6 text-[var(--color-muted)]">{selected?t(`pools.${selected.poolId}.rule`):""}</p><p className="text-sm font-semibold text-[var(--color-action-green)]">{t("poolQueue",{count:selected?.queued??0})}</p></div>
+        <div className="arena-vs" key={selected?.poolId}>
+          <MenuCharacterArt pool={selected?.poolId ?? "classic-duel"} className="uma-match-selected-art" />
+        </div>
+        {selected && <div className="arena-chosen" aria-live="polite"><h2 key={selected.poolId}>{t("pools."+selected.poolId+".name")}</h2><p key={selected.poolId+"-rule"}>{t("pools."+selected.poolId+".rule")}</p></div>}
         <details className="uma-disclosure"><summary id="queue-start" className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold">{t("rules")}<ChevronDown aria-hidden="true" className="uma-disclosure__chevron size-4"/></summary><p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{t("readyRule")}</p>{lobby && (lobby.idleSeconds??0)>0?<p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{t("idleRule",{count:lobby.idleSeconds})}</p>:null}</details>
         {busy==="create"?<p role="status" className="mt-3 text-sm leading-6 text-[var(--color-muted)]">{t("enteringDetail")}</p>:null}
         <Button className="mt-5" variant="primary" size="primary" disabled={!!busy || restoring || !selected} onClick={()=>void startQueue()} block>{busy?<Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin"/>:<Users aria-hidden="true" className="size-4"/>}{t(busy?"entering":failure?"retry":"start")}</Button>
@@ -256,6 +262,6 @@ export function MatchmakingPage() {
     {!lobby && !lobbyFailure?<LoadingBlock label={t("title")} rows={2}/>:null}
     {!ticket && lobby && pools.length===0?<Alert tone="info" title={t("empty")}>{t("emptyDetail")}</Alert>:null}
     {!ticket && lobbyFailure && !closed?<Button variant="secondary" onClick={()=>window.location.reload()}>{t("retry")}</Button>:null}
-    <div className="flex flex-wrap gap-3 border-t border-[var(--color-line)] pt-4"><Button asChild variant="secondary"><Link to="/">{t("home")}</Link></Button><Button asChild variant="secondary"><Link to="/friends">{t("friends")}</Link></Button></div>
+
   </div>;
 }

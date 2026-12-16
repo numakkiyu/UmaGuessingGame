@@ -1,6 +1,7 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import "@/styles/gameplay.css";
+import "@/styles/round.css";
 
 const companions: Readonly<Record<string, readonly string[]>> = {
   concentration: ["ikuno-notes", "specialweek-quiz", "nature-thinking"],
@@ -30,6 +31,9 @@ function pickCompanion(mode: string) {
 export function GameStage({ mode, children, className, illustration = true }: {
   mode: string; children: ReactNode; className?: string; illustration?: boolean;
 }) {
+  useEffect(() => {
+    if (mode === "audio") window.dispatchEvent(new Event("uma:audio-round"));
+  }, [mode]);
   const [art] = useState(() => pickCompanion(mode));
   return <div className={cn("uma-game-stage", className)} data-game-mode={mode} data-illustration={illustration}
     style={{ "--game-companion": `url("${art}")` } as CSSProperties}>{children}</div>;

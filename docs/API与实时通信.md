@@ -158,3 +158,17 @@ JSON 请求必须是单个对象，字段不能重复，嵌套深度有限，未
 特雷森挑战赛和训练员挑战榜仍为默认关闭的 beta 界面框架，计划路径见[挑战赛与挑战榜规划](账户登录与游玩准入.md#特雷森挑战赛与训练员挑战榜)。这些路径尚未注册，也未加入 OpenAPI；已有匿名 `/challenges` 结果不进入账户榜单
 
 接入时同步契约和生成类型，并测试权限、成绩事务与重复结算
+
+## 学园电台
+
+游戏服务将以下 GET 请求转给 `UMA_MUSIC_API`
+
+```text
+/api/music/health
+/api/music/playlist/track/all?id=14273792576
+/api/music/song/detail?ids=524148964
+/api/music/song/url/v1?id=524148964&level=standard
+/api/music/lyric?id=524148964
+```
+
+[学园电台](学园电台.md)

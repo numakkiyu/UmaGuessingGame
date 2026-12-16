@@ -12,7 +12,7 @@ export function TooltipContent({ className, sideOffset = 6, ...props }: Componen
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
         sideOffset={sideOffset}
-        className={cn(
+        className={cn("game-tooltip",
           "z-[var(--z-popover)] max-w-64 rounded-[var(--radius-control)] px-3 py-2",
           "bg-[var(--color-ink)] text-sm leading-5 text-[var(--color-panel)]",
           "shadow-[var(--shadow-soft)]",

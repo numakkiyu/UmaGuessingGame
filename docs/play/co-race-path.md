@@ -6,6 +6,8 @@ outline: [2, 3]
 
 沿着原型马同场参赛的记录，从一位马娘连到另一位。路线越短，得分越高
 
+<ScreenGuide scenes="co-race-path" />
+
 ![同场之路](../public/media/play/co-race-path-zh-Hans-desktop.webp)
 
 ## 怎么玩

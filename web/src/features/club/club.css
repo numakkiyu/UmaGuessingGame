@@ -1,0 +1,307 @@
+.uma-lobby-scene.club-front .uma-lobby-inner {
+  min-height: 0;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  padding: 20px 0 12px;
+}
+.club-front .uma-lobby-copy {
+  padding: 10px 0 12px 4%;
+}
+.club-front .uma-lobby-copy h1 {
+  font-size: clamp(38px, 4.3vw, 64px);
+  line-height: 1.16;
+}
+.club-front .uma-lobby-intro {
+  margin-top: 14px;
+  font-size: 16px;
+}
+.club-deck {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+  width: min(100%, 690px);
+  height: clamp(362px, 30vw, 465px);
+  padding-bottom: 44px;
+}
+.deck-stack {
+  position: absolute;
+  inset: 3% 4% 15%;
+  perspective: 1100px;
+  touch-action: pan-y;
+}
+.deck-art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 96%;
+  aspect-ratio: 0.69;
+  cursor: pointer;
+  border-radius: 8%;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) translateX(calc(var(--direction) * 76%)) translateZ(-100px)
+    rotateZ(calc(var(--direction) * 13deg)) rotateY(calc(var(--direction) * -12deg));
+  transition:
+    transform 0.51s cubic-bezier(0.18, 0.76, 0.22, 1),
+    filter 0.36s;
+  filter: saturate(0.86);
+  background: #fff;
+  box-shadow:
+    0 3px 0 #c8dbc3,
+    0 14px 26px #25435d33;
+}
+.deck-art[data-slot="0"] {
+  z-index: 2;
+  transform: translate(-50%, -50%) translateZ(22px) rotateY(var(--tilt, -4deg)) rotateX(var(--pitch, 1deg));
+  filter: none;
+}
+.deck-print {
+  position: absolute;
+  inset: 2%;
+  border-radius: 7%;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 58% 44% at 50% 45%,
+      #ffffffd9 0 63%,
+      transparent 64% 68%,
+      #fff8 69% 71%,
+      transparent 72%
+    ),
+    repeating-linear-gradient(125deg, #fff2 0 8px, transparent 8px 18px), var(--paper);
+}
+.deck-print:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    #ffffffe0 44%,
+    #ffdeef70 51%,
+    #9bffd936 55%,
+    transparent 70%
+  );
+  opacity: 0.28;
+  transform: translateX(-66%);
+  transition: transform 0.85s;
+}
+.deck-art[data-slot="0"]:hover .deck-print:after {
+  transform: translateX(62%);
+}
+.deck-print img {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -17%;
+  height: 147%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  filter: drop-shadow(1px 4px 2px #42367322);
+}
+.deck-caption {
+  position: absolute;
+  bottom: 4%;
+  left: 5%;
+  right: 5%;
+  transform: translateZ(14px);
+  background: #fffffff0;
+  line-height: 1.25;
+  border-radius: 10px;
+  padding: 8px 4px;
+  box-shadow: 0 3px 8px #34532917;
+  font-size: clamp(14px, 1.4vw, 19px);
+}
+.deck-caption small {
+  display: block;
+  font-size: 0.68em;
+  letter-spacing: 0.04em;
+  color: #53635c;
+  margin-top: 3px;
+}
+.deck-arrow,
+.deck-open {
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #235628;
+  background: #fffffff2;
+  box-shadow: 0 3px 12px #244e3426;
+  border-radius: 99px;
+  cursor: pointer;
+  min-height: 42px;
+}
+.deck-arrow {
+  width: 42px;
+}
+.deck-open {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  min-height: 36px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.club-links {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.club-link {
+  --wash: #e0f3c5;
+  --ink: #40751c;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 21px 16px;
+  border-radius: 20px;
+  background: linear-gradient(115deg, color-mix(in srgb, var(--wash) 82%, white), #ffffff 130%);
+  border: 1px solid color-mix(in srgb, var(--wash) 85%, #456b3e);
+  color: #253932;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.club-shadow {
+  --wash: #e6e1ff;
+  --ink: #7052b3;
+}
+.club-relay {
+  --wash: #ffe8c9;
+  --ink: #a65121;
+}
+.club-cards {
+  --wash: #d6efff;
+  --ink: #206d97;
+}
+.club-link > svg:first-child {
+  color: var(--ink);
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.club-link > svg:last-child {
+  margin-left: auto;
+  width: 18px;
+  color: var(--ink);
+  align-self: flex-start;
+}
+.club-link strong {
+  font-size: 18px;
+}
+.club-link small {
+  display: block;
+  font-size: 13px;
+  color: #46544c;
+  margin-top: 5px;
+}
+.club-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px #23433312;
+}
+@media (max-width: 1080px) {
+  .club-links {
+    grid-template-columns: 1fr 1fr;
+  }
+  .deck-art {
+    height: min(94%, 24vw);
+  }
+}
+@media (max-width: 800px) {
+  .uma-lobby-scene.club-front .uma-lobby-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 0 16px;
+  }
+  .club-front .uma-lobby-copy {
+    order: 1;
+    padding: 12px 0 0;
+    text-align: center;
+    width: 100%;
+  }
+  .club-front .uma-lobby-ribbon {
+    display: none;
+  }
+  .club-front .uma-lobby-copy h1 {
+    font-size: clamp(23px, 6.6vw, 32px);
+    margin: auto;
+  }
+  .club-front .uma-lobby-copy h1 > span {
+    display: inline;
+  }
+  .club-front .uma-lobby-intro {
+    font-size: 14px;
+    margin: 6px auto 0;
+  }
+  .club-front .uma-lobby-actions {
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .club-deck {
+    height: clamp(240px, 68vw, 340px);
+    max-width: 510px;
+  }
+  .deck-art {
+    height: 94%;
+  }
+  .deck-caption {
+    font-size: 13px;
+    padding: 5px 3px;
+  }
+  .deck-arrow {
+    width: 36px;
+    min-height: 38px;
+  }
+  .deck-open {
+    min-height: 32px;
+    bottom: 0;
+    font-size: 13px;
+  }
+  .club-links {
+    gap: 10px;
+  }
+  .club-link {
+    padding: 14px 11px;
+    gap: 7px;
+    flex-direction: column;
+    align-items: start;
+    position: relative;
+    border-radius: 15px;
+  }
+  .club-link > svg:first-child {
+    width: 23px;
+    height: 23px;
+  }
+  .club-link > svg:last-child {
+    position: absolute;
+    right: 9px;
+    top: 12px;
+  }
+  .club-link strong {
+    font-size: 16px;
+  }
+  .club-link small {
+    font-size: 12px;
+    line-height: 1.55;
+    margin-top: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .club-deck *,
+  .club-link {
+    transition: none !important;
+  }
+}
+[data-motion="reduced"] .club-deck *,
+[data-motion="reduced"] .club-link {
+  transition: none !important;
+}

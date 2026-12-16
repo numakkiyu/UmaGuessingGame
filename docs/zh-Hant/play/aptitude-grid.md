@@ -6,6 +6,8 @@ outline: [2, 3]
 
 挑選同時符合行、列兩項適性的賽馬娘，填滿九格棋盤。每位只能上場一次，確認後不能換人
 
+<ScreenGuide scenes="aptitude-grid" />
+
 ![適性交叉占格](../../public/media/play/aptitude-grid-zh-Hant-desktop.webp)
 
 ## 怎麼玩

@@ -6,6 +6,8 @@ outline: [2, 3]
 
 身高、生日與角色小知識，你能排對順序嗎
 
+<ScreenGuide scenes="sort" />
+
 ![檔案排序](../../public/media/play/sort-zh-Hant-desktop.webp)
 
 ## 怎麼玩

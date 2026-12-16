@@ -428,9 +428,10 @@ func run() error {
 	})
 
 	// Static serving wraps the API handler: the SPA shell and content media are
-	// served from disk, and every /api/ and health path is delegated untouched so
+	// served from disk, and other /api/ and health paths are delegated untouched so
 	// a missing endpoint can never be answered with HTML .
 	rootHandler := staticserv.Handler(staticserv.Config{
+		MusicAPI:   os.Getenv("UMA_MUSIC_API"),
 		SPADir:     cfg.webDir,
 		ContentDir: cfg.contentDir,
 		// A memory board publishes an opaque token per card, not the stored file name,

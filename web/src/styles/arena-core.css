@@ -1,0 +1,405 @@
+/* Shared surfaces, controls and scene lighting */
+@font-face {
+  font-family: Finish;
+  src: url(/fonts/finish/display.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 400 900;
+}
+:root {
+  --race-title: Finish, var(--uma-font);
+  --snap: cubic-bezier(0.18, 0.76, 0.21, 1);
+  --plate-shadow: 0 4px 0 #b0c6ef, 0 11px 28px #1c306233, inset 0 0 0 2px #fff;
+  --wash-panel: linear-gradient(119deg, #fff 25%, #f1f7ff 100%);
+  --blue-stripe:
+    repeating-linear-gradient(122deg, #ffffff0c 0 10px, transparent 10px 18px),
+    linear-gradient(145deg, #287999, #173b70);
+}
+html body {
+  --color-page: #eaf3ff;
+  --color-panel-soft: #eef5ff;
+  --color-ink: #243765;
+  --color-muted: #506388;
+  --color-action-green: #21623c;
+  --color-line: #d6e3f9;
+  --color-line-strong: #92abd4;
+  --color-blue-deep: #214dba;
+}
+body :is(a, button, summary, [role="button"], [role="link"]),
+body :is(a, button, summary, [role="button"], [role="link"]) *,
+body .underline,
+body .hover\:underline:hover {
+  text-decoration: none !important;
+}
+body :is(button, a, summary, [role="button"], [role="link"]) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+body :is(button, a, summary, [role="button"], [role="link"]):focus-visible {
+  outline: 3px solid #0a4bce;
+  outline-offset: 3px;
+}
+body :is(a, button):not(:disabled) {
+  cursor: pointer;
+}
+body .stage-home :is(.stage-tickets strong, .stage-plate strong, .stage-player h1),
+.uma-main h1,
+.arena-tabs a,
+.arena-exit,
+.arena-choice h3,
+.arena-chosen h2,
+.arena-pool-number,
+.arena-match .uma-match-pool .font-bold,
+.uma-display-stage h1,
+.stage-index h2,
+.stage-roster h2,
+.stage-settings h2 {
+  font-family: var(--race-title);
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+body .stage-home .stage-tickets a strong {
+  -webkit-text-stroke: 0;
+  font-size: clamp(28px, 2.65vw, 48px);
+  text-shadow:
+    0 3px 0 var(--dark),
+    0 1px 8px #142354ad;
+}
+body .stage-home .stage-tickets a:first-child strong {
+  font-size: clamp(34px, 3.15vw, 52px);
+}
+body .stage-home .stage-tickets a {
+  border-radius: 11px 23px;
+  transition:
+    translate 0.4s var(--snap),
+    scale 0.32s var(--snap),
+    filter 0.32s;
+}
+body .stage-home .stage-plate {
+  background: linear-gradient(100deg, #122443eb, #1a4369e3);
+  border: 2px solid #fffb;
+  box-shadow:
+    0 3px 0 #38467762,
+    0 6px 20px #1f22443b;
+}
+body .stage-home .stage-plate strong {
+  font-size: clamp(21px, 1.85vw, 33px);
+}
+body .stage-home .stage-ticket-art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#ffffffaa 1px, transparent 1.5px) 0 0/6px 6px;
+  mask-image: linear-gradient(25deg, black, transparent 37%);
+}
+body .stage-home .stage-quick span {
+  border: 1px solid white;
+  background: #142d54ed;
+  color: #fff;
+  box-shadow: 0 3px 8px #0d265458;
+}
+body .stage-home .stage-directory {
+  background: var(--blue-stripe);
+  color: white;
+  border: 2px solid white;
+  box-shadow:
+    0 3px 0 #163898,
+    0 7px 18px #1025564a;
+}
+body .uma-button {
+  border-radius: 15px;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: center;
+  transition:
+    scale 0.25s var(--snap),
+    translate 0.32s var(--snap),
+    filter 0.25s var(--snap);
+}
+body .uma-button[data-variant="secondary"]:not(:disabled),
+.arena-exit,
+.arena-user > button,
+.arena-tabs,
+.arena-categories {
+  background: var(--wash-panel);
+  color: #2b4373;
+  border: 2px solid white;
+  box-shadow:
+    0 3px 0 #a8bbdf,
+    0 6px 14px #182b5930,
+    inset 0 0 0 1px #dce7fa;
+}
+body .uma-button:is([data-variant="primary"], [data-variant="brand"]):not(:disabled) {
+  --button-hi: #008c88;
+  --button-lo: #075b72;
+  --base: #113960;
+  background:
+    linear-gradient(178deg, #ffffff38, transparent 46%, #005a4b1c 47%, transparent),
+    repeating-linear-gradient(115deg, transparent 0 12px, #ffffff0c 12px 18px),
+    linear-gradient(var(--button-hi), var(--button-lo));
+  color: white;
+  text-shadow: 0 2px 3px #063754ab;
+  border: 2px solid white;
+  box-shadow:
+    0 4px 0 var(--base),
+    0 7px 0 #fffc,
+    0 12px 16px #152d6924,
+    inset 0 2px 0 #fff6;
+  font: 600 21px/1.25 var(--race-title);
+  letter-spacing: 0.06em;
+}
+body .uma-button[data-variant="link"] {
+  color: #2151bc;
+  background: #e2eeff;
+}
+body .uma-button:disabled {
+  background: #e4ecf8;
+  border-color: #d2def2;
+  color: #546888;
+}
+body .uma-button:not(:disabled):active,
+.arena-choice:active,
+.arena-tabs a:active,
+.arena-exit:active {
+  scale: 0.97;
+  translate: 0 2px;
+}
+body .uma-app-shell:not(:has(.stage-main)) {
+  background: #d6ecff;
+  --chant: #396bdc;
+  --wash: #e0f1ff;
+  --ink: #2458a4;
+}
+body .uma-page-backdrop {
+  opacity: 1;
+  isolation: isolate;
+  transform: scale(1.012);
+  filter: blur(2px);
+}
+.uma-page-backdrop:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#1024455e, #436aa82b 40%, #0d264ca3), linear-gradient(96deg, #2951aa32, transparent 65%);
+
+}
+body .uma-main {
+  max-width: 1320px;
+  padding: clamp(12px, 2.7vh, 36px) clamp(15px, 4vw, 54px) max(35px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 20px;
+}
+.uma-main > * {
+  min-width: 0;
+  width: 100%;
+  animation: arena-in 0.55s var(--snap) backwards;
+}
+.uma-main > .uma-stack,
+.uma-main > .uma-prose,
+.uma-main > div:not(.arena-social, .arena-match, .uma-game-stage, .arena-launch):has(> form, > header) {
+  background: #f3f8fff2;
+  border-radius: 28px;
+  box-shadow: var(--plate-shadow);
+  padding: clamp(15px, 2.4vw, 30px);
+}
+.uma-main :is(.uma-panel, .uma-card),
+body
+  :is([role="dialog"], [role="alertdialog"]):not(
+    .uma-match-curtain,
+    .uma-error-dialog,
+    .uma-admission-dialog,
+    [data-sheet-side],
+    [class*="mc-"]
+  ) {
+  background: var(--wash-panel);
+  border: 2px solid #fff;
+  box-shadow: var(--plate-shadow);
+  border-radius: 21px;
+  color: var(--color-ink);
+}
+.uma-main :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, .uma-select-trigger) {
+  border-color: #b1c6ee;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 3px 5px #203d7f0b,
+    0 1px 0 white;
+  background-color: #f9fcff;
+}
+.uma-main :is(input:not([role="combobox"]), textarea, .uma-select-trigger):focus-visible {
+  outline: 3px solid #75b9ff;
+}
+.uma-main :is([role="tab"][data-state="active"], .uma-select-trigger[data-state="open"]) {
+  background: var(--blue-stripe);
+  color: white;
+}
+.uma-main summary {
+  color: #274889;
+}
+.uma-main details[open] > :not(summary) {
+  animation: arena-in 0.32s var(--snap) backwards;
+}
+.uma-main :is(.uma-panel, .uma-card) h2 {
+  color: #263c71;
+}
+.uma-main > article.uma-prose {
+  max-width: 940px;
+}
+.uma-main > article.uma-prose > header,
+.uma-display-stage > header {
+  background: var(--blue-stripe);
+  color: white;
+  padding: 22px 28px;
+  border-radius: 20px;
+}
+.uma-main > article.uma-prose > header :is(p, h1),
+.uma-display-stage > header :is(h1, p) {
+  color: white;
+}
+.uma-main > article.uma-prose > section {
+  padding: 20px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 3px 0 #ccdaf1;
+}
+body .uma-display-stage {
+  background: #e4edff;
+}
+body .uma-display-body main {
+  background: #f9fcfff2;
+  border: 3px solid white;
+  box-shadow: var(--plate-shadow);
+}
+.uma-main a:not(.uma-button, .arena-choice):hover {
+  color: #184aca;
+  filter: brightness(1.08);
+}
+/* HUD */
+.arena-hud,
+.arena-user,
+.arena-exit,
+.arena-tabs,
+.arena-tabs a,
+.arena-categories,
+.arena-social-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.arena-hud {
+  width: min(100%, 1592px);
+  margin-inline: auto;
+  justify-content: space-between;
+  padding: max(18px, env(safe-area-inset-top)) max(3.6vw, env(safe-area-inset-right)) 5px
+    max(3.6vw, env(safe-area-inset-left));
+  animation: arena-drop 0.58s var(--snap) backwards;
+}
+.arena-exit,
+.arena-user > button,
+.arena-tabs,
+.arena-categories {
+  border-radius: 44px;
+  min-height: 48px;
+}
+.arena-exit {
+  padding: 0 22px;
+  font-size: 20px;
+  transition: translate 0.3s var(--snap);
+}
+.arena-exit svg {
+  width: 21px;
+}
+.arena-user {
+  gap: 14px;
+}
+.arena-user > button {
+  min-width: 48px;
+}
+.arena-user .uma-trainer-trigger {
+  max-width: 205px;
+  padding: 2px 12px 2px 2px;
+}
+.arena-user .uma-trainer-trigger img {
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+}
+.arena-user .uma-trainer-trigger small,
+.arena-user .uma-trainer-trigger svg {
+  display: none;
+}
+.arena-tabs,
+.arena-categories {
+  gap: 4px;
+  padding: 4px;
+  background: #122947f5;
+  border-color: #ffffffed;
+  box-shadow: 0 4px 9px #18234f38;
+}
+.arena-tabs a,
+.arena-categories button {
+  padding: 4px 21px;
+  min-height: 40px;
+  border-radius: 30px;
+  color: white;
+  font-size: 18px;
+  transition:
+    background-color 0.24s,
+    scale 0.2s;
+}
+.arena-tabs svg {
+  width: 18px;
+}
+.arena-tabs a[aria-current],
+.arena-categories button[aria-pressed="true"] {
+  background: linear-gradient(#ffeab6, #ffc45b);
+  box-shadow: inset 0 -2px 0 #efa03b;
+  color: #46304b;
+}
+.arena-tabs a:hover,
+.arena-categories button:hover {
+  background-color: #426fc2;
+}
+.arena-tabs a:focus-visible,
+.arena-categories button:focus-visible {
+  outline-color: #fff;
+}
+@keyframes arena-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(.974);
+  }
+}
+@keyframes arena-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(.995);
+  }
+}
+@keyframes arena-art {
+  0% {
+    opacity: 0;
+    transform: translate3d(30px,5px,0) scale(.926);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(-2px) scale(1.013);
+  }
+}
+@media (hover: hover) {
+  .uma-button:not(:disabled):hover,
+  .arena-exit:hover {
+    filter: brightness(1.05);
+    translate: 0 -2px;
+  }
+  .arena-choice:hover,
+  .arena-match .uma-match-pool:hover {
+    translate: 0 -4px;
+  }
+  .arena-choice:hover img {
+    transform: scale(1.1) rotate(3deg);
+  }
+}

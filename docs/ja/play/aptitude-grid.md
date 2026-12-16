@@ -6,6 +6,8 @@ outline: [2, 3]
 
 行と列の適性を両方満たすウマ娘を選んで、九つのマスを埋めよう。同じ一人は一度だけ。確定後は変更できません
 
+<ScreenGuide scenes="aptitude-grid" />
+
 ![適性マス埋め](../../public/media/play/aptitude-grid-ja-desktop.webp)
 
 ## 操作の流れ

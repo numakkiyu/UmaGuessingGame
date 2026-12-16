@@ -26,7 +26,7 @@ export function DialogContent({ className, children, ...props }: ComponentProps<
       <DialogOverlay />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-[var(--z-sheet)] w-[min(100%-2rem,32rem)] -translate-x-1/2 -translate-y-1/2",
+          "game-dialog fixed left-1/2 top-1/2 z-[var(--z-sheet)] w-[min(100%-2rem,32rem)] -translate-x-1/2 -translate-y-1/2",
           "max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain",
           "rounded-[var(--radius-panel)] border border-[var(--color-line)] bg-[var(--color-panel)] p-5",
           "shadow-[var(--shadow-panel)]",
@@ -37,7 +37,7 @@ export function DialogContent({ className, children, ...props }: ComponentProps<
       >
         {children}
         <DialogPrimitive.Close
-          className={cn(
+          className={cn("game-close",
             "absolute right-2 top-2 inline-flex size-11 items-center justify-center rounded-[var(--radius-control)]",
             "text-[var(--color-muted)] hover:bg-[var(--color-panel-soft)] hover:text-[var(--color-ink)]",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-blue-deep)]",

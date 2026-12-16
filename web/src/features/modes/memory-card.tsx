@@ -41,7 +41,7 @@ export function MemoryCardButton({
   const matched = card.state === "matched";
 
   return (
-    <button
+    <button data-face={card.state}
       type="button"
       onClick={() => onFlip(card.cardId)}
       disabled={disabled || matched}

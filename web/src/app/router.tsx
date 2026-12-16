@@ -9,6 +9,7 @@ import { lazyWithRecovery } from "./lazy-recovery";
 const PlayFormatGate = lazy(() => import("@/components/uma/play-format-gate").then(m => ({default:m.PlayFormatGate})));
 import { LoadingBlock } from "@/components/uma/page-state";
 // 大厅同步加载；加入页、长篇帮助与来源按需加载。
+import { games } from "@/features/club/links";
 import { LobbyPage } from "@/features/rooms/lobby-page";
 const JoinPage = lazyWithRecovery(() => import("@/features/rooms/join-page").then(m => ({default:m.JoinPage})));
 const HelpPage = lazyWithRecovery(() => import("@/features/rooms/help-page").then(m => ({default:m.HelpPage})));
@@ -106,11 +107,13 @@ const PedigreePracticeGamePage = lazyWithRecovery(() => import("@/features/pract
 const StrategyPracticeStartPage = lazyWithRecovery(() => import("@/features/practice/strategy-practice-pages").then(m => ({default:m.StrategyPracticeStartPage})));
 const StrategyPracticeGamePage = lazyWithRecovery(() => import("@/features/practice/strategy-practice-pages").then(m => ({default:m.StrategyPracticeGamePage})));
 
+const ClubPage = lazyWithRecovery(() => import("@/features/club/page"));
+
 function SessionBoundary({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const { restoreSession } = useApi();
   useEffect(() => {
-    if (!/^\/(practice(?:\/|$)|play\/(?:concentration|classic|sort|memory|aptitude-grid|draft|race-rebuild|co-race-path|strategy-race|pedigree|audio)(?:\/(?:online|verified))?\/?$)/.test(pathname)) {
+    if (!/^\/(practice(?:\/|$)|play\/(?:daily|shadow|relay|cards|concentration|classic|sort|memory|aptitude-grid|draft|race-rebuild|co-race-path|strategy-race|pedigree|audio)(?:\/(?:online|verified))?\/?$)/.test(pathname)) {
       // A failed recovery must never silently create a replacement identity.
       // Online actions retry explicitly through ensureSession.
       void restoreSession?.().catch(() => undefined);
@@ -142,6 +145,9 @@ export const routes: RouteObject[] = [
       { path:"party",element:withSuspense(<PlayFormatGate form="event"><LobbyPage /></PlayFormatGate>) },
 
 
+      ...games.map(mode => ({
+        path: "play/" + mode, element: withSuspense(<ClubPage key={mode} />),
+      })),
       { path: "play/classic", element: withSuspense(<ClassicPlayPage />) },
       { path: "play/concentration", element: withSuspense(<ConcentrationPage />) },
       { path: "practice", element: withSuspense(<ClassicPlayPage />) },

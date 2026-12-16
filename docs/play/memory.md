@@ -6,6 +6,8 @@ outline: [2, 3]
 
 翻牌前先看 8 秒，记住头像的位置。每次翻两张，最多用 20 次尝试找齐八对
 
+<ScreenGuide scenes="memory" />
+
 ![学园记忆翻牌](../public/media/play/memory-zh-Hans-desktop.webp)
 
 ## 怎么玩

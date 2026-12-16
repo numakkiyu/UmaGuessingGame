@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+  <!-- Lucide mouse-pointer-2, ISC, see LICENSE.txt -->
+  <defs>
+    <linearGradient id="light" x2="0" y2="1"><stop stop-color="#fffde9"/><stop offset="1" stop-color="#ffbe34"/></linearGradient>
+    <path id="pointer" d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/>
+  </defs>
+  <use href="#pointer" transform="translate(0 1)" stroke="#1f386e" stroke-width="3"/>
+  <use href="#pointer" stroke="#fff" stroke-width="2.5"/>
+  <use href="#pointer" fill="url(#light)" stroke="#2355a4" stroke-width="1"/>
+</svg>

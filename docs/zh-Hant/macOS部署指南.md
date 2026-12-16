@@ -4,7 +4,7 @@
 
 ## 原生執行
 
-安裝 Go 1.26.11、Node.js 24、pnpm 10.33.0 與 Make，依[快速開始](快速开始.md)建置。`make dev` 使用 `.cache/runtime`，直接執行 Go 則使用 `data/runtime`
+安裝 Go 1.26.12、Node.js 24、pnpm 10.33.0 與 Make，依[快速開始](快速开始.md)建置。`make dev` 使用 `.cache/runtime`，直接執行 Go 則使用 `data/runtime`
 
 ```bash
 corepack enable
