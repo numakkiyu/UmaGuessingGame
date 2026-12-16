@@ -1,6 +1,7 @@
 import { MatchCurtainProvider } from "@/components/uma/match-curtain-provider";
 
-import { BookOpen, ChevronRight, Flag, Home, Languages, LibraryBig, Menu, Swords, Users } from "lucide-react";
+import { visibleItems } from "@/components/uma/game-navigation";
+import { Home, Menu } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { AccountConfigContext } from "@/features/account/account-context";
 const AccountRuntime = lazy(() =>
@@ -10,79 +11,22 @@ import { Link, NavLink, Outlet, useLocation } from "react-router";
 import "@/styles/arena.css";
 import { SiteFooter } from "@/components/uma/site-footer";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import { usePublicConfig } from "@/lib/api/queries";
-import { anyCanPlay, canPlay } from "@/lib/deployment/capabilities";
-import { cn } from "@/lib/utils";
+import { canPlay } from "@/lib/deployment/capabilities";
 import { useTranslation } from "@/i18n";
-import { LanguageSelect } from "@/i18n/language-select";
 import { TrainerProfile } from "@/components/uma/trainer-profile";
 import { DeferredRouteCurtain } from "@/components/uma/deferred-route-curtain";
 import { pageScene } from "@/components/uma/theme-art";
-const Fullscreen = lazy(() => import("@/components/uma/fullscreen").then((m) => ({ default: m.Fullscreen })));
+const GameMenu = lazy(() => import("@/components/uma/game-menu"));
 const Stage = lazy(() => import("@/features/stage/home"));
 const ConfirmationDialog = lazy(() =>
   import("@/components/uma/confirmation-dialog").then((m) => ({ default: m.ConfirmationDialog })),
 );
 
-const NAV_ITEMS = [
-  { to: "/", label: "nav.single", end: true, icon: Home },
-  { to: "/friends", label: "nav.friends", end: false, icon: Users },
-  { to: "/party", label: "nav.party", end: false, icon: Flag },
-  { to: "/matchmaking", label: "nav.matchmaking", end: false, icon: Swords },
-] as const;
-
-function visibleItems(config: ReturnType<typeof usePublicConfig>["data"]) {
-  return NAV_ITEMS.filter(({ to }) => {
-    if (to === "/friends") return anyCanPlay(config, "friend");
-    if (to === "/party") return anyCanPlay(config, "event");
-    if (to === "/matchmaking")
-      return config?.matchmakingLobbyEnabled !== false && anyCanPlay(config, "matchmaking");
-    return true;
-  });
-}
-
-function NavLinks({ onNavigate, items }: { onNavigate: () => void; items: ReturnType<typeof visibleItems> }) {
-  const { t } = useTranslation("common");
-  return (
-    <ul className="uma-navigation-list">
-      {items.map((item) => (
-        <li key={item.to}>
-          <NavLink
-            to={item.to}
-            end={item.end}
-            onClick={onNavigate}
-            className={({ isActive }) =>
-              cn(
-                // 触摸区 ≥44px
-                "uma-navigation-link flex items-center rounded-[var(--radius-control)] font-semibold",
-                "transition-colors duration-[var(--duration-instant)] ease-[var(--ease-primary)]",
-                isActive
-                  ? "text-[var(--color-action-green)]"
-                  : "text-[var(--color-muted)] hover:bg-[var(--color-panel-soft)] hover:text-[var(--color-ink)]",
-              )
-            }
-          >
-            <item.icon aria-hidden="true" />
-            <span>{t(item.label)}</span>
-            <ChevronRight aria-hidden="true" />
-          </NavLink>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function AppShell() {
   const { data: config, isPending } = usePublicConfig();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState<boolean | null>(null);
   const { t } = useTranslation("common");
   const location = useLocation();
   const params = new URLSearchParams(location.search);
@@ -90,7 +34,7 @@ export function AppShell() {
   const stageEnabled = canPlay(config, "classic", "local");
   const stage = home && (isPending || stageEnabled);
   const loading = (
-    <div className="grid min-h-screen place-items-center" role="status">
+    <div className="grid min-h-screen place-items-center" data-route-loading role="status">
       {t("state.loading")}
     </div>
   );
@@ -140,50 +84,17 @@ export function AppShell() {
               <div className="arena-user">
                 <TrainerProfile compact />
                 {/* 导航后关闭菜单，避免浮层遮住新页面 */}
-                <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+                <Sheet open={!!menuOpen} onOpenChange={setMenuOpen}>
                   <SheetTrigger asChild>
                     <Button variant="ghost" size="icon" aria-label={t("nav.open")}>
                       <Menu aria-hidden="true" className="size-5" />
                     </Button>
                   </SheetTrigger>
-                  <SheetContent
-                    side="right"
-                    className="uma-mobile-menu w-[min(90vw,24rem)]"
-                    closeLabel={t("nav.close")}
-                  >
-                    <SheetHeader>
-                      <SheetTitle>{t("nav.title")}</SheetTitle>
-                      <SheetDescription>{t("nav.description")}</SheetDescription>
-                    </SheetHeader>
-                    <div className="uma-mobile-menu-body">
-                      <section className="uma-mobile-menu-language" aria-labelledby="menu-language">
-                        <h3 id="menu-language">
-                          <Languages aria-hidden="true" />
-                          {t("language.label")}
-                        </h3>
-                        <LanguageSelect fullWidth />
-                        <Suspense fallback={null}>
-                          <Fullscreen />
-                        </Suspense>
-                      </section>
-                      <nav className="uma-mobile-menu-play" aria-label={t("nav.main")}>
-                        <NavLinks items={items} onNavigate={() => setMenuOpen(false)} />
-                      </nav>
-                      <nav className="uma-mobile-menu-links" aria-label={t("nav.title")}>
-                        <Link to="/help" onClick={() => setMenuOpen(false)}>
-                          <BookOpen aria-hidden="true" />
-                          <span>{t("nav.help")}</span>
-                          <ChevronRight aria-hidden="true" />
-                        </Link>
-                        <Link to="/sources" onClick={() => setMenuOpen(false)}>
-                          <LibraryBig aria-hidden="true" />
-                          <span>{t("nav.sources")}</span>
-                          <ChevronRight aria-hidden="true" />
-                        </Link>
-                      </nav>
-                    </div>
-                    <small>{t("footer.copyright")}</small>
-                  </SheetContent>
+                  {menuOpen !== null && (
+                    <Suspense fallback={null}>
+                      <GameMenu home={false} close={() => setMenuOpen(false)} />
+                    </Suspense>
+                  )}
                 </Sheet>
               </div>
             </header>
@@ -202,7 +113,7 @@ export function AppShell() {
               <AccountRuntime />
             </Suspense>
           ) : null}
-          <DeferredRouteCurtain stageEnabled={stageEnabled} />
+          <DeferredRouteCurtain />
         </div>
       </MatchCurtainProvider>
     </AccountConfigContext.Provider>

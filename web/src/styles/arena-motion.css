@@ -1,4 +1,5 @@
 @media (prefers-reduced-motion: reduce) {
+  .uma-dialog-overlay,
   .uma-app-shell *,
   .uma-app-shell *::before,
   .uma-app-shell *::after {
@@ -19,36 +20,6 @@
   font-size: 16px;
   font-weight: 600;
   min-height: 44px;
-}
-.uma-mobile-menu .arena-fullscreen {
-  margin-top: 14px;
-  background: white;
-  color: #243765;
-  border-radius: 14px;
-  padding: 0 15px;
-  width: 100%;
-  box-shadow: 0 3px 0 #bed1f0;
-}
-.arena-transition-art {
-  max-width: min(92vw, 540px);
-  height: min(77dvh, 132vw);
-  object-fit: contain;
-  filter: drop-shadow(0 8px 14px #27499430);
-}
-.uma-curtain-center {
-  width: min(90vw, 550px);
-}
-.uma-curtain-center:before {
-  background: radial-gradient(closest-side, #fffef2, #ffffffc9 58%, transparent);
-  filter: none;
-}
-.uma-route-curtain[data-active="true"] .uma-curtain-wing:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 37%, #fff7 46%, transparent 57%);
-  animation: arena-light 1.15s var(--snap) both;
 }
 .uma-match-curtain .mc-content .uma-panel {
   background: linear-gradient(130deg, #ffffffed, #edf5ffef);
@@ -99,5 +70,350 @@
   }
   to {
     transform: translateX(95%);
+  }
+}
+
+body .game-menu > div:first-child,
+body .uma-profile-dialog > div:first-child {
+  padding: 0;
+}
+.menu-banner,
+.profile-banner {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  min-height: clamp(100px, 19dvh, 170px);
+  padding: max(30px, env(safe-area-inset-top)) 60px 18px 24px;
+  background:
+    linear-gradient(75deg, #162677ef, #2a61b733 80%),
+    url(/assets/ui/matchmaking/season2.webp) 50% 38% / cover;
+  border-bottom: 4px solid #86edff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.menu-banner h2,
+.profile-banner h2 {
+  color: #fff;
+  font: 500 clamp(29px, 6vw, 39px) / 1.25 var(--race-title);
+  text-shadow: 0 3px 6px #112657aa;
+  letter-spacing: 0.045em;
+}
+.menu-banner::after,
+.profile-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 28%, #fff4 45%, #fff8 47%, transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+}
+body .uma-dialog-overlay {
+  background: linear-gradient(115deg, #0c163f91, #16306380 60%, #2f368b77);
+}
+body .game-close {
+  border-radius: 50%;
+  color: #244b9c;
+  background: linear-gradient(#fff, #e4f0ff);
+  border: 2px solid white;
+  box-shadow:
+    0 3px #86a8e1,
+    0 6px 16px #0c265533;
+  transition:
+    scale 0.2s,
+    rotate 0.3s var(--snap);
+  z-index: 2;
+}
+body .game-close:hover {
+  rotate: 10deg;
+  scale: 1.06;
+}
+body .game-close:active {
+  scale: 0.9;
+}
+body .game-dialog h2,
+body [data-sheet-side="bottom"] h2 {
+  font: 500 clamp(23px, 4vw, 30px) / 1.25 var(--race-title);
+  color: #2352a8;
+  letter-spacing: 0.045em;
+  padding-right: 32px;
+}
+body [data-sheet-side="bottom"] {
+  max-width: 880px;
+  margin: auto;
+  background: linear-gradient(160deg, #e2f2ff, #f6faff);
+  border: 3px solid white;
+  border-radius: 28px 28px 0 0;
+  color: #263a69;
+}
+body [data-sheet-side="bottom"]::before {
+  content: "";
+  width: 60px;
+  height: 5px;
+  flex: none;
+  margin: 9px auto 0;
+  background: #98b6ea;
+  border-radius: 12px;
+}
+body [data-sheet-side="bottom"] .rounded-xl {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px #c5d8f5;
+}
+body .uma-select-content,
+body .game-popover {
+  border: 2px solid white;
+  border-radius: 17px;
+  background: linear-gradient(140deg, #fff, #e7f3ff);
+  box-shadow:
+    0 3px #acc8ed,
+    0 16px 36px #152d6440;
+}
+body .uma-select-trigger {
+  background: #fff;
+  border: 2px solid #b2cbed;
+  box-shadow: 0 2px #c9daf4;
+  border-radius: 13px;
+}
+body .uma-select-item[data-state="checked"] {
+  background: #d1e5ff;
+  color: #174497;
+}
+body .uma-select-item[data-highlighted] {
+  background: var(--blue-stripe);
+  color: white;
+}
+body .uma-select-item[data-highlighted] svg {
+  color: white;
+}
+body .game-tooltip {
+  background: #172d63ef;
+  color: white;
+  border-radius: 12px;
+  border: 1px solid #8edaff;
+  box-shadow: 0 5px 15px #12326733;
+}
+body [data-sheet-side] {
+  --dx: 104%;
+  --dy: 0;
+}
+body [data-sheet-side="left"] {
+  --dx: -104%;
+}
+body [data-sheet-side="bottom"] {
+  --dx: 0;
+  --dy: 104%;
+}
+body
+  :is(
+    .game-dialog,
+    [data-sheet-side],
+    .uma-select-content,
+    .game-popover,
+    .game-tooltip,
+    .uma-error-dialog
+  )[data-state="closed"] {
+  pointer-events: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) {
+    & [data-sheet-side][data-state="open"] :is(.menu-banner, .profile-banner)::after {
+      animation: banner-light 0.82s 0.1s var(--snap) both;
+    }
+    & .uma-dialog-overlay[data-state="open"] {
+      animation: veil-in 0.32s ease-out both;
+    }
+    & :is(.uma-dialog-overlay, .uma-error-overlay)[data-state="closed"] {
+      animation: veil-out 0.28s ease-in-out both;
+    }
+    & .game-dialog[data-state="open"] {
+      animation: game-pop 0.39s cubic-bezier(0.18, 0.78, 0.26, 1) both;
+    }
+    & :is(.game-dialog, .uma-error-dialog)[data-state="closed"] {
+      animation: game-dismiss 0.24s cubic-bezier(0.48, 0.01, 0.73, 0.5) both;
+    }
+    & [data-sheet-side][data-state="open"] {
+      animation: game-panel-enter 0.45s cubic-bezier(0.16, 0.8, 0.22, 1) both;
+    }
+    & [data-sheet-side][data-state="closed"] {
+      animation: game-panel-exit 0.29s cubic-bezier(0.48, 0, 0.73, 0.4) both;
+    }
+    & :is(.uma-select-content, .game-popover, .game-tooltip):not([data-state="closed"]) {
+      animation: game-fly-in 0.25s var(--snap) both;
+    }
+    & :is(.uma-select-content, .game-popover, .game-tooltip)[data-state="closed"] {
+      animation: game-fly-out 0.17s ease-in both;
+    }
+    & .uma-avatar-browser[data-state="open"] {
+      animation: game-fly-in 0.26s var(--snap) both;
+    }
+    & .uma-avatar-browser[data-state="closed"] {
+      animation: game-fly-out 0.19s ease-in both;
+    }
+  }
+  /* Use transitions for the travel so dismissing halfway reverses from the
+     current frame. Radix waits for the named exit animation before unmount. */
+  @supports (transition-behavior: allow-discrete) {
+    html:not([data-motion="reduced"]) {
+      & [data-sheet-side][data-state] {
+        --away: translate3d(var(--dx), var(--dy), 0);
+        --travel: 0.45s cubic-bezier(0.16, 0.8, 0.22, 1);
+        --return: 0.29s cubic-bezier(0.43, 0.04, 0.68, 0.46);
+      }
+      & .game-dialog[data-state] {
+        --away: translate3d(0, 22px, 0) scale(0.92);
+        --travel: 0.39s cubic-bezier(0.19, 0.87, 0.27, 1.13);
+        --return: 0.24s cubic-bezier(0.48, 0.01, 0.73, 0.5);
+      }
+      & :is(.uma-select-content, .game-popover)[data-state] {
+        --away: translate3d(0, -9px, 0) scale(0.96);
+        --travel: 0.25s var(--snap);
+        --return: 0.17s ease-in;
+      }
+      & .uma-dialog-overlay[data-state] {
+        --travel: 0.32s ease-out;
+        --return: 0.28s ease-in-out;
+      }
+      &
+        :is(
+          [data-sheet-side],
+          .game-dialog,
+          .uma-dialog-overlay,
+          .uma-select-content,
+          .game-popover
+        )[data-state="open"] {
+        animation: none;
+        transition:
+          transform var(--travel),
+          opacity 0.22s ease-out;
+        @starting-style {
+          transform: var(--away, none);
+          opacity: 0;
+        }
+      }
+      &
+        :is(
+          [data-sheet-side],
+          .game-dialog,
+          .uma-dialog-overlay,
+          .uma-select-content,
+          .game-popover
+        )[data-state="closed"] {
+        transform: var(--away, none);
+        animation: panel-unmount var(--return) both;
+        opacity: 0;
+        transition:
+          transform var(--return),
+          opacity var(--return);
+      }
+    }
+  }
+  @supports (interpolate-size: allow-keywords) {
+    html:not([data-motion="reduced"]) .uma-avatar-browser {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      transition:
+        block-size 0.26s var(--snap),
+        padding-block 0.19s,
+        margin-top 0.19s;
+      @starting-style {
+        block-size: 0;
+        padding-block: 0;
+        margin-top: 0;
+      }
+    }
+    html:not([data-motion="reduced"]) .uma-avatar-browser[data-state="closed"] {
+      block-size: 0;
+      padding-block: 0;
+      margin-top: 0;
+      transition-duration: 0.19s;
+    }
+    html:not([data-motion="reduced"]) details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 0.3s var(--snap),
+        opacity 0.22s,
+        content-visibility 0.3s allow-discrete;
+    }
+    html:not([data-motion="reduced"]) details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+@keyframes panel-unmount {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes banner-light {
+  from {
+    opacity: 0;
+    transform: translateX(-95%);
+  }
+  30%,
+  65% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes veil-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes game-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.903);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.009);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes game-dismiss {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.925);
+  }
+}
+@keyframes game-panel-enter {
+  from {
+    transform: translate3d(var(--dx), var(--dy), 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes game-panel-exit {
+  to {
+    transform: translate3d(var(--dx), var(--dy), 0);
+  }
+}
+@keyframes game-fly-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.958);
+  }
+}
+@keyframes game-fly-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -7px, 0) scale(0.966);
   }
 }

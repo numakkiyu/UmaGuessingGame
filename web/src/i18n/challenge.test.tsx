@@ -31,7 +31,7 @@ it("计分挑战三语参数完整，保留明确的计分与时间规则",()=>{
 
 it("开局丢响应后切语不重复发送，确认仍沿用原始请求",async()=>{
   fixture.api.createChallenge.mockRejectedValue(new Error("private internal transport"));show(true);
-  fireEvent.click(screen.getByRole("button",{name:"开始挑战"}));await screen.findByRole("button",{name:"确认刚才的开局"});const original=fixture.api.createChallenge.mock.calls[0];
+  fireEvent.click(screen.getByRole("button",{name:"开始挑战"}));await dismissFault();await screen.findByRole("button",{name:"确认刚才的开局"});const original=fixture.api.createChallenge.mock.calls[0];
   await language("ja");expect(fixture.api.createChallenge).toHaveBeenCalledOnce();expect(document.body.textContent).not.toContain("private internal transport");
   fireEvent.click(screen.getByRole("button",{name:"先ほどの開始結果を確認"}));await waitFor(()=>expect(fixture.api.createChallenge).toHaveBeenCalledTimes(2));expect(fixture.api.createChallenge.mock.calls[1]).toEqual(original);
 });

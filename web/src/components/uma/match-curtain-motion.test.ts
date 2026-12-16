@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
-import { CenterWave, ClosingWave, MarqueeClock, openingAt } from "./match-curtain-motion";
+import { artworkFor, sweep } from "./scene-cut";
+import { MarqueeClock } from "./match-curtain-motion";
 
 it("changes speed from the current position and holds it for reduced motion", () => {
   const clock = new MarqueeClock();
@@ -42,29 +43,15 @@ it("keeps the same pace on standard and high refresh rate displays", () => {
   expect(sample(30)).toBeCloseTo(sample(120), 3);
 });
 
-it("quadrants close into one continuous viewport and clear it on opening", () => {
-  for (const [w, h] of [
-    [1440, 900],
-    [390, 844],
-    [320, 568],
-    [768, 1024],
-  ]) {
-    const panels = Array.from({ length: 4 }, () => document.createElement("div"));
-    const paths = Array.from({ length: 4 }, () => document.createElementNS("http://www.w3.org/2000/svg", "path"));
-    const close = new ClosingWave(panels);
-    close.resize(w!, h!);
-    close.paint(1);
-    for (const panel of panels) expect(panel.style.transform).toBe("translateX(0px)");
-    const wave = new CenterWave(panels, paths);
-    wave.resize(w!, h!);
-    wave.paint(1);
-    for (const panel of panels)
-      expect(Math.abs(Number(panel.style.transform.match(/-?[\d.]+/)?.[0]))).toBeGreaterThan(h! / 2);
-    for (const p of [0, 0.1, 0.4, 0.7, 1]) {
-      const left = openingAt(0, p, w!, h!),
-        right = openingAt(w!, p, w!, h!);
-      expect(left.top).toBeCloseTo(right.top);
-      expect(left.bottom).toBeCloseTo(right.bottom);
-    }
+it("joins the two halves of the sweep at complete coverage", () => {
+  expect(sweep(1, false)).toBe(sweep(0, true));
+  expect(sweep(0, false)).toBe("polygon(-1% 0,-1% 0,-33% 100%,-33% 100%)");
+  expect(sweep(1, true)).toBe("polygon(133% 0,133% 0,101% 100%,101% 100%)");
+});
+
+it("chooses companion portrait crops instead of squeezing a landscape still", () => {
+  for (const path of ["/", "/play/classic", "/friends", "/matchmaking", "/party", "/play/audio"]) {
+    expect(artworkFor(path, true)).toMatch(/^\/assets\/ui\/transition\/story-/);
+    expect(artworkFor(path, false)).not.toEqual(artworkFor(path, true));
   }
 });

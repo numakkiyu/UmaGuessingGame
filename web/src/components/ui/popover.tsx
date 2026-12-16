@@ -19,7 +19,7 @@ export function PopoverContent({
       <PopoverPrimitive.Content
         align={align}
         sideOffset={sideOffset}
-        className={cn(
+        className={cn("game-popover",
           "z-[var(--z-popover)] w-72 rounded-[var(--radius-card)]",
           "border border-[var(--color-line)] bg-[var(--color-panel)] p-3",
           "shadow-[var(--shadow-panel)] outline-none",

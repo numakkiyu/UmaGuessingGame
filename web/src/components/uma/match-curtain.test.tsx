@@ -38,7 +38,7 @@ it("unmount cancels pending decoration and never enters a stale room",async()=>{
   expect(m.onCancel).toHaveBeenCalledOnce();page.unmount();await advance(4000);
   expect(m.onCovered).not.toHaveBeenCalled();expect(done).not.toHaveBeenCalled();
 });
-it("an immediate cancellation still closes, turns red and opens vertically once",async()=>{
+it("an immediate cancellation still closes, turns red and reveals the lobby once",async()=>{
   const done=vi.fn(),m=model({failed:true});render(<MatchCurtain model={m} onDone={done}/>);
   await advance(250);
   expect(document.querySelector('.uma-match-curtain')?.getAttribute('data-phase')).toBe('closing');

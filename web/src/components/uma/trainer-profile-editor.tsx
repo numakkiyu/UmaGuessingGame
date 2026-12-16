@@ -9,7 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { DialogFooter } from "@/components/ui/dialog";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { TrainerAvatar } from "./trainer-avatar";
+import "./profile-panel.css";
 import { TrainerAvatarPicker } from "./trainer-avatar-picker";
 
 import { AccountConfigContext } from "@/features/account/account-context";
@@ -21,6 +24,8 @@ export default function TrainerProfileEditor({ onClose }: { onClose: () => void 
   const { api, session, setSession } = useApi();
   const latestSession = useRef(session);
   useEffect(() => { latestSession.current = session; }, [session]);
+  const [open,setOpen] = useState(true);
+  const title = useRef<HTMLHeadingElement>(null);
   const [saved] = useState(readTrainerProfile);
   const [name, setName] = useState(saved.displayName || session?.displayName || "");
   const [avatar, setAvatar] = useState(saved.avatarId);
@@ -42,13 +47,19 @@ export default function TrainerProfileEditor({ onClose }: { onClose: () => void 
         if (!latest || latest.sessionId !== current.sessionId || getSessionId() !== current.sessionId || !token) throw new Error(t("profile.failed"));
         setSession({ ...latest, csrfToken: token, displayName: response.data.displayName });
       }
-      saveTrainerProfile({ displayName: nextName, avatarId: avatar }); onClose();
+      saveTrainerProfile({ displayName: nextName, avatarId: avatar }); setOpen(false);
     } catch (cause) { setError(describeFailure(cause).detail || t("profile.failed")); }
     finally { inFlight.current = false; setBusy(false); }
   }
-  return <Dialog open onOpenChange={value => { if (!value && !inFlight.current) onClose(); }}>
-      <DialogContent className="uma-profile-dialog md:w-[min(100%-3rem,54rem)]" aria-describedby={undefined} onEscapeKeyDown={event => { if (busy || (event.target instanceof Element && event.target.closest(".uma-avatar-browser"))) event.preventDefault(); }}>
-        <DialogHeader><DialogTitle>{t("profile.title")}</DialogTitle></DialogHeader>
+  return <Sheet open={open} onOpenChange={value => { if (!value && !inFlight.current) setOpen(false); }}>
+      <SheetContent side="left" className="uma-profile-dialog" onCloseAutoFocus={onClose}
+        onOpenAutoFocus={event => {
+          if (typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches) {
+            event.preventDefault();
+            title.current?.focus({ preventScroll: true });
+          }
+        }} aria-describedby={undefined} onEscapeKeyDown={event => { if (busy || (event.target instanceof Element && event.target.closest(".uma-avatar-browser"))) event.preventDefault(); }}>
+        <div className="profile-banner"><TrainerAvatar id={avatar} size={80} loading="eager"/><SheetTitle ref={title} tabIndex={-1}>{t("profile.title")}</SheetTitle></div>
         <form noValidate onSubmit={event => { event.preventDefault(); void save(); }} className="mt-5 space-y-5">
           <div className="space-y-2"><Label htmlFor="trainer-name">{t("profile.nickname")}</Label>
             <div className="uma-nickname-field"><Input id="trainer-name" value={name} onChange={event => { setName(event.target.value); setError(""); }} autoComplete="nickname" placeholder={t("profile.placeholder")} maxLength={48} disabled={busy} aria-invalid={!!error} />
@@ -61,8 +72,8 @@ export default function TrainerProfileEditor({ onClose }: { onClose: () => void 
           <TrainerAvatarPicker value={avatar} onChange={setAvatar} disabled={busy} />
           {error ? <p role="alert" className="text-sm text-[var(--color-danger)]">{error}</p> : null}
           {accounts?.enabled ? <Suspense fallback={null}><AccountButtons config={accounts} /></Suspense> : null}
-          <DialogFooter><Button type="button" variant="ghost" disabled={busy} onClick={() => onClose()}>{t("profile.cancel")}</Button><Button type="submit" variant="primary" disabled={busy}>{t(busy ? "profile.saving" : "profile.save")}</Button></DialogFooter>
+          <DialogFooter><Button type="button" variant="ghost" disabled={busy} onClick={() => setOpen(false)}>{t("profile.cancel")}</Button><Button type="submit" variant="primary" disabled={busy}>{t(busy ? "profile.saving" : "profile.save")}</Button></DialogFooter>
         </form>
-      </DialogContent>
-    </Dialog>;
+      </SheetContent>
+    </Sheet>;
 }

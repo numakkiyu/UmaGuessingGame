@@ -1,11 +1,12 @@
 import type { MatchCurtainModel } from "./match-curtain-provider";
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { CenterWave, ClosingWave, EdgeField, smooth } from "./match-curtain-motion";
+import { stillFor, sweep } from "./scene-cut";
+import { EdgeField, smooth } from "./match-curtain-motion";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import "@/styles/match-curtain.css";
 
-const artwork = ["season1", "season2", "season3", "movie-new-scene", "rttt", "cinderella-school"];
+const artwork = ["training", "team", "performance", "duel", "sprint", "school"] as const;
 const fillDuration = 1660;
 
 function pickRandom<T>(list: readonly T[]): T {
@@ -28,18 +29,16 @@ export function MatchCurtain({ model, onDone }: { model: MatchCurtainModel; onDo
   useEffect(() => {
     reducedRef.current = reduced;
   }, [reduced]);
-  const [picture] = useState(() => `/assets/ui/matchmaking/${pickRandom(artwork)}.webp`);
+  const [picture] = useState(() => pickRandom(artwork));
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     const controller = new AbortController();
     const { signal } = controller;
-    const panels = Array.from(el.querySelectorAll<HTMLElement>(".mc-panel"));
     const canvas = el.querySelector<HTMLCanvasElement>("canvas")!;
-    const film = el.querySelector<SVGSVGElement>("svg")!;
     const content = el.querySelector<HTMLElement>(".mc-content")!;
-    const underlay = el.querySelector<HTMLElement>(".mc-underlay")!;
+    const photo = el.querySelector<HTMLElement>(".mc-panorama")!;
     let field: EdgeField | undefined;
     let frame = 0,
       ambient = 0,
@@ -47,19 +46,11 @@ export function MatchCurtain({ model, onDone }: { model: MatchCurtainModel; onDo
       disposed = false,
       covered = false,
       opening = false;
-    const center = new CenterWave(panels, Array.from(film.querySelectorAll("path")));
-    const closing = new ClosingWave(panels);
     const resize = () => {
       const w = el.clientWidth,
         h = el.clientHeight;
       if (field && w === field.w && h === field.h) return;
-      el.style.setProperty("--mc-width", `${w}px`);
-      el.style.setProperty("--mc-height", `${h}px`);
-      film.setAttribute("viewBox", `0 0 ${w} ${h}`);
       field?.resize(w, h, reducedRef.current);
-      center.resize(w, h);
-      closing.resize(w, h);
-      if (el.dataset.phase === "closing") closing.paint(closing.progress);
     };
     const cover = () => {
       if (!covered && !disposed) {
@@ -122,22 +113,18 @@ export function MatchCurtain({ model, onDone }: { model: MatchCurtainModel; onDo
       el.dataset.phase = "opening";
       content.style.pointerEvents = "none";
       content.inert = true;
-      const openDuration = isFailure ? 865 : 1220;
-      const splitPoint = isFailure ? 0.39 : 0.43;
-      await tween(openDuration, (p, now) => {
-        content.style.opacity = String(1 - smooth(p / 0.22));
-        content.style.transform = `translateY(${-10 * smooth(p / 0.22)}px) scale(${1 - 0.03 * smooth(p / 0.22)})`;
+      await tween(isFailure ? 480 : 540, (p, now) => {
+        const cut = smooth((p - 0.16) / 0.84);
+        const fade = smooth(p / 0.42);
+        content.style.opacity = String(1 - fade);
+        content.style.transform = `translateY(${-16 * fade}px) scale(${1 + 0.045 * fade})`;
+        el.style.clipPath = sweep(cut, true);
+        photo.style.transform = `scale(${1 + 0.1 * cut})`;
         if (field) {
-          field.forming = p < splitPoint ? fillAt(now) : -1;
-          field.returning = p < splitPoint ? p / splitPoint : -1;
-          field.progress = p < splitPoint ? -1 : (p - splitPoint) / (1 - splitPoint);
-          field.alpha = 0.95;
-          if (p >= splitPoint) center.paint(field.progress);
-          field.render(now, reducedRef.current);
-        } else {
-          center.paint(smooth(p));
+          field.forming = fillAt(now);
+          field.canvas.style.opacity = String(1 - fade);
+          if (fade < 1) field.render(now, reducedRef.current);
         }
-        underlay.style.opacity = String(1 - smooth((p - splitPoint) / 0.24));
       });
       if (!signal.aborted) finish();
     };
@@ -160,23 +147,20 @@ export function MatchCurtain({ model, onDone }: { model: MatchCurtainModel; onDo
     const begin = async () => {
       try {
         field = new EdgeField(canvas);
-        const syncRenderer = () => {
-          film.dataset.renderer = field!.canvas.dataset.renderer;
-        };
-        syncRenderer();
-        field.canvas.addEventListener("rendererchange", syncRenderer, { signal });
         resize();
         el.dataset.phase = "closing";
         content.style.opacity = "0";
         content.style.transform = "translateY(10px) scale(0.97)";
-        await tween(560, (p) => {
-          closing.paint(p);
-          const reveal = smooth((p - 0.34) / 0.66);
+        await tween(490, (p) => {
+          el.style.clipPath = sweep(smooth(p / 0.8), false);
+          photo.style.transform = `scale(${1 + 0.13 * (1 - smooth(p))})`;
+          const reveal = smooth((p - 0.28) / 0.72);
           content.style.opacity = String(reveal);
-          content.style.transform = `translateY(${10 * (1 - reveal)}px) scale(${0.97 + 0.03 * reveal})`;
+          content.style.transform = `translateY(${24 * (1 - reveal)}px) scale(${0.955 + 0.045 * reveal})`;
         });
         if (signal.aborted) return;
-        underlay.style.opacity = "1";
+        el.style.clipPath = "none";
+        photo.style.transform = "none";
         content.style.opacity = "1";
         content.style.transform = "none";
         if (latest.current.model.ready || latest.current.model.failed) {
@@ -203,13 +187,10 @@ export function MatchCurtain({ model, onDone }: { model: MatchCurtainModel; onDo
         el.dataset.phase = "searching";
         waitForMatch();
       } catch {
-        panels.forEach((panel) => {
-          panel.style.transform = "none";
-          panel.style.clipPath = "none";
-        });
+        el.style.clipPath = "none";
         content.style.opacity = "1";
         content.style.transform = "none";
-        underlay.style.opacity = "1";
+        photo.style.transform = "none";
         waitForMatch();
       }
     };
@@ -260,32 +241,21 @@ export function MatchCurtain({ model, onDone }: { model: MatchCurtainModel; onDo
           <Dialog.Description id="mc-description" className="sr-only">
             {model.description}
           </Dialog.Description>
-          <div className="mc-underlay" aria-hidden="true" />
-          <div className="mc-quadrants" aria-hidden="true">
-            {["tl", "tr", "bl", "br"].map((corner) => (
-              <div key={corner} className={`mc-panel mc-${corner}`}>
-                <div className="mc-panorama">
-                  <img
-                    src={picture}
-                    alt=""
-                    decoding="async"
-                    onError={(e) => {
-                      e.currentTarget.style.visibility = "hidden";
-                    }}
-                  />
-                  <div className="mc-veil" />
-                </div>
-                <span className="mc-join" />
-              </div>
-            ))}
+          <div className="mc-panorama" aria-hidden="true">
+            <picture>
+              <source media="(max-aspect-ratio: 9/10)" srcSet={stillFor(picture, true)} />
+              <img
+                src={stillFor(picture, false)}
+                alt=""
+                decoding="async"
+                onError={(e) => {
+                  e.currentTarget.hidden = true;
+                }}
+              />
+            </picture>
+            <div className="mc-veil" />
           </div>
           <canvas className="mc-field" aria-hidden="true" />
-          <svg className="mc-film" aria-hidden="true">
-            <path />
-            <path />
-            <path />
-            <path />
-          </svg>
           <div className="mc-content">{model.content}</div>
         </Dialog.Content>
       </Dialog.Portal>

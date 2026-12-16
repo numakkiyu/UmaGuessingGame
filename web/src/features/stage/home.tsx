@@ -1,25 +1,11 @@
-import { Fullscreen } from "@/components/uma/fullscreen";
+import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import bounds from "./bounds.json";
-import { useState, useRef, useEffect, type CSSProperties } from "react";
+import { lazy, Suspense, useState, useRef, useEffect, type CSSProperties } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  Camera,
-  ChevronRight,
-  Eye,
-  Grid2x2,
-  LibraryBig,
-  Menu,
-  School,
-  Sunset,
-  LogIn,
-} from "lucide-react";
-import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { ArrowLeft, ArrowRight, Camera, ChevronRight, Eye, Grid2x2, Menu, School, Sunset } from "lucide-react";
+import { Dialog, DialogClose, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { TrainerProfile } from "@/components/uma/trainer-profile";
 import { MenuCharacterArt } from "@/components/uma/menu-character-art";
-import { LanguageSelect } from "@/i18n/language-select";
 import { useTranslation } from "@/i18n";
 import { usePublicConfig, useModes } from "@/lib/api/queries";
 import { anyCanPlay, canPlay } from "@/lib/deployment/capabilities";
@@ -75,11 +61,13 @@ function Directory() {
         ) : null}
         <div className="stage-options">
           {[...local.map((m) => m.modeId), "concentration"].map((id) => (
-            <Link key={id} to={"/play/" + id}>
-              <MenuCharacterArt mode={id} />
-              <strong>{id === "concentration" ? concentration("title") : mode(id + ".name")}</strong>
-              <small>{id === "concentration" ? concentration("description") : mode(id + ".description")}</small>
-            </Link>
+            <DialogClose asChild key={id}>
+              <Link to={"/play/" + id}>
+                <MenuCharacterArt mode={id} />
+                <strong>{id === "concentration" ? concentration("title") : mode(id + ".name")}</strong>
+                <small>{id === "concentration" ? concentration("description") : mode(id + ".description")}</small>
+              </Link>
+            </DialogClose>
           ))}
         </div>
       </DialogContent>
@@ -87,33 +75,22 @@ function Directory() {
   );
 }
 
+const GameMenu = lazy(() => import("@/components/uma/game-menu"));
+
 function Settings() {
   const { t } = useTranslation("stageHome");
-  const { t: common } = useTranslation("common");
+  const [open, setOpen] = useState<boolean | null>(null);
   return (
-    <Dialog>
-      <DialogTrigger className="stage-round" aria-label={t("menu")}>
+    <Sheet open={!!open} onOpenChange={setOpen}>
+      <SheetTrigger className="stage-round" aria-label={t("menu")}>
         <Menu />
-      </DialogTrigger>
-      <DialogContent aria-describedby={undefined} className="stage-settings">
-        <DialogTitle>{t("menu")}</DialogTitle>
-        <LanguageSelect fullWidth />
-        <Fullscreen />
-        <Link to="/help">
-          <BookOpen />
-          {common("nav.help")}
-        </Link>
-        <Link to="/sources">
-          <LibraryBig />
-          {common("nav.sources")}
-        </Link>
-        <Link to="/join">
-          <LogIn />
-          {common("nav.join")}
-        </Link>
-        <small>{common("footer.copyright")}</small>
-      </DialogContent>
-    </Dialog>
+      </SheetTrigger>
+      {open !== null && (
+        <Suspense fallback={null}>
+          <GameMenu home close={() => setOpen(false)} />
+        </Suspense>
+      )}
+    </Sheet>
   );
 }
 
@@ -312,22 +289,21 @@ export default function Stage() {
       </div>
       <div className="stage-haze" aria-hidden />
       <Featured hidden={clean} index={index} select={select} />
-      {!reduced && (
-        <div className="stage-drift" aria-hidden>
-          {Array.from({ length: 18 }, (_, i) => (
+      {!reduced && !clean && (
+        <div className="stage-weather" aria-hidden>
+          {Array.from({ length: 32 }, (_, i) => (
             <i
               key={i}
               style={
                 {
-                  "--i": i,
-                  "--x": ((i * 43) % 103) + "%",
-                  "--speed": 8 + (i % 7) + "s",
-                  "--offset": -((i * 7.7) % 14) + "s",
+                  "--x": ((i * 53) % 116) + "%",
+                  "--size": 4 + ((i * 7) % 11) + "px",
+                  "--fall": 10 + ((i * 3) % 11) + "s",
+                  "--turn": 2.1 + ((i * 1.3) % 3) + "s",
+                  "--offset": -((i * 7.7) % 21) + "s",
                 } as CSSProperties
               }
-            >
-              ✦
-            </i>
+            />
           ))}
         </div>
       )}

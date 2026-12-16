@@ -84,7 +84,7 @@ export function DraftRoundPage(){
   return member?member.publicCode&&/^\d{6}$/.test(member.publicCode)?`${member.displayName} · ${member.publicCode}`:member.displayName:t("participant");
  };
  function update(next:LineupDraft){if(!editable)return;setDraft(next);setNotice("");if(draftScope&&!saveLineupDraft(draftScope,next))setNotice("saveFailed");}
- function closePicker(){setOpenTaskId(null);setQuery("");requestAnimationFrame(()=>triggerRef.current?.focus());}
+ function closePicker(){setOpenTaskId(null);setQuery("");}
  function pick(cardId:string){if(!editable||!openTask)return;if(used.has(cardId)&&draft.assignments[openTask.taskId]!==cardId)return;update({assignments:{...draft.assignments,[openTask.taskId]:cardId}});closePicker();}
  async function submit(retry=false){
   if(!roundId||command.busy||refreshing)return;

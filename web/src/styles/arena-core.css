@@ -169,7 +169,8 @@ body .uma-app-shell:not(:has(.stage-main)) {
 body .uma-page-backdrop {
   opacity: 1;
   isolation: isolate;
-  animation: arena-pan 0.96s var(--snap) backwards;
+  transform: scale(1.012);
+  filter: blur(2px);
 }
 .uma-page-backdrop:after {
   content: "";
@@ -177,7 +178,7 @@ body .uma-page-backdrop {
   inset: 0;
   background:
     linear-gradient(#22347433, #b5d8fe47 40%, #21408761), linear-gradient(96deg, #2951aa32, transparent 65%);
-  backdrop-filter: blur(3px);
+
 }
 body .uma-main {
   max-width: 1320px;
@@ -204,9 +205,10 @@ body .uma-main {
 .uma-main :is(.uma-panel, .uma-card),
 body
   :is([role="dialog"], [role="alertdialog"]):not(
-    .uma-route-curtain,
     .uma-match-curtain,
-    .uma-mobile-menu,
+    .uma-error-dialog,
+    .uma-admission-dialog,
+    [data-sheet-side],
     [class*="mc-"]
   ) {
   background: var(--wash-panel);
@@ -362,53 +364,26 @@ body .uma-display-body main {
 .arena-categories button:focus-visible {
   outline-color: #fff;
 }
-.uma-mobile-menu {
-  background: linear-gradient(155deg, #fff, #e1edff);
-  color: #283b6f;
-}
-.uma-mobile-menu .uma-navigation-link,
-.uma-mobile-menu-links a {
-  border-radius: 14px;
-  background: white;
-  box-shadow: 0 3px 0 #c0d3f1;
-}
-.uma-mobile-menu .uma-navigation-link[aria-current] {
-  background: #def6fe;
-}
 @keyframes arena-in {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.984);
+    transform: translateY(16px) scale(.974);
   }
 }
 @keyframes arena-drop {
   from {
     opacity: 0;
-    transform: translateY(-20px);
-  }
-}
-@keyframes arena-pan {
-  from {
-    transform: scale(1.055);
+    transform: translateY(-16px) scale(.995);
   }
 }
 @keyframes arena-art {
   0% {
     opacity: 0;
-    transform: translateX(38px) scale(0.94);
+    transform: translate3d(30px,5px,0) scale(.926);
   }
   65% {
     opacity: 1;
     transform: translateX(-2px) scale(1.013);
-  }
-}
-@keyframes arena-light {
-  0%,
-  60% {
-    transform: translateX(-125%);
-  }
-  100% {
-    transform: translateX(135%);
   }
 }
 @media (hover: hover) {
