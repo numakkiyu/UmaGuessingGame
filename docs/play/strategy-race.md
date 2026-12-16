@@ -6,6 +6,8 @@ outline: [2, 3]
 
 冲刺的时机到了吗？分配好八回合的体力，每回合一起亮出行动，最后位置最靠前的队伍获胜
 
+<ScreenGuide scenes="strategy-race" />
+
 ![回合制策略赛道](../public/media/play/strategy-race-zh-Hans-desktop.webp)
 
 ## 怎么玩

@@ -10,7 +10,8 @@
     "dev": "vitepress dev .",
     "build": "vitepress build .",
     "preview": "vitepress preview .",
-    "check": "node scripts/check-docs.mjs",
+    "check": "node scripts/check-docs.mjs && node scripts/media-index.mjs",
+    "media:index": "node scripts/media-index.mjs --write",
     "check:layout": "node scripts/check-layout.mjs"
   },
   "devDependencies": {

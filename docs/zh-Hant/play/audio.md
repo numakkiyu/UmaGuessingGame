@@ -6,6 +6,10 @@ outline: [2, 3]
 
 熟悉的聲音響起，你能認出是誰嗎？每段最多聽兩次，聽出她就配好對。配錯不額外扣分
 
+進入聽音題後，[學園電台](../学园电台.md)會自動暫停
+
+<ScreenGuide scenes="audio" />
+
 ![聽音辨角色](../../public/media/play/audio-zh-Hant-desktop.webp)
 
 ## 怎麼玩

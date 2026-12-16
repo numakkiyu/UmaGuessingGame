@@ -6,6 +6,8 @@ outline: [2, 3]
 
 スパートのタイミングは今？8 ターン分の体力を考え、毎ターン行動を一斉に公開。最後に一番前にいるチームの勝ちです
 
+<ScreenGuide scenes="strategy-race" />
+
 ![ターン制レース](../../public/media/play/strategy-race-ja-desktop.webp)
 
 ## 操作の流れ

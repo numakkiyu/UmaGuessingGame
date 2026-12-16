@@ -6,6 +6,8 @@ outline: [2, 3]
 
 课间的企划会开始啦！抽到角色、场景和限制后，用 80 字写个点子，匿名展示给大家。参赛者票与观众票合计选出创意奖
 
+<ScreenGuide scenes="creative" />
+
 ![创意企划](../public/media/play/creative-zh-Hans-desktop.webp)
 
 ## 怎么玩

@@ -6,6 +6,10 @@ outline: [2, 3]
 
 熟悉的声音响起来，你能认出是谁吗？每段最多听两次，听出她就配好对。配错不额外扣分
 
+进入听音题后，[学园电台](../学园电台.md)会自动暂停
+
+<ScreenGuide scenes="audio" />
+
 ![听音辨马](../public/media/play/audio-zh-Hans-desktop.webp)
 
 ## 怎么玩

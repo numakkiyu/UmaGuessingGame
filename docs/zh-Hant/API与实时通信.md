@@ -94,3 +94,17 @@ go run ./cmd/content contract --spec api/openapi.json --routes
 ```
 
 型別產生於 `web/src/lib/api/schema.d.ts`，修改契約後重新產生，不手動改寫
+
+## 學園電台
+
+遊戲服務將以下 GET 請求轉給 `UMA_MUSIC_API`
+
+```text
+/api/music/health
+/api/music/playlist/track/all?id=14273792576
+/api/music/song/detail?ids=524148964
+/api/music/song/url/v1?id=524148964&level=standard
+/api/music/lyric?id=524148964
+```
+
+[學園電台](学园电台.md)

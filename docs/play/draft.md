@@ -6,6 +6,8 @@ outline: [2, 3]
 
 预算只有这么多，四项任务各派谁上场？查看价格与适性，选出四位不同的马娘
 
+<ScreenGuide scenes="draft" />
+
 ![公开编队](../public/media/play/draft-zh-Hans-desktop.webp)
 
 ## 怎么玩

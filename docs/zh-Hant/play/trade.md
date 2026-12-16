@@ -6,6 +6,8 @@ outline: [2, 3]
 
 你想湊齊的牌，也許正好是別人願意交換的。手牌公開、任務保密，三輪協商後看看誰完成了秘密目標
 
+<ScreenGuide scenes="trade" />
+
 ![檔案交易](../../public/media/play/trade-zh-Hant-desktop.webp)
 
 ## 怎麼玩

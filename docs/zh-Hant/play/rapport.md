@@ -6,6 +6,8 @@ outline: [2, 3]
 
 一起聊了這麼久，隊友的心思你猜得中嗎？輪流選喜好，鎖定後一起揭曉答案
 
+<ScreenGuide scenes="rapport" />
+
 ![默契問答](../../public/media/play/rapport-zh-Hant-desktop.webp)
 
 ## 怎麼玩

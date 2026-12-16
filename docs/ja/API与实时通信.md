@@ -94,3 +94,17 @@ go run ./cmd/content contract --spec api/openapi.json --routes
 ```
 
 `web/src/lib/api/schema.d.ts` は契約から再生成し、直接編集しません
+
+## 学園ラジオ
+
+以下の GET リクエストの転送先は `UMA_MUSIC_API`
+
+```text
+/api/music/health
+/api/music/playlist/track/all?id=14273792576
+/api/music/song/detail?ids=524148964
+/api/music/song/url/v1?id=524148964&level=standard
+/api/music/lyric?id=524148964
+```
+
+[学園ラジオ](学园电台.md)

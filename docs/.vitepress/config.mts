@@ -4,6 +4,7 @@ import { defineConfig, type DefaultTheme } from "vitepress";
 const docsBase = process.env.DOCS_BASE || "/UmaGuessingGame/";
 const repo = "https://github.com/numakkiyu/UmaGuessingGame";
 const paths = {
+  hub: "大厅指南", radio: "学园电台",
   play: "玩法与规则",
   browser: "浏览器支持",
   start: "快速开始",
@@ -52,6 +53,7 @@ const texts: Record<string, Text> = {
     groups: ["游玩指南", "运行与部署", "配置与账户", "开发参考", "素材与项目"],
     nav: ["玩法", "运行游戏", "开发文档", "源码"],
     labels: {
+      hub: "大厅指南", radio: "学园电台",
       play: "玩法与规则",
       browser: "浏览器支持",
       start: "快速开始",
@@ -92,6 +94,7 @@ const texts: Record<string, Text> = {
     groups: ["遊玩指南", "執行與部署", "設定與帳號", "開發文件", "素材與專案"],
     nav: ["玩法", "執行遊戲", "開發文件", "原始碼"],
     labels: {
+      hub: "大廳指南", radio: "學園電台",
       play: "玩法與規則",
       browser: "瀏覽器支援",
       start: "快速開始",
@@ -138,6 +141,7 @@ const texts: Record<string, Text> = {
     ],
     nav: ["遊び方", "ゲームを動かす", "開発資料", "ソース"],
     labels: {
+      hub: "ホームの使い方", radio: "学園ラジオ",
       play: "遊び方とルール",
       browser: "対応ブラウザー",
       start: "クイックスタート",
@@ -175,7 +179,7 @@ const texts: Record<string, Text> = {
   },
 };
 const grouped: Key[][] = [
-  ["play", "browser", "faq"],
+  ["hub", "play", "radio", "browser", "faq"],
   ["start", "linux", "mac", "windows", "maintenance", "migration"],
   ["config", "account"],
   ["architecture", "api", "content", "ui", "commands"],
@@ -202,6 +206,7 @@ function locale(key: string) {
     description: t.description,
     themeConfig: {
       nav: [
+        { text: t.labels.hub, link: link("hub") },
         { text: t.nav[0], link: link("play") },
         { text: t.nav[1], link: link("start") },
         { text: t.nav[2], link: link("architecture") },
@@ -263,7 +268,7 @@ export default defineConfig({
   lastUpdated: false,
   head: [
     ["link", { rel: "stylesheet", href: `${docsBase}fonts/source-han-sans.css` }],
-    ["meta", { name: "theme-color", content: "#7772af" }],
+    ["meta", { name: "theme-color", content: "#194785" }],
     ["link", { rel: "icon", type: "image/png", sizes: "64x64", href: `${docsBase}media/favicon-64.png` }],
     ["link", { rel: "apple-touch-icon", sizes: "180x180", href: `${docsBase}media/apple-touch-icon.png` }],
   ],

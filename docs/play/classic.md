@@ -6,6 +6,8 @@ outline: [2, 3]
 
 从熟悉的马娘猜起，用九条线索找到她
 
+<ScreenGuide scenes="classic" />
+
 ![经典弗一把](../public/media/play/classic-zh-Hans-desktop.webp)
 
 ## 怎么玩
@@ -22,11 +24,11 @@ outline: [2, 3]
 
 ## 胜场怎么看
 
-G1 胜场按 `0`、`1-2`、`3-4`、`5+` 分组，G2/G3 合并后按 `0`、`1-3`、`4-6`、`7+` 分组。绿色表示两位角色在同一组，实际胜场可以不同。
+G1 胜场按 `0`、`1-2`、`3-4`、`5+` 分组，G2/G3 合并后按 `0`、`1-3`、`4-6`、`7+` 分组。绿色表示两位角色在同一组，实际胜场可以不同
 
-海外 G1 也计入。强击赢过 [2016 年秋华赏](https://www.jra.go.jp/datafile/seiseki/g1/shuka/result/shuka2016.html)和 [2017 年迪拜草地大赛](https://emiratesracing.com/news/1946)，所以显示 `1-2`。
+海外 G1 也计入。强击赢过 [2016 年秋华赏](https://www.jra.go.jp/datafile/seiseki/g1/shuka/result/shuka2016.html)和 [2017 年迪拜草地大赛](https://emiratesracing.com/news/1946)，所以显示 `1-2`
 
-如果单人挑战仍显示旧数据，联网回到开局页，点「检查并准备新资料」后再开一局。已有存档沿用开局时的资料。
+如果单人挑战仍显示旧数据，联网回到开局页，点「检查并准备新资料」后再开一局。已有存档沿用开局时的资料
 
 ## 联机时有什么不同
 

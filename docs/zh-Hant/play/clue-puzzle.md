@@ -6,6 +6,8 @@ outline: [2, 3]
 
 隊友的線索和你手上的對得上嗎？把情報告訴大家，一起排好檔案卡
 
+<ScreenGuide scenes="clue-puzzle" />
+
 ![團隊情報拼圖](../../public/media/play/clue-puzzle-zh-Hant-desktop.webp)
 
 ## 怎麼玩

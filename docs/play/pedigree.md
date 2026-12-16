@@ -6,6 +6,8 @@ outline: [2, 3]
 
 角色的原型马，有着怎样的血统？沿父系与母系找线索，把父母和祖辈放回对应的位置
 
+<ScreenGuide scenes="pedigree" />
+
 ![原型血统拼图](../public/media/play/pedigree-zh-Hans-desktop.webp)
 
 ## 怎么玩

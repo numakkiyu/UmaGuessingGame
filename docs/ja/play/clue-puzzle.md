@@ -6,6 +6,8 @@ outline: [2, 3]
 
 自分のヒントと仲間のヒント、どうつながる？情報を持ち寄って、プロフィールカードの順番を解き明かそう
 
+<ScreenGuide scenes="clue-puzzle" />
+
 ![チーム情報パズル](../../public/media/play/clue-puzzle-ja-desktop.webp)
 
 ## 操作の流れ

@@ -6,6 +6,8 @@ outline: [2, 3]
 
 いつも一緒の仲間なら、選ぶ答えも分かる？好みを選ぶ役を交代しながら予想して、一斉に答え合わせしよう
 
+<ScreenGuide scenes="rapport" />
+
 ![以心伝心クイズ](../../public/media/play/rapport-ja-desktop.webp)
 
 ## 操作の流れ

@@ -6,6 +6,8 @@ outline: [2, 3]
 
 衝刺的時機到了嗎？分配好八回合的體力，每回合一起揭曉行動，最後位置最前的隊伍獲勝
 
+<ScreenGuide scenes="strategy-race" />
+
 ![回合制策略賽道](../../public/media/play/strategy-race-zh-Hant-desktop.webp)
 
 ## 怎麼玩

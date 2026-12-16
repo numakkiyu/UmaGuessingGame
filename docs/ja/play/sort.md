@@ -6,6 +6,8 @@ outline: [2, 3]
 
 身長や誕生日、ウマ娘の知識で順序を当てよう
 
+<ScreenGuide scenes="sort" />
+
 ![並べ替え](../../public/media/play/sort-ja-desktop.webp)
 
 ## 操作の流れ

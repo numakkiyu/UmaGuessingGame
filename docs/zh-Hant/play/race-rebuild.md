@@ -6,6 +6,8 @@ outline: [2, 3]
 
 重溫那場比賽，把這次出題的參賽者依史實完賽順序排好。並列完賽時，也記得標出來
 
+<ScreenGuide scenes="race-rebuild" />
+
 ![歷史賽況重現](../../public/media/play/race-rebuild-zh-Hant-desktop.webp)
 
 ## 怎麼玩

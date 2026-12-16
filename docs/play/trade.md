@@ -6,6 +6,8 @@ outline: [2, 3]
 
 你想凑齐的牌，也许正好是别人愿意交换的。手牌公开、任务保密，三轮谈判后看看谁完成了秘密目标
 
+<ScreenGuide scenes="trade" />
+
 ![档案交易](../public/media/play/trade-zh-Hans-desktop.webp)
 
 ## 怎么玩

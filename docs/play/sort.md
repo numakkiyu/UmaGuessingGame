@@ -6,6 +6,8 @@ outline: [2, 3]
 
 身高、生日和角色小知识，你能排对顺序吗
 
+<ScreenGuide scenes="sort" />
+
 ![档案排序](../public/media/play/sort-zh-Hans-desktop.webp)
 
 ## 怎么玩

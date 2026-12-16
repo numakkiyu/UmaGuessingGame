@@ -6,6 +6,8 @@ outline: [2, 3]
 
 欲しいカードは、誰かにとって交換したいカードかも。手札は公開、お題は秘密。3 ラウンドの交渉で秘密の目標を目指そう
 
+<ScreenGuide scenes="trade" />
+
 ![カード交換](../../public/media/play/trade-ja-desktop.webp)
 
 ## 操作の流れ

@@ -6,6 +6,8 @@ outline: [2, 3]
 
 挑选同时满足行、列两项适性的马娘，填满九格棋盘。每位只能上场一次，确认后不能换人
 
+<ScreenGuide scenes="aptitude-grid" />
+
 ![适性交叉占格](../public/media/play/aptitude-grid-zh-Hans-desktop.webp)
 
 ## 怎么玩

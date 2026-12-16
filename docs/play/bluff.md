@@ -7,8 +7,10 @@ outline: [2, 3]
 这条档案缺了一个答案，谁能编得最像真的？把你的假答案混进去，再从所有选项里找出真相
 
 ::: info 题库状态
-当前题库尚未开放此玩法，下图为实际入口。以下介绍已有玩法规则
+事实题核对中，入口可查看规则
 :::
+
+<ScreenGuide scenes="bluff" />
 
 ![假档案发布会](../public/media/play/bluff-zh-Hans-desktop.webp)
 

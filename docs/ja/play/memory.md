@@ -6,6 +6,8 @@ outline: [2, 3]
 
 最初の 8 秒で絵柄の位置を覚えよう。二枚ずつめくって、20 回以内に八組のペアを探します
 
+<ScreenGuide scenes="memory" />
+
 ![学園の神経衰弱](../../public/media/play/memory-ja-desktop.webp)
 
 ## 操作の流れ

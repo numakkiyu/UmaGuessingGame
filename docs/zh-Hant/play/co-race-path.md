@@ -6,6 +6,8 @@ outline: [2, 3]
 
 循著原型馬同場出賽的紀錄，從一位賽馬娘連到另一位。路線越短，得分越高
 
+<ScreenGuide scenes="co-race-path" />
+
 ![同場之路](../../public/media/play/co-race-path-zh-Hant-desktop.webp)
 
 ## 怎麼玩

@@ -6,6 +6,8 @@ outline: [2, 3]
 
 モチーフとなった競走馬は、どんな血統？父系と母系をたどり、父母や祖父母を正しい位置に当てはめよう
 
+<ScreenGuide scenes="pedigree" />
+
 ![モデル馬の血統パズル](../../public/media/play/pedigree-ja-desktop.webp)
 
 ## 操作の流れ

@@ -6,6 +6,8 @@ outline: [2, 3]
 
 限られた予算で、四つの課題を誰に任せる？コストと適性を見ながら、異なる四人を選ぼう
 
+<ScreenGuide scenes="draft" />
+
 ![公開ドラフト編成](../../public/media/play/draft-ja-desktop.webp)
 
 ## 操作の流れ

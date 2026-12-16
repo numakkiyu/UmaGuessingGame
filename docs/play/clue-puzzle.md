@@ -6,6 +6,8 @@ outline: [2, 3]
 
 队友的线索和你手里的能对上吗？把情报说给大家听，一起排好档案卡
 
+<ScreenGuide scenes="clue-puzzle" />
+
 ![团队情报拼图](../public/media/play/clue-puzzle-zh-Hans-desktop.webp)
 
 ## 怎么玩
