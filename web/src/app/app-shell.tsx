@@ -108,7 +108,7 @@ export function AppShell() {
             )}
 
             <main id="main-content" className={stage ? "stage-main" : "uma-main"} tabIndex={-1}>
-              {stage ? <Suspense fallback={loading}>{isPending ? loading : <Stage />}</Suspense> : <Outlet />}
+              {stage ? <Suspense fallback={loading}><Stage /></Suspense> : <Outlet />}
             </main>
 
             {section === "sources" && <SiteFooter />}

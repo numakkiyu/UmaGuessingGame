@@ -9,17 +9,66 @@ import { readFileSync } from "node:fs";
 // 开发期 /api 通过同源代理转发，避免跨域凭证。
 const apiTarget = process.env.UMAGUESS_API_TARGET ?? "http://127.0.0.1:8080";
 
+const gateFiles = ["js", "css"].map(ext => {
+  const source = readFileSync(new URL(`./public/browser-support.${ext}`, import.meta.url));
+  const hash = createHash("sha256").update(source).digest("hex").slice(0, 12);
+  return { fileName: `assets/browser-support-${hash}.${ext}`, original: `/browser-support.${ext}`, source };
+});
+
 export default defineConfig({
   plugins: [react(), tailwindcss(), {
+    // The compatibility gate runs before the SPA, so give its tiny files the
+    // same immutable caching as Vite chunks and include them in offline builds.
+    name: "cache-browser-gate",
+    apply: "build",
+    buildStart() {
+      for (const { fileName, source } of gateFiles) {
+        this.emitFile({ type: "asset", fileName, source });
+      }
+    },
+    transformIndexHtml: {
+      order: "post",
+      handler(html, { bundle }) {
+        // Preload the lazy stage only on home visits. Follow static imports so
+        // the radio and other routes stay on demand.
+        const stage = Object.values(bundle ?? {}).find(
+          item => item.type === "chunk" && item.facadeModuleId?.endsWith("/features/stage/home.tsx"),
+        );
+        if (stage && bundle) {
+          const seen = new Set<string>();
+          function collect(file: string) {
+            const chunk = bundle?.[file];
+            if (seen.has(file) || chunk?.type !== "chunk") return;
+            seen.add(file);
+            for (const dep of chunk.imports) collect(dep);
+          }
+          collect(stage.fileName);
+          const hints = [...seen]
+            .filter(file => !html.includes(`"/${file}"`))
+            .map(file => `<link data-stage-preload="/${file}">`);
+          if (stage.type === "chunk") {
+            for (const file of stage.viteMetadata?.importedCss ?? []) {
+              hints.push(`<link data-stage-style="/${file}">`);
+            }
+          }
+          html = html.replace("</head>", hints.join("\n    ") + "\n  </head>");
+        }
+        for (const { fileName, original } of gateFiles) {
+          html = html.replace(original, "/" + fileName);
+        }
+        return html;
+      },
+    },
+  }, {
     name: "browser-compatibility-entry",
     transformIndexHtml: {
       order: "post",
       handler(html) {
         return html.replace(/<script\b[^>]*type="module"[^>]*src="([^"]+)"[^>]*><\/script>/g, (tag, src: string) =>
           src.includes("/@vite/client") ? tag : `<script type="application/json" data-game-entry="${src}"></script>`)
-          .replace(/<link\b[^>]*rel="modulepreload"[^>]*>/g, "")
+          .replace(/<link\b[^>]*rel="modulepreload"[^>]*href="([^"]+)"[^>]*>/g, '<link data-game-preload="$1">')
           .replace(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g, (tag, href: string) =>
-            href === "/browser-support.css" ? tag : `<link data-game-style="${href}">`);
+            href === "/browser-support.css" || href.startsWith("/assets/browser-support-") ? tag : `<link data-game-style="${href}">`);
       },
     },
   }, {
@@ -118,6 +167,7 @@ self.addEventListener("fetch", event => {
           // pnpm peer suffixes contain react-dom even for Radix packages.
           // Match the installed package path, not the surrounding store directory.
           const packagePath = id.slice(id.lastIndexOf("/node_modules/") + "/node_modules/".length);
+          if (packagePath.startsWith("lucide-react/")) return "icons";
           if (/^(react|react-dom)\//.test(packagePath)) return "react";
           if (packagePath.startsWith("react-router/")) return "router";
           if (packagePath.startsWith("@tanstack/")) return "query";

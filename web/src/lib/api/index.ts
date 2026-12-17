@@ -57,7 +57,24 @@ export function setUnauthenticatedHandler(handler: (() => void) | null): void {
   onUnauthenticatedHandler = handler;
 }
 
+declare global {
+  interface Window {
+    __UMA_START_CONFIG__?: { response: Promise<Response>; controller: AbortController; expiry: number };
+  }
+}
+
+// Reuse the lobby's in-flight GET exactly once. Refreshes and retries always go to the server.
 export const api: Api = createContractApi({
+  fetchImpl: async (input, init) => {
+    const boot = typeof window !== "undefined" && window.__UMA_START_CONFIG__;
+    if (!boot || input !== "/api/v1/config" || init?.method !== "GET") return fetch(input, init);
+    delete window.__UMA_START_CONFIG__;
+    window.clearTimeout(boot.expiry);
+    const abort = () => boot.controller.abort();
+    if (init.signal?.aborted) abort();
+    else init.signal?.addEventListener("abort", abort, { once: true });
+    return boot.response;
+  },
   getCsrfToken,
   onAdmissionRequired:(reason)=>onAdmissionHandler?.(reason)??Promise.resolve(false),
   onCsrfInvalid: () => {

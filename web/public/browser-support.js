@@ -37,6 +37,39 @@
       document.body.appendChild(fallback);
     }
     var entry = document.querySelector("[data-game-entry]");
+    var params = new URL(window.location.href).searchParams;
+    var form = params.get("form");
+    var home = location.pathname === "/" && form !== "team" && form !== "multiplayer";
+    if (home) {
+      // The client takes this response once and applies its usual validation.
+      // Keep the deadline even if the module fails to load.
+      if (entry) {
+        var controller = new AbortController();
+        var response = window.fetch("/api/v1/config", {
+          headers: { Accept: "application/json, application/problem+json" },
+          credentials: "same-origin", cache: "no-store", redirect: "error", signal: controller.signal
+        });
+        response.catch(function () {}); // A failed boot must not leave an unhandled rejection.
+        var expiry = setTimeout(function () {
+          delete window.__UMA_START_CONFIG__;
+          controller.abort();
+        }, 15000);
+        window.__UMA_START_CONFIG__ = { response: response, controller: controller, expiry: expiry };
+      }
+      var scene = params.get("scene") === "track" ? "track" : "academy";
+      var background = document.createElement("link");
+      background.rel = "preload";
+      background.as = "image";
+      background.href = "/assets/ui/stage/" + scene + ".webp";
+      background.fetchPriority = "low";
+      var stageStyles = document.querySelectorAll("[data-stage-style]");
+      for (var j = 0; j < stageStyles.length; j++) {
+        stageStyles[j].rel = "preload";
+        stageStyles[j].as = "style";
+        stageStyles[j].crossOrigin = "";
+        stageStyles[j].href = stageStyles[j].getAttribute("data-stage-style");
+      }
+    }
     var styles = document.querySelectorAll("[data-game-style]");
     for (var i = 0; i < styles.length; i++) {
       styles[i].onerror = showLoadFailure;
@@ -50,6 +83,14 @@
       game.src = entry.getAttribute("data-game-entry");
       document.body.appendChild(game);
     }
+    // Only supported clients fetch the module graph. Request dependencies in
+    // parallel with the entry instead of waiting for the first module to parse.
+    var deps = document.querySelectorAll(home ? "[data-game-preload], [data-stage-preload]" : "[data-game-preload]");
+    for (var k = 0; k < deps.length; k++) {
+      deps[k].rel = "modulepreload";
+      deps[k].href = deps[k].getAttribute("data-game-preload") || deps[k].getAttribute("data-stage-preload");
+    }
+    if (home) document.head.appendChild(background);
     return;
   }
   var notice = document.createElement("script");

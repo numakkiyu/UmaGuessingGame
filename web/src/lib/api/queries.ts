@@ -1,5 +1,6 @@
 
-import { useQuery, type UseQueryResult } from "@tanstack/react-query";
+import { queryOptions, useQuery, type UseQueryResult } from "@tanstack/react-query";
+import type { Api } from "./contract";
 import { useApi } from "@/lib/api";
 import type { Character, Mode, PublicConfig } from "@/lib/api/types";
 
@@ -14,9 +15,8 @@ export type ModesQuery = UseQueryResult<Mode[], unknown>;
 export type CharactersQuery = UseQueryResult<{ items: Character[]; datasetVersion: string; nextCursor: string | null }, unknown>;
 
 /** 公开配置：站点名、部署模式、可用模式、素材地址等 */
-export function usePublicConfig(): ConfigQuery {
-  const { api } = useApi();
-  return useQuery({
+export function publicConfigOptions(api: Api) {
+  return queryOptions({
     queryKey: queryKeys.publicConfig,
     queryFn: async ({ signal }) => {
       const response = await api.getPublicConfig(signal);
@@ -26,14 +26,19 @@ export function usePublicConfig(): ConfigQuery {
   });
 }
 
+export function usePublicConfig(): ConfigQuery {
+  return useQuery(publicConfigOptions(useApi().api));
+}
+
 /**
  * 模式清单。
  * 服务端新增枚举的安全回退——这里不假设返回的模式都是前端认识的，
  * 过滤交给调用方用 toKnownModeId 判断，未知模式显示「需要刷新」。
  */
-export function useModes(): ModesQuery {
+export function useModes(enabled = true): ModesQuery {
   const { api } = useApi();
   return useQuery({
+    enabled,
     queryKey: queryKeys.modes,
     queryFn: async ({ signal }) => {
       const response = await api.listModes(signal);

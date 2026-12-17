@@ -8,9 +8,9 @@ import { RouteErrorBoundary } from "./error-boundary";
 import { lazyWithRecovery } from "./lazy-recovery";
 const PlayFormatGate = lazy(() => import("@/components/uma/play-format-gate").then(m => ({default:m.PlayFormatGate})));
 import { LoadingBlock } from "@/components/uma/page-state";
-// 大厅同步加载；加入页、长篇帮助与来源按需加载。
+// 场景大厅无需加载好友房、派对和备用玩法列表。
 import { games } from "@/features/club/links";
-import { LobbyPage } from "@/features/rooms/lobby-page";
+const LobbyPage = lazyWithRecovery(() => import("@/features/rooms/lobby-page").then(m => ({default:m.LobbyPage})));
 const JoinPage = lazyWithRecovery(() => import("@/features/rooms/join-page").then(m => ({default:m.JoinPage})));
 const HelpPage = lazyWithRecovery(() => import("@/features/rooms/help-page").then(m => ({default:m.HelpPage})));
 const SourcesPage = lazyWithRecovery(() => import("@/features/rooms/sources-page").then(m => ({default:m.SourcesPage})));
@@ -140,7 +140,7 @@ export const routes: RouteObject[] = [
     element: <SessionBoundary><AppShell /></SessionBoundary>,
     errorElement: <RouteErrorBoundary />,
     children: [
-      { index: true, element: <LobbyPage /> },
+      { index: true, element: withSuspense(<LobbyPage />) },
       { path:"friends",element:withSuspense(<PlayFormatGate form="friend"><LobbyPage /></PlayFormatGate>) },
       { path:"party",element:withSuspense(<PlayFormatGate form="event"><LobbyPage /></PlayFormatGate>) },
 

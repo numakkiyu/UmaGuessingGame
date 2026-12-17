@@ -123,7 +123,7 @@ describe("异常流量的入场确认", () => {
 
 describe("入场界面的延后加载", () => {
  it("StrictMode 首次按需加载仍保留原操作，不会被挂载检查取消", async () => {
-  render(<StrictMode><DeferredAdmission /></StrictMode>);
+  render(<StrictMode><DeferredAdmission getConfig={async () => (await state.config()).data} /></StrictMode>);
   let result!: Promise<boolean>;
   await act(async () => { result = state.handler!(); });
   await screen.findByRole("dialog"); await waitFor(() => expect(state.render).toHaveBeenCalledOnce());
@@ -132,7 +132,7 @@ describe("入场界面的延后加载", () => {
   expect(state.verify).toHaveBeenCalledOnce();
  });
  it("加载期间多次点击只保留一个请求，退出页面能结束等待", async () => {
-  const view = render(<DeferredAdmission />);
+  const view = render(<DeferredAdmission getConfig={async () => (await state.config()).data} />);
   let first!: Promise<boolean>; let second!: Promise<boolean>;
   act(() => { first = state.handler!(); second = state.handler!("traffic"); });
   expect(first).toBe(second); view.unmount(); expect(await first).toBe(false);

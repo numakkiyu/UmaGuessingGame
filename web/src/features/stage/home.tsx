@@ -39,7 +39,8 @@ function Directory() {
   const { t: mode } = useTranslation("modes");
   const { t: concentration } = useTranslation("concentrationEntry");
   const config = usePublicConfig().data;
-  const modes = useModes();
+  const [opened, setOpened] = useState(false);
+  const modes = useModes(opened);
   const local =
     modes.data?.filter(
       (m) =>
@@ -49,7 +50,7 @@ function Directory() {
         (!config?.enabledModeIds || config.enabledModeIds.includes(m.modeId)),
     ) ?? [];
   return (
-    <Dialog>
+    <Dialog onOpenChange={setOpened}>
       <DialogTrigger className="stage-directory">
         <Grid2x2 />
         {t("all")}
@@ -104,7 +105,8 @@ function Featured({ hidden, index, select }: { hidden: boolean; index: number; s
   const navigate = useNavigate();
   const { reduced } = useReducedMotion();
   useEffect(() => {
-    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType ?? "")) return;
     const timer = setTimeout(() => {
       for (const delta of [-1, 1]) {
         const adjacent =
@@ -113,7 +115,7 @@ function Featured({ hidden, index, select }: { hidden: boolean; index: number; s
         preview.fetchPriority = "low";
         preview.src = adjacent.imagePath;
       }
-    }, 550);
+    }, 2500);
     return () => clearTimeout(timer);
   }, [index]);
   const person = catalog.characters[index]!;
@@ -249,7 +251,7 @@ export default function Stage() {
     setParams(next, { replace: true });
   }
   const enabled = {
-    classic: true,
+    classic: canPlay(config, "classic", "local"),
     matchmaking: config?.matchmakingLobbyEnabled !== false && anyCanPlay(config, "matchmaking"),
     friends: anyCanPlay(config, "friend"),
     party: anyCanPlay(config, "event"),
@@ -289,7 +291,7 @@ export default function Stage() {
         {visitedBoth && !reduced && <div className="stage-glow" key={String(track)} />}
       </div>
       <div className="stage-haze" aria-hidden />
-      <Featured hidden={clean} index={index} select={select} />
+      <Featured hidden={clean || !config} index={index} select={select} />
       {!reduced && !clean && (
         <div className="stage-weather" aria-hidden>
           {Array.from({ length: 32 }, (_, i) => (
@@ -328,7 +330,7 @@ export default function Stage() {
             <Settings />
           </div>
         </header>
-        <nav className="stage-quick" aria-label={club("featured")}>
+        <nav className="stage-quick" inert={!config} aria-label={club("featured")}>
           {shortcuts.map(([id, art]) => (
             <Link key={id} to={"/play/" + id + (id === "cards" ? "?who=" + catalog.characters[index]!.id : "")}>
               <img alt="" src={"/assets/ui/stage/" + art + ".webp"} />
@@ -336,7 +338,7 @@ export default function Stage() {
             </Link>
           ))}
         </nav>
-        <nav className="stage-tickets" aria-label={common("nav.main")}>
+        <nav className="stage-tickets" aria-busy={!config} aria-label={common("nav.main")}>
           {tickets
             .filter(([id]) => enabled[id])
             .map(([id, to, art]) => (
@@ -348,7 +350,7 @@ export default function Stage() {
                 <ChevronRight aria-hidden />
               </Link>
             ))}
-          <Directory />
+          {config ? <Directory /> : <div role="status" className="stage-directory">{common("state.loading")}</div>}
         </nav>
       </div>
       {clean && (

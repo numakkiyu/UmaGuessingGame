@@ -4,13 +4,17 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/i18n";
 
+import type { PublicConfig } from "@/lib/api/types";
 import type { AdmissionController } from "./admission-controller";
 type Controller = typeof AdmissionController;
 type Handler = NonNullable<Parameters<typeof setAdmissionHandler>[0]>;
 type Pending = { reason: AdmissionReason; promise: Promise<boolean>; resolve: (ok: boolean) => void; timer: ReturnType<typeof setTimeout> };
 
-/** Healthy visits check status without downloading the verification scene. */
-export function EntryAdmission({ prepareSession }: { prepareSession?: () => Promise<unknown> } = {}) {
+/** Share the app configuration query without loading the verification scene. */
+export function EntryAdmission({ prepareSession, getConfig }: {
+  prepareSession?: () => Promise<unknown>;
+  getConfig: () => Promise<PublicConfig>;
+}) {
   const { t } = useTranslation("common");
   const [Controller, setController] = useState<Controller | null>(null);
   const [failed, setFailed] = useState(false);
@@ -57,8 +61,8 @@ export function EntryAdmission({ prepareSession }: { prepareSession?: () => Prom
       if (loaded.current || !active.current || document.hidden || pending.current || enabled === false || Date.now() - last < 45_000) return;
       last = Date.now();
       try {
-        if (enabled === undefined) { const config = (await api.getPublicConfig(controller.signal)).data?.admission; enabled = Boolean(config?.enabled && config.adaptiveEnabled); }
-        if (!enabled || !active.current) return;
+        if (enabled === undefined) { const config = (await getConfig()).admission; enabled = Boolean(config?.enabled && config.adaptiveEnabled); }
+        if (!enabled || !active.current || controller.signal.aborted) return;
         const status = (await api.getAdmissionStatus(controller.signal)).data;
         if (active.current && status?.enabled && status.required) void request("traffic");
       } catch { /* Protected operations still enforce confirmation if the status read is unavailable. */ }
@@ -71,7 +75,7 @@ export function EntryAdmission({ prepareSession }: { prepareSession?: () => Prom
       const entry = pending.current; pending.current = null;
       if (entry) { clearTimeout(entry.timer); entry.resolve(false); }
     };
-  }, [load]);
+  }, [load, getConfig]);
   return <>
     {Controller ? <Controller prepareSession={prepareSession} installHandler={installHandler} /> : null}
     <Dialog open={failed} onOpenChange={value => { if (!value) cancel(); }}><DialogContent>

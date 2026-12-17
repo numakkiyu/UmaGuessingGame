@@ -102,3 +102,32 @@ for (const [language, expected] of [["zh-CN", "zh-Hans"], ["zh-SG", "zh-Hans"], 
     dom.window.close();
   });
 }
+
+for (const [path, scene] of [
+  ["/", "academy"], ["/?scene=track&who=1091", "track"],
+  ["/?form=team", null], ["/?form=multiplayer", null], ["/play/classic", null],
+]) {
+  test(`startup only warms the selected home scene on ${path}`, () => {
+    const dom = check("Chrome/157.0.0.0");
+    const { window } = dom;
+    window.history.replaceState(null, "", path);
+    window.document.head.insertAdjacentHTML("beforeend", `
+      <script type="application/json" data-game-entry="/assets/main.js"></script>
+      <link data-game-preload="/assets/core.js">
+      <link data-stage-preload="/assets/home.js">
+      <link data-stage-style="/assets/home.css">`);
+    const requests = [];
+    window.fetch = (url, init) => {
+      requests.push([url, init.cache, init.credentials]);
+      return Promise.resolve(new Response("{}"));
+    };
+    window.eval(script);
+    const links = [...window.document.querySelectorAll("link[href]")].map(link => link.getAttribute("href"));
+    assert(links.includes("/assets/core.js"));
+    assert.equal(links.includes("/assets/home.js"), !!scene);
+    assert.equal(links.includes("/assets/home.css"), !!scene);
+    assert.deepEqual(links.filter(path => path.endsWith(".webp")), scene ? [`/assets/ui/stage/${scene}.webp`] : []);
+    assert.deepEqual(requests, scene ? [["/api/v1/config", "no-store", "same-origin"]] : []);
+    dom.window.close();
+  });
+}
