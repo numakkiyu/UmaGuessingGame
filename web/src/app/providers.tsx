@@ -1,5 +1,6 @@
 import { withSessionLock } from "@/lib/api/session-lock";
 import { SessionStateError } from "@/lib/api/session-errors";
+import { publicConfigOptions } from "@/lib/api/queries";
 import { EntryAdmission } from "@/features/identity/entry-admission";
 // Query retries apply to reads; write retries retain their original request identity at the call site
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -41,6 +42,7 @@ export type AppProvidersProps = {
 
 export function AppProviders({ children }: AppProvidersProps) {
   const [queryClient] = useState(createQueryClient);
+  const getConfig = useCallback(() => queryClient.fetchQuery(publicConfigOptions(api)), [queryClient]);
   const sessionRef = useRef<SessionState | null>(null);
   const [session, setSessionState] = useState<SessionState | null>(null);
   const [sessionLoading, setSessionLoading] = useState(() => !/^\/(practice(?:\/|$)|play\/(?:classic|sort|memory|aptitude-grid|draft|race-rebuild|co-race-path|strategy-race|pedigree|audio)\/?$)/.test(window.location.pathname));
@@ -189,7 +191,7 @@ export function AppProviders({ children }: AppProvidersProps) {
         <ApiContext.Provider value={value}>
           <TooltipProvider delayDuration={300} skipDelayDuration={200}>
             {children}
-            <EntryAdmission prepareSession={restoreSession} />
+            <EntryAdmission prepareSession={restoreSession} getConfig={getConfig} />
           </TooltipProvider>
         </ApiContext.Provider>
       </QueryClientProvider>

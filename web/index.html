@@ -15,13 +15,11 @@
     <link rel="icon" type="image/png" sizes="64x64" href="/assets/ui/branding/favicon-64.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/ui/branding/apple-touch-icon.png" />
     <link rel="stylesheet" href="/browser-support.css" />
-    <!-- Preload only the lobby background -->
-    <link rel="preload" as="image" href="/assets/ui/backgrounds/lobby-scene.webp" type="image/webp" />
   </head>
   <body>
     <main id="browser-support" style="display: none" aria-labelledby="browser-title">
       <section class="browser-card">
-        <img class="browser-logo" src="/assets/ui/branding/apple-touch-icon.png" alt="" width="96" height="96" />
+        <img loading="lazy" class="browser-logo" src="/assets/ui/branding/apple-touch-icon.png" alt="" width="96" height="96" />
         <nav class="browser-languages" aria-label="Language">
           <button type="button" data-browser-language="zh-Hans" lang="zh-Hans">简体中文</button>
           <button type="button" data-browser-language="zh-Hant" lang="zh-Hant">繁體中文</button>

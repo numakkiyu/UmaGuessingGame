@@ -8,6 +8,14 @@
 @import "./errors.css";
 @import "./utilities.css" layer(utilities);
 
+/* Avoid fetching a multi-megabyte CJK fallback for a single lobby label. */
+.uma-app-shell[data-screen="home"] {
+  --uma-font: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-sans: var(--uma-font);
+  --font-numeric: var(--uma-font);
+  font-family: var(--uma-font);
+}
+
 /* Use one text family and two weights across game controls and panels. */
 @layer utilities {
   .font-medium, .font-semibold, .font-bold, .font-extrabold, .font-black { font-weight: 600; }
